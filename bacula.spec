@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.0.3
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPL
 Group: System Environment/Daemons
 Source0: http://download.sourceforge.net/bacula/bacula-%{version}.tar.gz
@@ -919,6 +919,9 @@ fi
 
 
 %changelog
+* Wed Aug 29 2007 Fedora Release Engineering <rel-eng at fedoraproject dot org> - 2.0.3-10
+- Rebuild for selinux ppc32 issue.
+
 * Wed Jul 25 2007 Andreas Thienemann <andreas@bawue.net> 2.0.3-9
 - Corrected the %%post alternatives calls. Fixing #249560.
 
