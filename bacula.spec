@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.0.3
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: GPL
 Group: System Environment/Daemons
 Source0: http://download.sourceforge.net/bacula/bacula-%{version}.tar.gz
@@ -920,6 +920,9 @@ fi
 
 
 %changelog
+* Thu Dec 06 2007 Release Engineering <rel-eng at fedoraproject dot org> - 2.0.3-12
+ - Rebuild for deps
+
 * Wed Sep 5 2007 Andreas Thienemann <andreas@bawue.net> - 2.0.3-11
 - Remove spooldir in client, fixing #251879
 - Remove dependency on libtermcap, fixing #251158
