@@ -4,6 +4,7 @@
 %define docs_version	%{version}
 %define gui_version	%{version}
 %define config_dir	%{_sysconfdir}/bacula
+%define _default_patch_fuzz 2
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
@@ -749,7 +750,7 @@ fi
 %files console
 %defattr(-,root,root,-)
 %{_sbindir}/bconsole
-%config(noreplace) %{_sysconfdir}/bacula/bconsole.conf
+%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bconsole.conf
 %{_mandir}/man8/bconsole.8*
 
 
@@ -757,7 +758,7 @@ fi
 %defattr(-,root,root,-)
 %config %{_sysconfdir}/security/console.apps/bgnome-console
 %config %{_sysconfdir}/pam.d/bgnome-console
-%config(noreplace) %{_sysconfdir}/bacula/bgnome-console.conf
+%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bgnome-console.conf
 %{_bindir}/gnome-console
 %{_sbindir}/bgnome-console
 %{_mandir}/man1/bacula-bgnome-console.1.gz
@@ -770,7 +771,7 @@ fi
 %defattr(-,root,root,-)
 %config %{_sysconfdir}/security/console.apps/wxconsole
 %config %{_sysconfdir}/pam.d/wxconsole
-%config(noreplace) %{_sysconfdir}/bacula/bwxconsole.conf
+%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bwxconsole.conf
 %{_bindir}/wxconsole
 %{_sbindir}/bwxconsole
 %{_mandir}/man1/bacula-bwxconsole.1*
@@ -894,7 +895,7 @@ fi
 %files traymonitor
 %defattr(-,root,root,-)
 %{_sbindir}/bacula-tray-monitor
-%config(noreplace) %{_sysconfdir}/bacula/tray-monitor.conf
+%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/tray-monitor.conf
 %{_mandir}/man1/bacula-tray-monitor.1*
 %{_datadir}/applications/fedora-bacula-traymonitor.desktop
 %{_datadir}/pixmaps/bacula-tray-monitor.xpm
@@ -934,6 +935,8 @@ fi
 - Dropped scheduler-next-hour patch, applied upstream.
 - Dropped verify patch, applied upstream.
 - Dropped tls-disconnect patch, applied upstream.
+- Fix for 426791.
+- Introduced patch fuzz workaround, will fix.
 
 * Mon Jul  7 2008 Tom "spot" Callaway <tcallawa@redhat.com> - 2.0.3-14
 - fix conditional comparison
