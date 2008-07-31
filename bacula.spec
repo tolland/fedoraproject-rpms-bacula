@@ -8,8 +8,8 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 2.2.8
-Release: 2%{?dist}
+Version: 2.4.2
+Release: 1%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -922,6 +922,9 @@ fi
 
 
 %changelog
+* Thu Jul 31 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.2-1
+- Update to 2.4.2.
+
 * Wed Jul 30 2008 Andreas Thienemann <athienem@redhat.com> - 2.2.8-2
 - Fixed %%{fedora} comparision, making bacula-sqlite build on rawhide
 
