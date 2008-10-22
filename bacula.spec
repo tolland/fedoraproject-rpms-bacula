@@ -8,8 +8,8 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 2.4.2
-Release: 2%{?dist}
+Version: 2.4.3
+Release: 1%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -930,6 +930,9 @@ fi
 
 
 %changelog
+* Wed Oct 22 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.3-1
+- Update to 2.4.3.
+
 * Tue Sep 09 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.2-2
 - Logrotate fix. BZ 457894.
 - Alternatives fix. BZ 458432.
