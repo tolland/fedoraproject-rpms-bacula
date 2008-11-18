@@ -964,6 +964,7 @@ fi
 %changelog
 * Mon Nov 17 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.3-3
 - Added upstream orphaned jobs patch.
+- Fixed logrotate file.
 
 * Mon Nov 10 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.3-2
 - Added bat.  BZ 470800.
