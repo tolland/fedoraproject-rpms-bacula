@@ -9,7 +9,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.4.3
-Release: 2%{?dist}
+Release: 3%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -37,6 +37,7 @@ Patch3: bacula-pamd.patch
 #Patch8: 2.0.3-verify.patch
 #Patch9: 2.0.3-tls-disconnect.patch
 #Patch10: bacula-web-smarty.patch
+Patch11: bacula-2.4.3-orphaned-jobs.patch
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: openssl-devel, atk-devel, ncurses-devel, pango-devel, perl
@@ -342,6 +343,7 @@ pushd bacula-%{version}
 #%patch7 -p0
 #%patch8 -p0
 #%patch9 -p0
+%patch11 -p0
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -960,6 +962,9 @@ fi
 
 
 %changelog
+* Mon Nov 17 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.3-3
+- Added upstream orphaned jobs patch.
+
 * Mon Nov 10 2008 Jon Ciesla <limb@jcomserv.net> - 2.4.3-2
 - Added bat.  BZ 470800.
 
