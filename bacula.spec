@@ -4,12 +4,11 @@
 %define docs_version	%{version}
 %define gui_version	%{version}
 %define config_dir	%{_sysconfdir}/bacula
-%define _default_patch_fuzz 2
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.4.3
-Release: 4%{?dist}
+Release: 5%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -986,6 +985,9 @@ fi
 
 
 %changelog
+* Wed Dec 10 2008 Jon Ciesla <limb@jcomserv.net - 2.4.3-5
+- Re-diffed fuzzy bacula-director-configuration and bacula-config patches.
+
 * Mon Dec 1 2008 Andreas Thienemann <andreas@bawue.net> - 2.4.3-4
 - Fixed dependency "issues" #473627 by adding the sysconfdir subpackage.
 

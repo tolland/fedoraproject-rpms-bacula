@@ -1,34 +1,17 @@
---- bacula-1.38.11/src/dird/bacula-dir.conf.in.orig	2006-09-03 03:13:26.000000000 +0200
-+++ bacula-1.38.11/src/dird/bacula-dir.conf.in	2006-09-03 03:14:46.000000000 +0200
-@@ -15,7 +15,7 @@
- Director {                            # define myself
-   Name = @hostname@-dir
-   DIRport = @dir_port@                # where we listen for UA connections
+--- bacula-2.4.3/src/dird/bacula-dir.conf.in.orig	2008-12-10 08:59:18.000000000 -0600
++++ bacula-2.4.3/src/dird/bacula-dir.conf.in	2008-12-10 08:59:18.000000000 -0600
+@@ -18 +18 @@
 -  QueryFile = "@scriptdir@/query.sql"
 +  QueryFile = "/etc/bacula/query.sql"
-   WorkingDirectory = "@working_dir@"
-   PidDirectory = "@piddir@"
-   Maximum Concurrent Jobs = 1
-@@ -101,11 +101,10 @@
- #    if you have other partitons such as /usr or /home
- #    you will probably want to add them too.
- #
+@@ -108,3 +108,2 @@
 -#  By default this is defined to point to the Bacula build
 -#    directory to give a reasonable FileSet to backup to
 -#    disk storage during initial testing.
 +#  This File-directive would backup your whole filesystem.
 +#    It is disabled by default
- #
+@@ -112 +111 @@
 -    File = @BUILD_DIR@
-+#    File = /
-   }
- 
- #
-@@ -266,7 +266,7 @@
-   mailcommand = "@sbindir@/bsmtp -h @smtp_host@ -f \"\(Bacula\) %r\" -s \"Bacula daemon message\" %r"
-   mail = @job_email@ = all, !skipped
-   console = all, !skipped, !saved
++    File = /
+@@ -263 +262 @@
 -  append = "@working_dir@/log" = all, !skipped
 +  append = "/var/log/bacula.log" = all, !skipped
- }
-
