@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.4.3
-Release: 5%{?dist}
+Release: 6%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -564,13 +564,16 @@ install -m 644 -D bacula-sqlite/scripts/bgnome-console.console_apps %{buildroot}
 install -m 644 -D bacula-sqlite/src/wx-console/wxwin16x16.xpm %{buildroot}%{_datadir}/pixmaps/wxwin16x16.xpm
 install -m 644 -D bacula-sqlite/scripts/wxconsole.pamd %{buildroot}%{_sysconfdir}/pam.d/wxconsole
 install -m 644 -D bacula-sqlite/scripts/wxconsole.desktop.consolehelper %{buildroot}%{_sysconfdir}/security/console.apps/wxconsole
+#bat.pamd is broken.
+install -m 644 -D bacula-sqlite/scripts/bgnome-console.pamd %{buildroot}%{_sysconfdir}/pam.d/bat
+install -m 644 -D bacula-sqlite/scripts/bat.desktop.consolehelper %{buildroot}%{_sysconfdir}/security/console.apps/bat
 install -m 644 -D bacula-sqlite/src/tray-monitor/generic.xpm %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.xpm
 install -m 644 -D bacula-sqlite/src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bat_icon.png
 
 
 ln -sf consolehelper %{buildroot}%{_bindir}/gnome-console
 ln -sf consolehelper %{buildroot}%{_bindir}/wxconsole
-#ln -sf consolehelper %{buildroot}%{_bindir}/bat
+ln -sf consolehelper %{buildroot}%{_bindir}/bat
 install -m 755 bacula-sqlite/src/qt-console/bat %{buildroot}%{_sbindir}
 
 desktop-file-install --vendor="fedora" --dir=%{buildroot}%{_datadir}/applications %{SOURCE3}
@@ -821,10 +824,10 @@ fi
 
 %files console-bat
 %defattr(-,root,root,-)
-#%config %{_sysconfdir}/security/console.apps/bat
-#%config %{_sysconfdir}/pam.d/bat
+%config %{_sysconfdir}/security/console.apps/bat
+%config %{_sysconfdir}/pam.d/bat
 %attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bat.conf
-#%{_bindir}/bat
+%{_bindir}/bat
 %{_sbindir}/bat
 %{_mandir}/man1/bat.1.gz
 %{_datadir}/applications/fedora-bacula-bat.desktop
@@ -985,6 +988,9 @@ fi
 
 
 %changelog
+* Fri Dec 12 2008 Jon Ciesla <limb@jcomserv.net - 2.4.3-6
+- Fix consolehelper behaviour for bat.
+
 * Wed Dec 10 2008 Jon Ciesla <limb@jcomserv.net - 2.4.3-5
 - Re-diffed fuzzy bacula-director-configuration and bacula-config patches.
 
