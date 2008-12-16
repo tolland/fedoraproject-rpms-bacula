@@ -7,4 +7,4 @@
 +++ configure	2008-12-15 14:46:32.000000000 -0600
 @@ -15624 +15624 @@
 -	  for ver in python2.2 python2.3 python2.4 python2.5; do
-+	  for ver in python2.2 python2.3 python2.4 python2.5 python 2.6; do
++	  for ver in python2.2 python2.3 python2.4 python2.5 python2.6; do
