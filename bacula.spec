@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 2.4.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -990,6 +990,9 @@ fi
 
 
 %changelog
+* Fri Jan 23 2009 Jon Ciesla <limb@jcomserv.net - 2.4.4-2
+- Rebuild against mysql 5.1.
+
 * Mon Jan 05 2009 Jon Ciesla <limb@jcomserv.net - 2.4.4-1
 - Update to new upstream, 2.4.4.
 - Dropped orphaned jobs patch, python 2.6 patch, applied upstream.
