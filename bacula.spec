@@ -7,8 +7,8 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 2.4.4
-Release: 3%{?dist}
+Version: 3.0.0
+Release: 1%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -423,6 +423,7 @@ export CPPFLAGS=-I%{_includedir}/ncurses
 	--with-x \
 	--enable-bat \
 	--with-qwt=/usr/lib \
+	--disable-libtool \
 	$*
 # Scratch this, it is trouble
 #	--with-readline \
@@ -623,6 +624,9 @@ chmod 755 %{buildroot}%{_sbindir}/*
 chmod 755 %{buildroot}%{_libexecdir}/bacula/*
 chmod 644 %{buildroot}%{_libexecdir}/bacula/btraceback.*
 
+# Remove extra docs
+rm -rf %{buildroot}%{_datadir}/doc/bacula/
+
 %clean
 rm -rf %{buildroot}
 
@@ -795,7 +799,9 @@ fi
 %{_mandir}/man8/btraceback.8*
 %dir %attr(750, bacula, bacula) %{_localstatedir}/log/bacula
 %dir %attr(750, bacula, bacula) %{_localstatedir}/spool/bacula
-
+%{_sbindir}/bacula
+%{_libdir}/bpipe-fd.so
+/usr/libexec/bacula/mtx-changer.conf
 
 %files client
 %defattr(-,root,root,-)
@@ -971,12 +977,13 @@ fi
 
 %files docs
 %defattr(-,root,root,-)
-%doc bacula-docs-%{docs_version}/bacula-web/bacula-web.pdf
-%doc bacula-docs-%{docs_version}/bacula-web/bacula-web/
-%doc bacula-docs-%{docs_version}/developers/developers.pdf
-%doc bacula-docs-%{docs_version}/developers/developers/
-%doc bacula-docs-%{docs_version}/manual/bacula.pdf
-%doc bacula-docs-%{docs_version}/manual/bacula/
+%doc bacula-docs-%{docs_version}/manuals/en/install/install.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/problems/problems.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/console/console.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/utility/utility.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/concepts/concepts.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/catalog/catalog.pdf
+%doc bacula-docs-%{docs_version}/manuals/en/developers/developers.pdf
 
 
 #%files web
@@ -990,6 +997,9 @@ fi
 
 
 %changelog
+* Tue Apr 21 2009 Jon Ciesla <limb@jcomserv.net - 3.0.0-1
+- Update to new upstream, 3.0.0.
+
 * Mon Feb 23 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.4.4-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_11_Mass_Rebuild
 
