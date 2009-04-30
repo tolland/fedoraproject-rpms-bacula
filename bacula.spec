@@ -7,7 +7,7 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 3.0.0
+Version: 3.0.1
 Release: 1%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
@@ -997,6 +997,9 @@ fi
 
 
 %changelog
+* Thu Apr 30 2009 Jon Ciesla <limb@jcomserv.net - 3.0.1-1
+- Update to new upstream, 3.0.1.
+
 * Tue Apr 21 2009 Jon Ciesla <limb@jcomserv.net - 3.0.0-1
 - Update to new upstream, 3.0.0.
 
