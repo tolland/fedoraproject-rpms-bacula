@@ -7,8 +7,8 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 3.0.1
-Release: 1%{?dist}
+Version: 3.0.2
+Release: 0%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -238,7 +238,7 @@ different computers. It is based on a client/server architecture.
 %package console
 Summary: Bacula management console
 Group: System Environment/Daemons
-Requires: bacula-sysconfdir = %{version}-%{release}
+Requires: bacula-common = %{version}-%{release}
 
 %description console
 Bacula is a set of programs that allow you to manage the backup,
@@ -252,7 +252,7 @@ backup system.
 %package console-gnome
 Summary: Bacula console for the Gnome desktop environment
 Group: System Environment/Daemons
-Requires: bacula-sysconfdir = %{version}-%{release}
+Requires: bacula-common = %{version}-%{release}
 Requires: usermode
 
 %description console-gnome
@@ -265,7 +265,7 @@ This package contains the gnome version of the bacula management console
 %package console-bat
 Summary: Bacula bat console
 Group: System Environment/Daemons
-Requires: bacula-sysconfdir = %{version}-%{release}
+Requires: bacula-common = %{version}-%{release}
 Requires: usermode
 
 %description console-bat
@@ -279,7 +279,7 @@ This package contains the bat version of the bacula management console
 %package console-wxwidgets
 Summary: Bacula console using the wx widgets toolkit
 Group: System Environment/Daemons
-Requires: bacula-sysconfdir = %{version}-%{release}
+Requires: bacula-common = %{version}-%{release}
 Requires: usermode
 
 %description console-wxwidgets
@@ -997,6 +997,11 @@ fi
 
 
 %changelog
+* Tue Jul 21 2009 Jon Ciesla <limb@jcomserv.net - 3.0.2-0
+- Update to new upstream, 3.0.2.
+- Put full paths in desktop files. BZ 426790.
+- Moved console requires from sysconfdir to common BZ 505755.
+
 * Thu Apr 30 2009 Jon Ciesla <limb@jcomserv.net - 3.0.1-1
 - Update to new upstream, 3.0.1.
 
