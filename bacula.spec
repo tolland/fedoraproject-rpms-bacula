@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 3.0.2
-Release: 3%{?dist}
+Release: 4%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1005,6 +1005,9 @@ fi
 
 
 %changelog
+* Fri Aug 21 2009 Tomas Mraz <tmraz@redhat.com> - 3.0.2-4
+- rebuilt with new openssl
+
 * Mon Aug 10 2009 Jon Ciesla <limb@jcomserv.net - 3.0.2-3
 - Dropped user/group removal per guidelines.
 - Added -common dep to traymonitor.
