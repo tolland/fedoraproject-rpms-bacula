@@ -229,7 +229,6 @@ Summary: Common Bacula utilities
 Group: System Environment/Daemons
 Requires: bacula-sysconfdir = %{version}-%{release}
 Requires(pre): fedora-usermgmt
-Requires(postun): fedora-usermgmt
 
 %description common
 Bacula is a set of programs that allow you to manage the backup,
@@ -1004,7 +1003,7 @@ fi
 
 %changelog
 * Tue Dec 08 2009 Jon Ciesla <limb@jcomserv.net - 3.0.3-5
-- Drop broken postun scriptlet, BZ 545226.
+- Drop broken postun scriptlet and dep, BZ 545226.
 
 * Thu Dec 03 2009 Jon Ciesla <limb@jcomserv.net - 3.0.3-4
 - Fix applybaculadate location.
