@@ -1,11 +1,3 @@
---- bacula-2.4.3/src/gnome2-console/bgnome-console.conf.in.orig	2008-12-10 10:12:18.000000000 -0600
-+++ bacula-2.4.3/src/gnome2-console/bgnome-console.conf.in	2008-12-10 10:12:18.000000000 -0600
-@@ -6 +6 @@
--  Name = @basename@-dir
-+  Name = bacula-dir
-@@ -8 +8 @@
--  address = @hostname@
-+  address = server.example.com
 --- bacula-2.4.3/src/dird/bacula-dir.conf.in.orig	2008-12-10 10:17:27.000000000 -0600
 +++ bacula-2.4.3/src/dird/bacula-dir.conf.in	2008-12-10 10:17:27.000000000 -0600
 @@ -16 +16 @@
