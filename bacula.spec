@@ -7,7 +7,7 @@
 
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
-Version: 5.0.1
+Version: 5.0.2
 Release: 1%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
@@ -39,8 +39,9 @@ Patch3: bacula-pamd.patch
 #Patch10: bacula-web-smarty.patch
 #Patch11: bacula-2.4.3-orphaned-jobs.patch
 #Patch12: bacula-2.4.3-python26.patch
-Patch13: bacula-3.0.2-openssl.patch
+#Patch13: bacula-3.0.2-openssl.patch
 Patch14: bacula-5.0.1-dsolink.patch
+Patch15: bacula-5.0.2-openssl.patch
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: openssl-devel, atk-devel, ncurses-devel, pango-devel, perl
@@ -367,8 +368,9 @@ pushd bacula-%{version}
 #%patch9 -p0
 #%patch11 -p0
 #%patch12 -p0
-%patch13 -p2 -b .openssl
+#%patch13 -p2 -b .openssl
 %patch14 -p2
+%patch15 -p2 -b .openssl
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -1010,6 +1012,10 @@ fi
 
 
 %changelog
+* Thu Apr 29 2010 Jon Ciesla <limb@jcomserv.net - 5.0.2-1
+- New upstream, 5.0.2.
+- Updated openssl patch.
+
 * Thu Feb 25 2010 Jon Ciesla <limb@jcomserv.net - 5.0.1-1
 - New upstream, 5.0.1.
 
