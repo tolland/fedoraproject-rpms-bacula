@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -470,6 +470,15 @@ pushd bacula-sqlite
 	echo 'depending on your release version you are building on.'
 	exit 1
 %endif
+
+#Regen bat qt project file and build
+pushd src
+pushd qt-console
+/usr/bin/qmake-qt4
+make
+popd
+popd
+
 popd
 
 # Build MySQL director
@@ -1012,6 +1021,10 @@ fi
 
 
 %changelog
+* Wed May 19 2010 Jon Ciesla <limb@jcomserv.net - 5.0.2-2
+- Corrected bat build, BZ 593149.
+- Corrected ssl patch.
+
 * Thu Apr 29 2010 Jon Ciesla <limb@jcomserv.net - 5.0.2-1
 - New upstream, 5.0.2.
 - Updated openssl patch.
