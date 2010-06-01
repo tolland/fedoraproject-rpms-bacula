@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.2
-Release: 2%{?dist}
+Release: 3%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1021,6 +1021,9 @@ fi
 
 
 %changelog
+* Tue Jun 01 2010 Jon Ciesla <limb@jcomserv.net - 5.0.2-3
+- Corrected ssl patch, court. jgorig.
+
 * Wed May 19 2010 Jon Ciesla <limb@jcomserv.net - 5.0.2-2
 - Corrected bat build, BZ 593149.
 - Corrected ssl patch.
