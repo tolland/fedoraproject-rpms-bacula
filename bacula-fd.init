@@ -30,7 +30,7 @@ checkconf() {
 	# If yes, refuse to start, the user has never touched the config.
 	grep -q '_PASSWORD@@' $CONFIG
 	if [ $? -eq 0 ]; then
-		echo -n "Error: Not been configured"
+		echo -n "Error: Program has not been configured"
 		echo_failure
 		echo
 		exit 1
@@ -39,6 +39,8 @@ checkconf() {
 
 
 start() {
+	[ "$EUID" != "0" ] && exit 4
+
 	echo -n "Starting $prog: "
 	checkconf
 	daemon $prog $OPTS
@@ -49,6 +51,8 @@ start() {
 }	
 
 stop() {
+	[ "$EUID" != "0" ] && exit 4
+
 	echo -n "Shutting down $prog: "
 	killproc $prog
 	RETVAL=$?
@@ -67,23 +71,22 @@ case "$1" in
     status)
 		status $prog
 		;;
-    restart)
-    	stop
+    restart|force-reload)
+		stop
 		start
-		RETVAL=$?
 		;;
     reload)
 		;;
-    condrestart)
+    condrestart|try-restart)
 		if [ -f /var/lock/subsys/$prog ]; then
 			stop
 			start
-			RETVAL=$?
 		fi
 		;;
     *)
-	echo "Usage: $prog {start|stop|status|reload|restart}"
-	exit 1
+	echo "Usage: $prog {start|stop|restart|condrestart|try-restart|reload|force-reload|status|usage}"
+	[ "$1" = "usage" ] && exit 0
+	exit 2
 	;;
 esac
 exit $?
