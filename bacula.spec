@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.2
-Release: 5%{?dist}
+Release: 6%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1000,6 +1000,9 @@ fi
 
 
 %changelog
+* Wed Jul 14 2010 Dan Horák <dan@danny.cz> - 5.0.2-6
+- rebuilt against wxGTK-2.8.11-2
+
 * Thu Jun 3 2010 Jan Görig <jgorig@redhat.com> 5.0.2-5
 - removed no longer needed sysconfig subpackage (#593307]
 - build with $RPM_OPT_FLAGS, show compiler commands in build log (#575425)
