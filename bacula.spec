@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.2
-Release: 6%{?dist}
+Release: 8%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -44,6 +44,7 @@ Patch3: bacula-pamd.patch
 Patch14: bacula-5.0.1-dsolink.patch
 Patch15: bacula-5.0.2-openssl.patch
 Patch16: bacula-5.0.2-config.patch
+Patch17: bacula-5.0.2-python27.patch
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: openssl-devel, atk-devel, ncurses-devel, pango-devel, perl
@@ -356,6 +357,7 @@ pushd bacula-%{version}
 %patch14 -p2
 %patch15 -p2 -b .openssl
 %patch16 -p2 -b .config
+%patch17 -p0 -b .python27
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -1000,6 +1002,12 @@ fi
 
 
 %changelog
+* Fri Jul 30 2010 Jon Ciesla <limb@jcomserv.net> - 5.0.2-8
+- Patched configure scripts for Python 2.7.
+
+* Fri Jul 30 2010 Jon Ciesla <limb@jcomserv.net> - 5.0.2-7
+- Rebuild against Python 2.7.
+
 * Wed Jul 14 2010 Dan Horák <dan@danny.cz> - 5.0.2-6
 - rebuilt against wxGTK-2.8.11-2
 
