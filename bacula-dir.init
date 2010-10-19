@@ -25,12 +25,20 @@ prog="bacula-dir"
 CONFIG="/etc/bacula/bacula-dir.conf"
 OPTS="-c $CONFIG"
 
+if [ "$DIR_USER" != '' ]; then
+	OPTS="$OPTS -u $DIR_USER"
+fi
+
+if [ "$DIR_GROUP" != '' ]; then
+	OPTS="$OPTS -g $DIR_GROUP"
+fi
+
 checkconf() {
 	# Check if we still have our @@PLACEHOLDERS@@ in the config.
 	# If yes, refuse to start, the user has never touched the config.
 	grep -q '^[^#].*_PASSWORD@@' $CONFIG
 	if [ $? -eq 0 ]; then
-		echo -n "Error: Program has not been configured"
+		echo -n "Error: Default password in config"
 		echo_failure
 		echo
 		exit 1
