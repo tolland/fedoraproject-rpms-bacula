@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 4%{?dist}
+Release: 5%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -30,7 +30,7 @@ Source14: bacula-wxconsole.console_apps
 Source15: bacula-fd.sysconfig
 Source16: bacula-dir.sysconfig
 Source17: bacula-sd.sysconfig
-Patch0: bacula-director-configuration.patch
+#Patch0: bacula-director-configuration.patch
 Patch1: bacula-config.patch
 #Patch2: bacula-wxconsole.patch
 Patch3: bacula-pamd.patch
@@ -49,6 +49,8 @@ Patch15: bacula-5.0.2-openssl.patch
 Patch16: bacula-5.0.2-config.patch
 Patch17: bacula-5.0.2-python27.patch
 Patch18: bacula-5.0.3-dsolink.patch
+Patch19: bacula-5.0.3-log-path.patch
+Patch20: bacula-5.0.3-sqlite-priv.patch
 
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -346,7 +348,7 @@ This package contains the documentation for most of the bacula-packages.
 
 # Patching and other source preparation
 pushd bacula-%{version}
-%patch0 -p1
+#%patch0 -p1
 %patch1 -p1
 #%patch2 -p1
 %patch3 -p1
@@ -364,6 +366,8 @@ pushd bacula-%{version}
 %patch16 -p2 -b .config
 %patch17 -p0 -b .python27
 %patch18 -p2
+%patch19 -p2 -b .log-path
+%patch20 -p0 -b .priv
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -712,17 +716,17 @@ fi
 
 %post storage-mysql
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.mysql 50 \
-	--slave /usr/sbin/dbcheck bacula-bscan /usr/sbin/bscan.mysql 
+	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.mysql 
 
 
 %post storage-sqlite
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.sqlite 40 \
-	--slave /usr/sbin/dbcheck bacula-bscan /usr/sbin/bscan.sqlite
+	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.sqlite
 
 
 %post storage-postgresql
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.postgresql 60 \
-	--slave /usr/sbin/dbcheck bacula-bscan /usr/sbin/bscan.postgresql
+	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.postgresql
 
 
 %preun storage-mysql
@@ -870,7 +874,7 @@ fi
 %files director-common
 %defattr(-,root,root,-)
 %doc bacula-%{version}/updatedb/
-%config(noreplace) %{_sysconfdir}/bacula/bacula-dir.conf
+%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bacula-dir.conf
 %config(noreplace) %{_sysconfdir}/bacula/query.sql
 %config %{_sysconfdir}/logwatch/conf/logfiles/bacula.conf
 %config %{_sysconfdir}/logwatch/conf/services/bacula.conf
@@ -1018,6 +1022,12 @@ fi
 
 
 %changelog
+* Tue Nov 23 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-5
+- Fixed alternatives for dbcheck (#650224)
+- Moved director log file to /var/log/bacula/
+- Changed permission of bacula-dir.conf (RHEL #651786)
+- SQLite database is created as bacula user
+
 * Tue Oct 19 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-4
 - Fixed initscripts and changed default group of bacula-sd (#629697)
 - Better warning for non-configured password (#556669)
