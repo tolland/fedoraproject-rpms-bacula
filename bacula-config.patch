@@ -91,8 +91,9 @@
 @@ -26 +26 @@
 -  Name = @basename@-dir
 +  Name = bacula-dir
-@@ -28 +27,0 @@
+@@ -28 +28 @@
 -  address = @hostname@
++  Address = director.example.com
 --- bacula-2.4.3/src/qt-console/bat.conf.in.orig	2008-12-10 10:27:02.000000000 -0600
 +++ bacula-2.4.3/src/qt-console/bat.conf.in	2008-12-10 10:27:02.000000000 -0600
 @@ -6 +6 @@

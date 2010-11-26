@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 5%{?dist}
+Release: 6%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -51,6 +51,7 @@ Patch17: bacula-5.0.2-python27.patch
 Patch18: bacula-5.0.3-dsolink.patch
 Patch19: bacula-5.0.3-log-path.patch
 Patch20: bacula-5.0.3-sqlite-priv.patch
+Patch21: bacula-5.0.3-tray-dir.patch
 
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -368,6 +369,7 @@ pushd bacula-%{version}
 %patch18 -p2
 %patch19 -p2 -b .log-path
 %patch20 -p0 -b .priv
+%patch21 -p2 -b .tray-dir
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -716,17 +718,17 @@ fi
 
 %post storage-mysql
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.mysql 50 \
-	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.mysql 
+	--slave /usr/sbin/bscan bacula-bscan /usr/sbin/bscan.mysql 
 
 
 %post storage-sqlite
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.sqlite 40 \
-	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.sqlite
+	--slave /usr/sbin/bscan bacula-bscan /usr/sbin/bscan.sqlite
 
 
 %post storage-postgresql
 /usr/sbin/alternatives --install /usr/sbin/bcopy bacula-sd /usr/sbin/bcopy.postgresql 60 \
-	--slave /usr/sbin/dbcheck bacula-dbcheck /usr/sbin/dbcheck.postgresql
+	--slave /usr/sbin/bscan bacula-bscan /usr/sbin/bscan.postgresql
 
 
 %preun storage-mysql
@@ -1022,6 +1024,11 @@ fi
 
 
 %changelog
+* Fri Nov 26 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-6
+- Fixed previous fix of alternatives
+- Changed initscript return value for non-configured service
+- Director address is required in tray-monitor config now (#626490)
+
 * Tue Nov 23 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-5
 - Fixed alternatives for dbcheck (#650224)
 - Moved director log file to /var/log/bacula/

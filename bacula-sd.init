@@ -40,7 +40,7 @@ checkconf() {
 		echo -n "Error: Default password in config"
 		echo_failure
 		echo
-		exit 1
+		exit 6
 	fi
 }
 
