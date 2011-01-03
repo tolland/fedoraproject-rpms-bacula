@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 6%{?dist}
+Release: 7%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1024,6 +1024,9 @@ fi
 
 
 %changelog
+* Mon Jan 03 2011 Jon Ciesla <limb@jcomserv.net> - 5.0.3-7
+- Rebuild for MySQL 5.5.
+
 * Fri Nov 26 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-6
 - Fixed previous fix of alternatives
 - Changed initscript return value for non-configured service
