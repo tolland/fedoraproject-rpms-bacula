@@ -52,6 +52,7 @@ Patch18: bacula-5.0.3-dsolink.patch
 Patch19: bacula-5.0.3-log-path.patch
 Patch20: bacula-5.0.3-sqlite-priv.patch
 Patch21: bacula-5.0.3-tray-dir.patch
+Patch22: bacula-5.0.3-mysql55.patch
 
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -370,6 +371,7 @@ pushd bacula-%{version}
 %patch19 -p2 -b .log-path
 %patch20 -p0 -b .priv
 %patch21 -p2 -b .tray-dir
+%patch22 -p0 -b .mysql55
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -1025,7 +1027,7 @@ fi
 
 %changelog
 * Mon Jan 03 2011 Jon Ciesla <limb@jcomserv.net> - 5.0.3-7
-- Rebuild for MySQL 5.5.
+- Rebuild for MySQL 5.5, with patch.
 
 * Fri Nov 26 2010 Jan Görig <jgorig@redhat.com> - 5.0.3-6
 - Fixed previous fix of alternatives
