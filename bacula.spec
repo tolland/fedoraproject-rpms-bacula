@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 8%{?dist}
+Release: 9%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1026,6 +1026,9 @@ fi
 
 
 %changelog
+* Wed Mar 23 2011 Dan Horák <dan@danny.cz> - 5.0.3-9
+- rebuilt for mysql 5.5.10 (soname bump in libmysqlclient)
+
 * Mon Feb 07 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 5.0.3-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
 
