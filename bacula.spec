@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 11%{?dist}
+Release: 12%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1069,6 +1069,9 @@ fi
 
 
 %changelog
+* Fri Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
+- fixed restart option in service files (#745529)
+
 * Fri Sep  9 2011 Tom Callaway <spot@fedoraproject.org> - 5.0.3-11
 - add missing scriptlets
 

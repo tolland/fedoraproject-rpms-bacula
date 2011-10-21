@@ -11,7 +11,7 @@ EnvironmentFile=-/etc/sysconfig/bacula-dir
 ExecStartPre=/usr/sbin/bacula-checkconf $CONFIG
 ExecStart=/usr/sbin/bacula-dir -f -c $CONFIG -u $DIR_USER -g $DIR_GROUP
 StandardOutput=syslog
-Restart=restart-always
+Restart=always
 
 [Install]
 WantedBy=multi-user.target

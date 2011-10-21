@@ -12,7 +12,7 @@ ExecStartPre=/usr/sbin/bacula-checkconf $CONFIG
 ExecStart=/usr/sbin/bacula-fd -f -c $CONFIG -u $FD_USER -g $FD_GROUP
 IOSchedulingClass=idle
 StandardOutput=syslog
-Restart=restart-always
+Restart=always
 
 [Install]
 WantedBy=multi-user.target

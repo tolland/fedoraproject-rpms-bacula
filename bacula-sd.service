@@ -11,7 +11,7 @@ EnvironmentFile=-/etc/sysconfig/bacula-sd
 ExecStartPre=/usr/sbin/bacula-checkconf $CONFIG
 ExecStart=/usr/sbin/bacula-sd -f -c $CONFIG -u $SD_USER -g $SD_GROUP
 StandardOutput=syslog
-Restart=restart-always
+Restart=always
 
 [Install]
 WantedBy=multi-user.target
