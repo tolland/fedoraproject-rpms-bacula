@@ -8,7 +8,7 @@
 Summary: Cross platform network backup for Linux, Unix, Mac and Windows
 Name: bacula
 Version: 5.0.3
-Release: 12%{?dist}
+Release: 13%{?dist}
 # See LICENSE for details
 License: GPLv2 with exceptions
 Group: System Environment/Daemons
@@ -1074,6 +1074,9 @@ fi
 
 
 %changelog
+* Thu Oct 3 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-13
+- fixed creating of bacula MySQL tables and bump
+
 * Fri Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
 - fixed restart option in service files (#745529)
 - fixed creating of bacula MySQL tables (#724894)
