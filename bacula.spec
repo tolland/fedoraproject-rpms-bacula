@@ -1074,7 +1074,7 @@ fi
 
 
 %changelog
-* Thu Oct 3 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-13
+* Thu Nov 3 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-13
 - fixed creating of bacula MySQL tables and bump
 
 * Fri Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
