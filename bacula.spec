@@ -52,6 +52,7 @@ Patch19: bacula-5.0.3-log-path.patch
 Patch20: bacula-5.0.3-sqlite-priv.patch
 Patch21: bacula-5.0.3-tray-dir.patch
 Patch22: bacula-5.0.3-mysql55.patch
+Patch23: bacula-5.0.3-maxvalue.patch
 
 URL: http://www.bacula.org
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -380,6 +381,10 @@ pushd bacula-%{version}
 %patch20 -p0 -b .priv
 %patch21 -p2 -b .tray-dir
 %patch22 -p0 -b .mysql55
+#quoting MaxValue in sql scripts
+%patch23 -p1 -b .maxvalue
+
+
 
 # Remove execution permissions from files we're packaging as docs later on
 find examples -type f | xargs chmod -x
@@ -1071,6 +1076,7 @@ fi
 %changelog
 * Fri Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
 - fixed restart option in service files (#745529)
+- fixed creating of bacula MySQL tables (#724894)
 
 * Fri Sep  9 2011 Tom Callaway <spot@fedoraproject.org> - 5.0.3-11
 - add missing scriptlets
