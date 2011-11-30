@@ -1,0 +1,12 @@
+diff -up bacula-5.2.2/src/qt-console/bat.pro.in.optflags bacula-5.2.2/src/qt-console/bat.pro.in
+--- bacula-5.2.2/src/qt-console/bat.pro.in.optflags	2011-11-29 16:44:53.459899389 -0500
++++ bacula-5.2.2/src/qt-console/bat.pro.in	2011-11-29 16:48:46.749029323 -0500
+@@ -6,7 +6,7 @@
+ #
+ #   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ #    
+-CONFIG += qt debug @QWT@
++CONFIG += qt release @QWT@
+ 
+ bins.path = /$(DESTDIR)@sbindir@
+ bins.files = bat
