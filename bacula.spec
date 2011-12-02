@@ -384,7 +384,7 @@ make install DESTDIR=%{buildroot}
 rm -f %{buildroot}%{_libexecdir}/bacula/bconsole
 rm -f %{buildroot}%{_mandir}/man1/bacula-bwxconsole.1*
 rm -f %{buildroot}%{_mandir}/man1/bacula-tray-monitor.1*
-rm -f %{buildroot}%{_libdir}/libbaccats-%{version}.so
+# rm -f %{buildroot}%{_libdir}/libbaccats-%{version}.so
 
 mkdir -p %{buildroot}%{_bindir}
 
@@ -652,6 +652,7 @@ fi
 %{_libdir}/libbac-%{version}.so
 %{_libdir}/libbac.so
 %{_libdir}/libbaccats.so
+%attr(755,root,root) %ghost %{_libdir}/libbaccats-%{version}.so
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbaccfg.so
 %{_libdir}/libbacfind-%{version}.so
