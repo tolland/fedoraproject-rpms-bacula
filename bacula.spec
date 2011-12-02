@@ -652,7 +652,6 @@ fi
 %{_libdir}/libbac-%{version}.so
 %{_libdir}/libbac.so
 %{_libdir}/libbaccats.so
-%{_libdir}/libbaccats-%{version}.so
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbaccfg.so
 %{_libdir}/libbacfind-%{version}.so
