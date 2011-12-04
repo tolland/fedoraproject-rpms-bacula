@@ -651,16 +651,12 @@ fi
 %{_libexecdir}/%{name}/btraceback.mdb
 %{_libdir}/libbac-%{version}.so
 %{_libdir}/libbac.so
-%{_libdir}/libbaccats.so
-%attr(755,root,root) %ghost %{_libdir}/libbaccats-%{version}.so
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbaccfg.so
 %{_libdir}/libbacfind-%{version}.so
 %{_libdir}/libbacfind.so
 %{_libdir}/libbacpy-%{version}.so
 %{_libdir}/libbacpy.so
-%{_libdir}/libbacsql.so
-%{_libdir}/libbacsql-%{version}.so
 %{_mandir}/man1/bsmtp.1.gz
 %{_mandir}/man8/bacula.8.gz
 %{_mandir}/man8/btraceback.8.gz
@@ -719,6 +715,10 @@ fi
 %{_sbindir}/bscan
 %{_sbindir}/bwild
 %{_sbindir}/dbcheck
+%{_libdir}/libbaccats.so
+%attr(755,root,root) %ghost %{_libdir}/libbaccats-%{version}.so
+%{_libdir}/libbacsql.so
+%{_libdir}/libbacsql-%{version}.so
 %{_mandir}/man8/bacula-dir.8.gz
 %{_mandir}/man8/bregex.8.gz
 %{_mandir}/man8/bscan.8.gz
