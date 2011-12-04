@@ -254,7 +254,6 @@ Summary:		Bacula documentation
 Group:			Documentation
 %if 0%{?fedora} >= 11 || 0%{?rhel} >= 6
 BuildArch:		noarch
-Obsoletes:		bacula-docs%{?_isa}
 %endif
 
 %description docs
