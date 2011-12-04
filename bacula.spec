@@ -822,7 +822,7 @@ fi
 - Rename storage-common to storage and make it provide storage-common.
 - Move bscan to director-common.
 - Move storage scripts to storage.
-- Add html docs and make noarch package obsolete old arch one.
+- Add html docs.
 - Install dummy catalogue library and mark it as ghost.
 
 * Thu Dec 01 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-3
