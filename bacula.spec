@@ -32,8 +32,8 @@ Patch8:			bacula-5.2.2-qt-console-optflags.patch
 
 BuildRequires:		openssl-devel, ncurses-devel, perl, glibc-devel
 BuildRequires:		libstdc++-devel, libxml2-devel, zlib-devel
-BuildRequires:		mysql-devel, postgresql-devel
-BuildRequires:		desktop-file-utils, python-devel, sqlite-devel, sed
+BuildRequires:		mysql-devel, postgresql-devel, sqlite-devel
+BuildRequires:		desktop-file-utils, python-devel, lzo-devel, sed
 BuildRequires:		libacl-devel, latex2html, tetex-latex, tetex, ghostscript
 BuildRequires:		readline-devel
 
@@ -820,6 +820,7 @@ fi
 * Mon Dec 05 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-6
 - Removed leftover files and small rpmlint fixes.
 - Additional file moves between packages.
+- Enabled LZO compression (5.2.1 feature).
 
 * Mon Dec 05 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-5
 - Remove redundant user/group in service files.
