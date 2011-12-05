@@ -25,7 +25,6 @@ Source18:		bacula-checkconf
 Patch1:			bacula-5.2.2-config.patch
 Patch2:			bacula-5.0.2-openssl.patch
 Patch3:			bacula-5.2.2-queryfile.patch
-Patch4:			bacula-5.2.2-dsolink.patch
 Patch5:			bacula-5.0.3-log-path.patch
 Patch6:			bacula-5.0.3-sqlite-priv.patch
 Patch7:			bacula-5.2.1-bat-pamd.patch
@@ -278,7 +277,6 @@ Provides check_bacula support for Nagios.
 %patch1 -p1 -b .config
 %patch2 -p2 -b .openssl
 %patch3 -p1 -b .queryfile
-%patch4 -p1 -b .dsolink
 %patch5 -p2 -b .log-path
 %patch6 -p0 -b .priv
 %patch7 -p1 -b .bat-pamd
@@ -823,6 +821,7 @@ fi
 * Mon Dec 05 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-5
 - Remove redundant user/group in service files.
 - Reduce patching for what can be passed through configure.
+- Remove dsolink patch, not needed anymore.
 
 * Thu Dec 02 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-4
 - Rename storage-common to storage and make it provide storage-common.
