@@ -5,8 +5,6 @@ After=network.target
 
 [Service]
 Environment=CONFIG=/etc/bacula/bacula-dir.conf
-Environment=DIR_USER=bacula
-Environment=DIR_GROUP=bacula
 EnvironmentFile=-/etc/sysconfig/bacula-dir
 ExecStartPre=/usr/sbin/bacula-checkconf $CONFIG
 ExecStart=/usr/sbin/bacula-dir -f -c $CONFIG -u $DIR_USER -g $DIR_GROUP

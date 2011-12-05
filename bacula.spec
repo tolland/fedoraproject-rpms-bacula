@@ -818,6 +818,9 @@ fi
 
 
 %changelog
+* Mon Dec 05 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-5
+- Remove redundant user/group in service files.
+
 * Thu Dec 02 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-4
 - Rename storage-common to storage and make it provide storage-common.
 - Move bscan to director-common.

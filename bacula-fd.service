@@ -5,8 +5,6 @@ After=network.target
 
 [Service]
 Environment=CONFIG=/etc/bacula/bacula-fd.conf
-Environment=FD_USER=root
-Environment=FD_GROUP=root
 EnvironmentFile=-/etc/sysconfig/bacula-fd
 ExecStartPre=/usr/sbin/bacula-checkconf $CONFIG
 ExecStart=/usr/sbin/bacula-fd -f -c $CONFIG -u $FD_USER -g $FD_GROUP
