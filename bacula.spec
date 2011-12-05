@@ -1,6 +1,6 @@
 Name:			bacula
 Version:		5.2.2
-Release:		4%{?dist}
+Release:		5%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		GPLv2 with exceptions
@@ -24,7 +24,7 @@ Source17:		bacula-sd.sysconfig
 Source18:		bacula-checkconf
 Patch1:			bacula-5.2.2-config.patch
 Patch2:			bacula-5.0.2-openssl.patch
-Patch3:			bacula-5.0.2-config.patch
+Patch3:			bacula-5.2.2-queryfile.patch
 Patch4:			bacula-5.2.2-dsolink.patch
 Patch5:			bacula-5.0.3-log-path.patch
 Patch6:			bacula-5.0.3-sqlite-priv.patch
@@ -275,9 +275,9 @@ Provides check_bacula support for Nagios.
 %prep
 %setup -q
 %setup -q -a 1 -D -T
-%patch1 -p1
+%patch1 -p1 -b .config
 %patch2 -p2 -b .openssl
-%patch3 -p2 -b .config
+%patch3 -p1 -b .queryfile
 %patch4 -p1 -b .dsolink
 %patch5 -p2 -b .log-path
 %patch6 -p0 -b .priv
@@ -307,6 +307,7 @@ export CPPFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
 	--with-sd-group=disk \
 	--with-fd-user=root \
 	--with-fd-group=root \
+	--with-basename=bacula \
 	--with-dir-password=@@DIR_PASSWORD@@ \
 	--with-fd-password=@@FD_PASSWORD@@ \
 	--with-sd-password=@@SD_PASSWORD@@ \
@@ -314,6 +315,7 @@ export CPPFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
 	--with-mon-fd-password=@@MON_FD_PASSWORD@@ \
 	--with-mon-sd-password=@@MON_SD_PASSWORD@@ \
 	--with-working-dir=%{_localstatedir}/spool/bacula \
+	--with-logdir=%{_localstatedir}/log/bacula \
 	--with-scriptdir=%{_libexecdir}/bacula \
 	--with-plugindir=%{_libdir}/bacula \
 	--with-smtp-host=localhost \
@@ -820,6 +822,7 @@ fi
 %changelog
 * Mon Dec 05 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-5
 - Remove redundant user/group in service files.
+- Reduce patching for what can be passed through configure.
 
 * Thu Dec 02 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-4
 - Rename storage-common to storage and make it provide storage-common.
