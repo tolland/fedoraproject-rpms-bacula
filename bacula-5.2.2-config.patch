@@ -116,3 +116,14 @@ diff -Naur bacula-5.2.2.old/src/wx-console/bwx-console.conf.in bacula-5.2.2/src/
 +  address = director.example.com
    Password = "@dir_password@"
  }
+diff -Naur bacula-5.2.2.old/src/console/bconsole.conf.in bacula-5.2.2/src/console/bconsole.conf.in
+--- bacula-5.2.2.old/src/console/bconsole.conf.in	2011-12-07 18:16:49.956086547 +0100
++++ bacula-5.2.2/src/console/bconsole.conf.in	2011-12-07 18:17:15.458575195 +0100
+@@ -5,6 +5,6 @@
+ Director {
+   Name = @basename@-dir
+   DIRport = @dir_port@
+-  address = @hostname@
++  address = director.example.com
+   Password = "@dir_password@"
+ }
