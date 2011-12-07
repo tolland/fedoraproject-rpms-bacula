@@ -500,7 +500,7 @@ fi
 
 %preun director-sqlite
 if [ "$1" = 0 ]; then
-	/usr/sbin/alternatives --remove libbbaccats-%{version}.so %{_libdir}/libbaccats-sqlite3-%{version}.so
+	/usr/sbin/alternatives --remove libbaccats-%{version}.so %{_libdir}/libbaccats-sqlite3-%{version}.so
 fi
 
 
@@ -842,6 +842,7 @@ fi
 - Fixed building on RHEL/CentOS 4.
 - Split out libs package to remove dependency on bacula-common for
   bconsole, bat and check_bacula.
+- Fix typo in post scriptlet for director-sqlite.
 
 * Tue Dec 06 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-7
 - Added libcap for POSIX.1e capabilities in bacula-fd (5.0.0 feature).
