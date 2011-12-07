@@ -95,7 +95,7 @@ Bacula is a set of programs that allow you to manage the backup,
 recovery, and verification of computer data across a network of
 different computers. It is based on a client/server architecture.
 
-This package contains files common to all Bacula clients and daemons.
+This package contains files common to all Bacula daemons.
 
 
 %package director-common
