@@ -257,7 +257,6 @@ backup system.
 %package console-bat
 Summary:		Bacula bat console
 Group:			System Environment/Daemons
-Requires:		usermode
 
 %description console-bat
 Bacula is a set of programs that allow you to manage the backup,
