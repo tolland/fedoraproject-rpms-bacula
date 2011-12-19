@@ -1,10 +1,10 @@
 # Avoid dependency on fedora-usermgmt at install time by passing "--without fedora".
 # http://fedoraproject.org/wiki/PackageUserCreation
 # Otherwise you can trigger disabling by default by setting "% bcond_with fedora"
-%bcond_with fedora
+%bcond_without fedora
 
-%global uid		33
-%global username	bacula
+%global username    33
+%global uid         bacula
 
 Name:			bacula
 Version:		5.2.3
