@@ -1,3 +1,5 @@
+%bcond_without	fedora
+
 Name:			bacula
 Version:		5.2.3
 Release:		1%{?dist}
@@ -72,7 +74,6 @@ or damaged files.
 %package libs
 Summary:		Bacula libraries
 Group:			System Environment/Daemons
-Requires(pre):		fedora-usermgmt
 Obsoletes:		bacula-console-gnome <= 2.4
 Obsoletes:		bacula-sysconfdir <= 2.4, bacula-console-wxwidgets <= 5.0.3
 
@@ -856,6 +857,7 @@ fi
 %changelog
 * Mon Dec 19 2011 Simone Caronni <negativo17@gmail.com> - 5.2.3-1
 - Updated to 5.2.3.
+- Remove fedora-usermgmt from libs Requires section.
 
 * Sun Dec 11 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-11
 - Add bat html docs so the help button works.
