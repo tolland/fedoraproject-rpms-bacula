@@ -3,8 +3,8 @@
 # Otherwise you can trigger disabling by default by setting "% bcond_with fedora"
 %bcond_without fedora
 
-%global username    33
-%global uid         bacula
+%global uid		33
+%global username	bacula
 
 Name:			bacula
 Version:		5.2.3
