@@ -378,12 +378,6 @@ build --enable-bat --htmldir=%{_datadir}/doc/bacula-console-bat-%{version}
 build --disable-bat
 %endif
 
-if test $? != 0; then 
-  tail -500 config.log
-  : configure failed
-  exit 1
-fi
-
 # Remove RPATH
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
@@ -427,8 +421,6 @@ rm -f %{buildroot}%{_libdir}/libbaccats-%{version}.so
 
 # Install sample query file
 %{__install} -m0640 examples/sample-query.sql %{buildroot}%{_sysconfdir}/bacula/query.sql
-
-mkdir -p %{buildroot}%{_bindir}
 
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
 # Bat
