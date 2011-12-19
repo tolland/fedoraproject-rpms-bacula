@@ -1,6 +1,6 @@
 Name:			bacula
-Version:		5.2.2
-Release:		11%{?dist}
+Version:		5.2.3
+Release:		1%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		GPLv2 with exceptions
@@ -27,7 +27,6 @@ Source18:		bacula-checkconf
 Patch1:			bacula-5.2.2-hostname.patch
 Patch2:			bacula-5.0.2-openssl.patch
 Patch3:			bacula-5.2.2-queryfile.patch
-Patch4:			bacula-5.2.2-mysql.patch
 Patch5:			bacula-5.2.2-log-path.patch
 Patch6:			bacula-5.0.3-sqlite-priv.patch
 Patch8:			bacula-5.2.2-qt-console-optflags.patch
@@ -309,7 +308,6 @@ Provides check_bacula support for Nagios.
 %patch1 -p1 -b .hostname
 %patch2 -p2 -b .openssl
 %patch3 -p1 -b .queryfile
-%patch4 -p1 -b .mysql
 %patch5 -p1 -b .log-path
 %patch6 -p0 -b .priv
 %patch8 -p1 -b .optflags
@@ -856,6 +854,9 @@ fi
 
 
 %changelog
+* Mon Dec 19 2011 Simone Caronni <negativo17@gmail.com> - 5.2.3-1
+- Updated to 5.2.3.
+
 * Sun Dec 11 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-11
 - Add bat html docs so the help button works.
 - Minor packaging changes.
