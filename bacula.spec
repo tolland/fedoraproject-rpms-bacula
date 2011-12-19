@@ -1,5 +1,3 @@
-%bcond_without	fedora
-
 Name:			bacula
 Version:		5.2.3
 Release:		1%{?dist}
