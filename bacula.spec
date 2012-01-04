@@ -13,6 +13,7 @@ BuildRoot:		%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 Source0:		http://www.bacula.org/downloads/Bacula-%{version}/%{name}-%{version}.tar.gz
 Source1:		http://www.bacula.org/downloads/Bacula-%{version}/%{name}-docs-%{version}.tar.bz2
+Source5:		README.Fedora
 Source6:		bacula.logrotate
 Source7:		bacula-fd.init
 Source8:		bacula-dir.init
@@ -354,7 +355,7 @@ for manual in problems console utility developers main misc; do
 	cp -f bacula-docs-%{version}/manuals/en/$manual/$manual/*.{css,html,png} $manual
 	cp -f bacula-docs-%{version}/manuals/en/$manual/$manual.pdf .
 done
-
+cp %{SOURCE5} .
 
 %install
 rm -rf %{buildroot}
@@ -651,6 +652,7 @@ fi
 %files common
 %defattr(-,root,root,-)
 %doc AUTHORS ChangeLog COPYING LICENSE README SUPPORT VERIFYING ReleaseNotes
+%doc README.Fedora
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
 %dir %{_sysconfdir}/%{name}
 %dir %{_libexecdir}/%{name}
@@ -796,6 +798,7 @@ fi
   to bacula-libs.
 - Move bscan to bacula-storage now that is dependent only on
   bacula-libs.
+- Added README.Fedora.
 
 * Tue Dec 20 2011 Simone Caronni <negativo17@gmail.com> - 5.2.3-4
 - Changing uid from 33 per previous discussion, static uid
