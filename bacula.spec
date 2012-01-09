@@ -324,6 +324,7 @@ export CPPFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
 	--with-subsys-dir=%{_localstatedir}/lock/subsys \
 	--with-pid-dir=%{_localstatedir}/run \
 	--disable-conio \
+	--enable-batch-insert \
 	--enable-readline \
 	--enable-largefile \
 	--enable-build-dird \
