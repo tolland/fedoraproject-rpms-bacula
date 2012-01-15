@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.3
-Release:		7%{?dist}
+Release:		8%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		GPLv2 with exceptions
@@ -795,6 +795,9 @@ fi
 
 
 %changelog
+* Sun Jan 12 2012 Simone Caronni <negativo17@gmail.com> - 5.2.3-8
+- Fix tray monitor desktop file.
+
 * Wed Jan 11 2012 Simone Caronni <negativo17@gmail.com> - 5.2.3-7
 - Split off bacula-docs subpackage.
 
