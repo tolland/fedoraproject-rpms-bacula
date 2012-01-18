@@ -1,41 +1,44 @@
 ======== Features
 
-- Standard components: director, storage, client, docs, bconsole.
-- Graphical components: bat, bacula-tray-monitor (where supported).
-- Nagios plugin.
+- Components: bat, bconsole, bacula-tray-monitor, director, storage daemon,
+  client, docs, Nagios plugin.
 - HTML/PDF docs.
 - File Daemon bpipe-fd plugin.
 - POSIX.1e capabilities for File Daemon.
 - Systemd for Fedora 15+.
-- GZIP/LZO compression (where supported).
+- LZO compression.
 - Static uid/gid of 133 (see "setup" package).
-- No usermode / fedora-usermgmt stuff in the console packages.
+- No usermode / fedora-usermgmt stuff in the packages.
 
 ======== PostgreSQL, MySQL and SQLite databases
 
 Bacula director supports different databases backends, if you want to switch
 away from the default PostgreSQL one you need to change the "libbaccats" (the
-catalogue library) symlink to the real library. The following examples use
-version 5.2.3, substitute it with the version you have installed.
+catalogue library) symlink to the real library. The following examples uses
+version 5.2.4, substitute them with you running version.
 
 Show the current database backend:
 
-# update-alternatives --display libbaccats-5.2.3.so
-libbaccats-5.2.3.so - status is auto.
- link currently points to /usr/lib64/libbaccats-postgresql-5.2.3.so
-/usr/lib64/libbaccats-mysql-5.2.3.so - priority 50
-/usr/lib64/libbaccats-sqlite3-5.2.3.so - priority 40
-/usr/lib64/libbaccats-postgresql-5.2.3.so - priority 60
-Current `best' version is /usr/lib64/libbaccats-postgresql-5.2.3.so.
+# alternatives --display libbaccats-5.2.4.so
+libbaccats-5.2.4.so - status is auto.
+ link currently points to /usr/lib64/libbaccats-postgresql-5.2.4.so
+/usr/lib64/libbaccats-mysql-5.2.4.so - priority 50
+ slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
+/usr/lib64/libbaccats-sqlite3-5.2.4.so - priority 40
+ slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
+/usr/lib64/libbaccats-postgresql-5.2.4.so - priority 60
+ slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
+Current `best' version is /usr/lib64/libbaccats-postgresql-5.2.4.so.
 
 To change to a different backend (i.e. MySQL), issue the following command:
 
-# update-alternatives --set libbaccats-5.2.3.so /usr/lib64/libbaccats-mysql-5.2.3.so
+# update-alternatives --set libbaccats-5.2.4.so /usr/lib64/libbaccats-mysql-5.2.4.so
 
 ======== Quick installation guide with the default PostgreSQL backend
 
-Perform the following commands to install Bacula with its default configuration
-and all daemons and consoles in one server.
+Perform the following commands as root to install Bacula with its default
+configuration and all daemons and consoles in one server. Tune your commands
+accordingly.
 
 1) Install packages
 
@@ -48,10 +51,10 @@ and all daemons and consoles in one server.
 # systemctl enable postgresql.service
 # systemctl start postgresql.service
 # su - postgres
-$ cd /usr/libexec/bacula
-$ ./create_bacula_database
-$ ./make_bacula_tables
-$ ./grant_bacula_privileges
+# cd /usr/libexec/bacula
+# ./create_bacula_database
+# ./make_bacula_tables
+# ./grant_bacula_privileges
 
 3) Change passwords in /etc/bacula/*conf with something you like
 
