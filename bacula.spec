@@ -392,7 +392,7 @@ rm -f %{buildroot}%{_mandir}/man1/bat.1*
 %{__install} -m 755 -D %{SOURCE18}  %{buildroot}%{_sbindir}/bacula-checkconf
 %if 0%{?fedora} >= 15 || 0%{?rhel} > 6
 # Systemd unit files
-%{__mkdir_p} ${buildroot}%{_unitdir}
+%{__mkdir_p} %{buildroot}%{_unitdir}
 %{__install} -m 755 -D %{SOURCE10} %{buildroot}%{_unitdir}/bacula-fd.service
 %{__install} -m 755 -D %{SOURCE11} %{buildroot}%{_unitdir}/bacula-dir.service
 %{__install} -m 755 -D %{SOURCE12} %{buildroot}%{_unitdir}/bacula-sd.service
