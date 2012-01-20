@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.4
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		GPLv2 with exceptions
@@ -797,6 +797,9 @@ fi
 
 
 %changelog
+* Fri Jan 20 2012 Simone Caronni <negativo17@gmail.com> - 5.2.4-2
+- Close bugs rhbz#708712, rhbz#556669, rhbz#726147
+
 * Wed Jan 18 2012 Simone Caronni <negativo17@gmail.com> - 5.2.4-1
 - Update to 5.2.4, rework libbaccats installation as they have
   fixed the soname library problem.
