@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.4
-Release:		3%{?dist}
+Release:		4%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		GPLv2 with exceptions
@@ -39,8 +39,7 @@ BuildRequires:		openssl-devel, ncurses-devel, perl, glibc-devel
 BuildRequires:		libstdc++-devel, libxml2-devel, zlib-devel
 BuildRequires:		mysql-devel, postgresql-devel, sqlite-devel
 BuildRequires:		desktop-file-utils, python-devel, sed
-BuildRequires:		libacl-devel, tetex-latex, tetex, ghostscript
-BuildRequires:		readline-devel, libcap-devel
+BuildRequires:		libacl-devel, readline-devel, libcap-devel
 
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
 BuildRequires:		qt4-devel >= 4.6.2
@@ -52,16 +51,8 @@ BuildRequires:		tcp_wrappers-devel
 BuildRequires:		tcp_wrappers
 %endif
 
-%if 0%{?fedora} >= 9 || 0%{?rhel} >= 6
-BuildRequires:		dvipdfm
-%endif
-
 %if 0%{?fedora} >= 15 || 0%{?rhel} > 6
 BuildRequires:		systemd-units
-%endif
-
-%if 0%{?fedora} >= 9 || 0%{?rhel} >= 5
-BuildRequires:		latex2html
 %endif
 
 %if 0%{?fedora} >= 6 || 0%{?rhel} >= 5
@@ -797,6 +788,9 @@ fi
 
 
 %changelog
+* Mon Jan 23 2012 Simone Caronni <negativo17@gmail.com> - 5.2.4-4
+- Remove old BuildRequires for bacula-docs.
+
 * Fri Jan 20 2012 Simone Caronni <negativo17@gmail.com> - 5.2.4-3
 - Fix for rhbz#728693.
 
