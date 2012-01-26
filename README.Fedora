@@ -16,24 +16,39 @@
 Bacula director supports different databases backends, if you want to switch
 away from the default PostgreSQL one you need to change the "libbaccats" (the
 catalogue library) symlink to the real library. The following examples use
-version 5.2.4, substitute it with the version you have installed.
+version 5.2.5, substitute it with the version you have installed.
 
 Show the current database backend:
 
-# alternatives --display libbaccats-5.2.4.so
-libbaccats-5.2.4.so - status is auto.
- link currently points to /usr/lib64/libbaccats-postgresql-5.2.4.so
-/usr/lib64/libbaccats-mysql-5.2.4.so - priority 50
- slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
-/usr/lib64/libbaccats-sqlite3-5.2.4.so - priority 40
- slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
-/usr/lib64/libbaccats-postgresql-5.2.4.so - priority 60
- slave libbaccats.so: /usr/lib64/libbaccats-5.2.4.so
-Current `best' version is /usr/lib64/libbaccats-postgresql-5.2.4.so.
+# alternatives --display libbaccats.so
+libbaccats.so - status is manual.
+ link currently points to /usr/lib64/libbaccats-postgresql-5.2.5.so
+/usr/lib64/libbaccats-mysql-5.2.5.so - priority 50
+ slave libbaccats-5.2.5.so: /usr/lib64/libbaccats-mysql-5.2.5.so
+/usr/lib64/libbaccats-sqlite3-5.2.5.so - priority 40
+ slave libbaccats-5.2.5.so: /usr/lib64/libbaccats-sqlite3-5.2.5.so
+/usr/lib64/libbaccats-postgresql-5.2.5.so - priority 60
+ slave libbaccats-5.2.5.so: /usr/lib64/libbaccats-postgresql-5.2.5.so
+Current `best' version is /usr/lib64/libbaccats-postgresql-5.2.5.so.
 
 To change to a different backend (i.e. MySQL), issue the following command:
 
-# update-alternatives --set libbaccats-5.2.4.so /usr/lib64/libbaccats-mysql-5.2.4.so
+# alternatives --set libbaccats.so /usr/lib64/libbaccats-mysql-5.2.5.so
+
+Or this one to view the various options:
+
+# alternatives --config libbaccats.so
+
+There are 3 programs which provide 'libbaccats.so'.
+
+  Selection    Command
+-----------------------------------------------
+   1           /usr/lib64/libbaccats-mysql-5.2.5.so
+   2           /usr/lib64/libbaccats-sqlite3-5.2.5.so
+*+ 3           /usr/lib64/libbaccats-postgresql-5.2.5.so
+
+Enter to keep the current selection[+], or type selection number: 1
+
 
 ======== Quick installation guide with the default PostgreSQL backend
 
