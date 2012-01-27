@@ -3,10 +3,10 @@
 
 Name:			bacula
 Version:		5.2.5
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
-License:		GPLv2 with exceptions
+License:		AGPLv3 with exceptions
 Group:			System Environment/Daemons
 URL:			http://www.bacula.org
 BuildRoot:		%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -788,6 +788,9 @@ fi
 
 
 %changelog
+* Fri Jan 27 2012 Simone Caronni <negativo17@gmail.com> - 5.2.5-2
+- License has changed to AGPLv3 in 5.0.3. Thanks Erinn.
+
 * Thu Jan 26 2012 Simone Caronni <negativo17@gmail.com> - 5.2.5-1
 - Update to 5.2.5.
 - Change the alternative library to the base shared object name
