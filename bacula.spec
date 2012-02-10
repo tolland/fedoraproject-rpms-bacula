@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.5
-Release:		2%{?dist}
+Release:		3%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		AGPLv3 with exceptions
@@ -71,8 +71,7 @@ or damaged files.
 %package libs
 Summary:		Bacula libraries
 Group:			System Environment/Daemons
-Obsoletes:		bacula-console-gnome <= 2.4
-Obsoletes:		bacula-sysconfdir <= 2.4, bacula-console-wxwidgets <= 5.0.3
+Obsoletes:		bacula-sysconfdir <= 2.4
 Obsoletes:		bacula-libs-mysql <= 5.0.3
 Obsoletes:		bacula-libs-sqlite <= 5.0.3
 Obsoletes:		bacula-libs-postgresql <= 5.0.3
@@ -204,6 +203,9 @@ system to be backed up.
 %package console
 Summary:		Bacula management console
 Group:			System Environment/Daemons
+Obsoletes:              bacula-console-gnome <= 2.4
+Obsoletes:              bacula-console-wxwidgets <= 5.0.3
+
 
 %description console
 Bacula is a set of programs that allow you to manage the backup,
@@ -797,6 +799,10 @@ fi
 
 
 %changelog
+* Fri Feb 10 2012 Simone Caronni <negativo17@gmail.com> - 5.2.5-3
+- WX and gnome console should be upgraded from bconsole, not
+  libraries.
+
 * Mon Jan 30 2012 Simone Caronni <negativo17@gmail.com> - 5.2.5-2
 - License has changed to AGPLv3 in 5.0.3. Thanks Erinn.
 - Fix ldconfig/alternatives symlinks on removal of packages and
