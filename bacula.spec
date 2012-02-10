@@ -203,8 +203,8 @@ system to be backed up.
 %package console
 Summary:		Bacula management console
 Group:			System Environment/Daemons
-Obsoletes:              bacula-console-gnome <= 2.4
-Obsoletes:              bacula-console-wxwidgets <= 5.0.3
+Obsoletes:		bacula-console-gnome <= 2.4
+Obsoletes:		bacula-console-wxwidgets <= 5.0.3
 
 
 %description console
