@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:			bacula
-Version:		5.2.5
-Release:		3%{?dist}
+Version:		5.2.6
+Release:		1%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		AGPLv3 with exceptions
@@ -799,6 +799,9 @@ fi
 
 
 %changelog
+* Wed Feb 22 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-1
+- Update to 5.2.6.
+
 * Fri Feb 10 2012 Simone Caronni <negativo17@gmail.com> - 5.2.5-3
 - WX and gnome console should be upgraded from bconsole, not
   libraries.
