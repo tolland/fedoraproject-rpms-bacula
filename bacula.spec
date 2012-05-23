@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.6
-Release:		3%{?dist}
+Release:		4%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		AGPLv3 with exceptions
@@ -33,6 +33,9 @@ Patch2:			bacula-5.0.2-openssl.patch
 Patch3:			bacula-5.2.2-queryfile.patch
 Patch5:			bacula-5.2.4-log-path.patch
 Patch6:			bacula-5.0.3-sqlite-priv.patch
+# Broken python symlink in python-devel, workaround in bacula in case it happens with other versions:
+# https://bugzilla.redhat.com/show_bug.cgi?id=824303
+Patch7:			bacula-5.2.6-python-detect.patch
 Patch8:			bacula-5.2.2-qt-console-optflags.patch
 
 BuildRequires:		perl sed desktop-file-utils
@@ -289,6 +292,7 @@ Provides check_bacula support for Nagios.
 %patch3 -p1 -b .queryfile
 %patch5 -p1 -b .log-path
 %patch6 -p0 -b .priv
+%patch7 -p1 -b .python-detect
 %patch8 -p1 -b .optflags
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -829,6 +833,9 @@ fi
 
 
 %changelog
+* Wed May 22 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-4
+- Added python config workaround for Fedora 16.
+
 * Mon May 21 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-3
 - Removed _install, _mkdir and _make macro.
 - Added _isa to BuildRequires.
