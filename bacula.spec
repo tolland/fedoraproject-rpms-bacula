@@ -3,7 +3,7 @@
 
 Name:			bacula
 Version:		5.2.6
-Release:		4%{?dist}
+Release:		5%{?dist}
 Summary:		Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:		AGPLv3 with exceptions
@@ -28,7 +28,7 @@ Source17:		bacula-sd.sysconfig
 Source18:		bacula-checkconf
 
 # bugs.bacula.org #1805: hostname is ignored during configure, always picks "uname -n"
-Patch1:			bacula-5.2.2-hostname.patch
+Patch1:			bacula-5.2.6-hostname.patch
 Patch2:			bacula-5.0.2-openssl.patch
 Patch3:			bacula-5.2.2-queryfile.patch
 Patch5:			bacula-5.2.4-log-path.patch
@@ -37,22 +37,27 @@ Patch6:			bacula-5.0.3-sqlite-priv.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=824303
 Patch7:			bacula-5.2.6-python-detect.patch
 Patch8:			bacula-5.2.2-qt-console-optflags.patch
+# bugs.bacula.org #1874: crash with btrfs backup and xattr
+Patch9:			bacula-5.2.6-xattr.patch
 
-BuildRequires:		perl sed desktop-file-utils
-BuildRequires:		openssl-devel%{?_isa}
-BuildRequires:		ncurses-devel%{?_isa}
+BuildRequires:          desktop-file-utils
+BuildRequires:		perl
+BuildRequires:          sed
+
 BuildRequires:		glibc-devel%{?_isa}
+BuildRequires:		libacl-devel%{?_isa}
 BuildRequires:		libstdc++-devel%{?_isa}
 BuildRequires:		libxml2-devel%{?_isa}
-BuildRequires:		zlib-devel%{?_isa}
-BuildRequires:		mysql-devel%{?_isa}
-BuildRequires:		postgresql-devel%{?_isa}
-BuildRequires:		sqlite-devel%{?_isa}
-BuildRequires:		python-devel%{?_isa}
-BuildRequires:		libacl-devel%{?_isa}
-BuildRequires:		readline-devel%{?_isa}
 BuildRequires:		libcap-devel%{?_isa}
 BuildRequires:		lzo-devel%{?_isa}
+BuildRequires:		mysql-devel%{?_isa}
+BuildRequires:		ncurses-devel%{?_isa}
+BuildRequires:		openssl-devel%{?_isa}
+BuildRequires:		postgresql-devel%{?_isa}
+BuildRequires:		python-devel%{?_isa}
+BuildRequires:		readline-devel%{?_isa}
+BuildRequires:		sqlite-devel%{?_isa}
+BuildRequires:		zlib-devel%{?_isa}
 
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
 BuildRequires:		qt4-devel%{?_isa} >= 4.6.2
@@ -64,9 +69,6 @@ BuildRequires:		tcp_wrappers-devel%{?_isa}
 BuildRequires:		tcp_wrappers%{?_isa}
 %endif
 
-%if 0%{?fedora} >= 15 || 0%{?rhel} > 6
-BuildRequires:		systemd-units
-%endif
 
 %description
 Bacula is a set of programs that allow you to manage the backup,
@@ -294,6 +296,7 @@ Provides check_bacula support for Nagios.
 %patch6 -p0 -b .priv
 %patch7 -p1 -b .python-detect
 %patch8 -p1 -b .optflags
+%patch9 -p1 -b .xattr
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -833,7 +836,12 @@ fi
 
 
 %changelog
-* Wed May 22 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-4
+* Mon May 28 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-5
+- Patch for bug #819158.
+- Updated hostname patch with official fix.
+- Sorted all BuildRequires and removed useless systemd-units.
+
+* Wed May 23 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-4
 - Added python config workaround for Fedora 16.
 
 * Mon May 21 2012 Simone Caronni <negativo17@gmail.com> - 5.2.6-3
