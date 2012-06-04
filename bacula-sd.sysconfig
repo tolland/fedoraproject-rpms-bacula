@@ -3,3 +3,7 @@
 
 SD_USER=bacula
 SD_GROUP=disk
+
+# Useful for debugging
+#
+# OPTS="-d 200"
