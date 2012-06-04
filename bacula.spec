@@ -47,7 +47,7 @@ BuildRequires:          mysql-devel%{?_isa}
 BuildRequires:          ncurses-devel%{?_isa}
 BuildRequires:          openssl-devel%{?_isa}
 BuildRequires:          postgresql-devel%{?_isa}
-BuildRequires:          python-devel%{?_isa} >= 2.7.3-3
+BuildRequires:          python-devel%{?_isa}
 BuildRequires:          readline-devel%{?_isa}
 BuildRequires:          sqlite-devel%{?_isa}
 BuildRequires:          zlib-devel%{?_isa}
