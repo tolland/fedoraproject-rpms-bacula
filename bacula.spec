@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.7
-Release:                1%{?dist}
+Release:                2%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -31,7 +31,7 @@ Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.2.4-log-path.patch
 Patch4:                 bacula-5.0.3-sqlite-priv.patch
-Patch5:                 bacula-5.2.2-qt-console-optflags.patch
+Patch5:                 bacula-5.2.7-bat-build.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -289,7 +289,7 @@ Provides check_bacula support for Nagios.
 %patch2 -p1 -b .queryfile
 %patch3 -p1 -b .log-path
 %patch4 -p0 -b .priv
-%patch5 -p1 -b .optflags
+%patch5 -p1 -b .bat-build
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -829,6 +829,10 @@ fi
 
 
 %changelog
+* Mon Jun 04 2012 Simone Caronni <negativo17@gmail.com> - 5.2.7-2
+- Remove python-devel test leftover.
+- Updated bat build patch to add support for RHEL 6.
+
 * Mon Jun 04 2012 Simone Caronni <negativo17@gmail.com> - 5.2.7-1
 - Updated to 5.2.7, removed patches included upstream.
 - Removed python-devel patch, fix included in python package.
