@@ -3,3 +3,7 @@
 
 DIR_USER=bacula
 DIR_GROUP=bacula
+
+# Useful for debugging
+#
+# OPTS="-d 200"
