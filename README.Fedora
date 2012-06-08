@@ -34,7 +34,6 @@ There are 3 programs which provide 'libbaccats.so'.
 
 Enter to keep the current selection[+], or type selection number: 1
 
-
 ======== Quick installation guide with the default PostgreSQL backend
 
 Perform the following commands to install Bacula with its default configuration
@@ -83,9 +82,15 @@ $ ./grant_bacula_privileges
 # systemctl start bacula-fd.service
 # echo status bacula-fd | bconsole
 
-5) Install the docs and read them!!
+5) Install the docs and read them
 
 # yum -y install bacula-docs
+
+6) If you don't backup to disk and have a tape library or autochanger, please
+also install the magnetic tapes commands:
+
+# yum -y install mt-st mtx
+
 
 ======== Bugs
 
