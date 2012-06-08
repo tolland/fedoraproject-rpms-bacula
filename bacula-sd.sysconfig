@@ -2,7 +2,7 @@
 # If no user is set bacula will run as root
 
 SD_USER=bacula
-SD_GROUP=disk
+SD_GROUP=tape
 
 # Useful for debugging
 #
