@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:                   bacula
-Version:                5.2.7
-Release:                4%{?dist}
+Version:                5.2.8
+Release:                1%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -33,7 +33,6 @@ Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.2.4-log-path.patch
 Patch4:                 bacula-5.0.3-sqlite-priv.patch
 Patch5:                 bacula-5.2.7-bat-build.patch
-Patch6:                 bacula-5.2.7-xattr.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -292,7 +291,6 @@ Provides check_bacula support for Nagios.
 %patch3 -p1 -b .log-path
 %patch4 -p0 -b .priv
 %patch5 -p1 -b .bat-build
-%patch6 -p1 -b .xattr
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -833,6 +831,10 @@ fi
 
 
 %changelog
+* Mon Jun 11 2012 Simone Caronni <negativo17@gmail.com> - 5.2.8-1
+- Update to 5.2.8.
+- Removed upstram xattr patch.
+
 * Fri Jun 08 2012 Simone Caronni <negativo17@gmail.com> - 5.2.7-4
 - Make a note about mt-st and mtx (bz#829888).
 - Update README.Fedora with current information.
