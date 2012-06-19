@@ -845,6 +845,7 @@ fi
 %changelog
 * Fri Jun 19 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-2
 - Remove _isa on BuildRequires.
+- Remove useless code in SysV init scripts.
 
 * Tue Jun 12 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-1
 - Update to 5.2.9, remove termlib patch.
