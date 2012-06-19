@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.9
-Release:                1%{?dist}
+Release:                2%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -38,29 +38,29 @@ BuildRequires:          desktop-file-utils
 BuildRequires:          perl
 BuildRequires:          sed
 
-BuildRequires:          glibc-devel%{?_isa}
-BuildRequires:          libacl-devel%{?_isa}
-BuildRequires:          libstdc++-devel%{?_isa}
-BuildRequires:          libxml2-devel%{?_isa}
-BuildRequires:          libcap-devel%{?_isa}
-BuildRequires:          lzo-devel%{?_isa}
-BuildRequires:          mysql-devel%{?_isa}
-BuildRequires:          ncurses-devel%{?_isa}
-BuildRequires:          openssl-devel%{?_isa}
-BuildRequires:          postgresql-devel%{?_isa}
-BuildRequires:          python-devel%{?_isa}
-BuildRequires:          readline-devel%{?_isa}
-BuildRequires:          sqlite-devel%{?_isa}
-BuildRequires:          zlib-devel%{?_isa}
+BuildRequires:          glibc-devel
+BuildRequires:          libacl-devel
+BuildRequires:          libstdc++-devel
+BuildRequires:          libxml2-devel
+BuildRequires:          libcap-devel
+BuildRequires:          lzo-devel
+BuildRequires:          mysql-devel
+BuildRequires:          ncurses-devel
+BuildRequires:          openssl-devel
+BuildRequires:          postgresql-devel
+BuildRequires:          python-devel
+BuildRequires:          readline-devel
+BuildRequires:          sqlite-devel
+BuildRequires:          zlib-devel
 
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
-BuildRequires:          qt4-devel%{?_isa} >= 4.6.2
+BuildRequires:          qt4-devel >= 4.6.2
 %endif
 
 %if 0%{?fedora} >= 7 || 0%{?rhel} >= 6
-BuildRequires:          tcp_wrappers-devel%{?_isa}
+BuildRequires:          tcp_wrappers-devel
 %else
-BuildRequires:          tcp_wrappers%{?_isa}
+BuildRequires:          tcp_wrappers
 %endif
 
 %if 0%{?fedora} >= 15 || 0%{?rhel} > 6
@@ -843,6 +843,9 @@ fi
 
 
 %changelog
+* Fri Jun 19 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-2
+- Remove _isa on BuildRequires.
+
 * Tue Jun 12 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-1
 - Update to 5.2.9, remove termlib patch.
 
