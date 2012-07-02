@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:                   bacula
-Version:                5.2.9
-Release:                2%{?dist}
+Version:                5.2.10
+Release:                1%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -843,6 +843,9 @@ fi
 
 
 %changelog
+* Mon Jul 02 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-1
+- Update to 5.2.10.
+
 * Fri Jun 19 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-2
 - Remove _isa on BuildRequires.
 - Remove useless code in SysV init scripts.
