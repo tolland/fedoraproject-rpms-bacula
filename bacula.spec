@@ -33,6 +33,7 @@ Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.2.4-log-path.patch
 Patch4:                 bacula-5.0.3-sqlite-priv.patch
 Patch5:                 bacula-5.2.7-bat-build.patch
+Patch6:                 bacula-5.2.10-bsmtp.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -291,6 +292,7 @@ Provides check_bacula support for Nagios.
 %patch3 -p1 -b .log-path
 %patch4 -p0 -b .priv
 %patch5 -p1 -b .bat-build
+%patch6 -p0 -b .bsmtp
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -844,7 +846,8 @@ fi
 
 %changelog
 * Tue Jul 10 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-2
-- Add nss-lookup.target as required to service filesi (rhbz#838828).
+- Add nss-lookup.target as required to service files (rhbz#838828).
+- Fix bsmtp upstream bug sending mails to ipv4/ipv6 hosts.
 
 * Mon Jul 02 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-1
 - Update to 5.2.10.
