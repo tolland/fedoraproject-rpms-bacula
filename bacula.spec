@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.10
-Release:                2%{?dist}
+Release:                3%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -845,6 +845,9 @@ fi
 
 
 %changelog
+* Mon Jul 16 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-3
+- Updated log path patch (rhbz#837706).
+
 * Tue Jul 10 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-2
 - Add nss-lookup.target as required to service files (rhbz#838828).
 - Fix bsmtp upstream bug sending mails to ipv4/ipv6 hosts.
