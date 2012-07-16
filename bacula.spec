@@ -30,7 +30,7 @@ Source19:               bacula-checkconf
 
 Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
-Patch3:                 bacula-5.2.4-log-path.patch
+Patch3:                 bacula-5.2.10-log-path.patch
 Patch4:                 bacula-5.0.3-sqlite-priv.patch
 Patch5:                 bacula-5.2.7-bat-build.patch
 Patch6:                 bacula-5.2.10-bsmtp.patch
