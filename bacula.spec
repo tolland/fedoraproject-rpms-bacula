@@ -844,7 +844,7 @@ fi
 
 %changelog
 * Fri Jul 20 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-5
-- Removed make_catalog_backup bash script, leave only the default perl one (rhbz#456612).
+- Removed make_catalog_backup bash script, leave only the default perl one (rhbz#456612,665498).
 
 * Wed Jul 18 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 5.2.10-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
