@@ -1,5 +1,6 @@
 [Unit]
 Description=Bacula-Director, the Backup-server
+Documentation=man:bacula-dir(8)
 Requires=syslog.target network.target nss-lookup.target
 After=network.target nss-lookup.target
 

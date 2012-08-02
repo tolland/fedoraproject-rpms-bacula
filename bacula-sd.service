@@ -1,5 +1,6 @@
 [Unit]
 Description=Bacula-StorageDaemon, the storage-server
+Documentation=man:bacula-sd(8)
 Requires=syslog.target network.target nss-lookup.target
 After=network.target nss-lookup.target
 
