@@ -706,7 +706,7 @@ fi
 %files director
 %defattr(-,root,root,-)
 %doc updatedb
-%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bacula-dir.conf
+%attr(640,root,root) %config(noreplace) %{_sysconfdir}/bacula/bacula-dir.conf
 %attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/query.sql
 %config(noreplace) %{_sysconfdir}/logwatch/conf/logfiles/bacula.conf
 %config(noreplace) %{_sysconfdir}/logwatch/conf/services/bacula.conf
@@ -763,7 +763,7 @@ fi
 %{_sbindir}/bls
 %{_sbindir}/bscan
 %{_sbindir}/btape
-%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf
+%attr(640,root,root) %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-sd
 %if 0%{?fedora} >= 15 || 0%{?rhel} > 6
 %{_unitdir}/bacula-sd.service
@@ -789,7 +789,7 @@ fi
 %else
 %{_initrddir}/bacula-fd
 %endif
-%attr(640,root,bacula) %config(noreplace) %{_sysconfdir}/bacula/bacula-fd.conf
+%attr(640,root,root) %config(noreplace) %{_sysconfdir}/bacula/bacula-fd.conf
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-fd
 %{_mandir}/man8/bacula-fd.8.*
 %{_libdir}/bacula/bpipe-fd.so
