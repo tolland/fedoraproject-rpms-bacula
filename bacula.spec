@@ -31,7 +31,7 @@ Source19:               bacula-checkconf
 Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.0.3-sqlite-priv.patch
-Patch4:                 bacula-5.2.7-bat-build.patch
+Patch4:                 bacula-5.2.11-bat-build.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -734,7 +734,7 @@ fi
 
 %files common
 %defattr(-,root,root,-)
-%doc AUTHORS ChangeLog COPYING LICENSE README SUPPORT VERIFYING ReleaseNotes
+%doc AUTHORS ChangeLog LICENSE SUPPORT ReleaseNotes
 %doc README.Fedora
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
 %dir %{_sysconfdir}/%{name}
@@ -886,6 +886,8 @@ fi
 * Tue Sep 11 2012 Simone Caronni <negativo17@gmail.com> - 5.2.11-1
 - Update to 5.2.11.
 - Removed upstreamed patches.
+- Updated bat patch.
+- Removed useless docs.
 
 * Tue Sep 11 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-7
 - Add Fedora 18 systemd macros.
