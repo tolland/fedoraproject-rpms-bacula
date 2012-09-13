@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.11
-Release:                2%{?dist}
+Release:                3%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -32,6 +32,8 @@ Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.0.3-sqlite-priv.patch
 Patch4:                 bacula-5.2.11-bat-build.patch
+Patch5:                 bacula-5.2.11-fix-dir-crash.patch
+Patch6:                 bacula-5.2.11-fix-estimate.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -288,6 +290,8 @@ Provides check_bacula support for Nagios.
 %patch2 -p1 -b .queryfile
 %patch3 -p0 -b .priv
 %patch4 -p1 -b .bat-build
+%patch5 -p2 -b .fix-dir-crash
+%patch6 -p2 -b .fix-estimate
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -878,6 +882,9 @@ fi
 
 
 %changelog
+* Thu Sep 13 2012 Simone Caronni <negativo17@gmail.com> - 5.2.11-3
+- Introduce last minute critical patches.
+
 * Thu Sep 13 2012 Simone Caronni <negativo17@gmail.com> - 5.2.11-2
 - Do not remove user on common subpackage uninstall.
 
