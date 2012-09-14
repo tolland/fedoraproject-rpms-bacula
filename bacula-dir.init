@@ -68,11 +68,13 @@ case "$1" in
 		;;
     restart|force-reload)
 		stop
+		sleep 1
 		start
 		;;
     condrestart|try-restart)
 		if [ -f /var/lock/subsys/$prog ]; then
 			stop
+			sleep 1
 			start
 		fi
 		;;

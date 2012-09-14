@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.11
-Release:                3%{?dist}
+Release:                4%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -882,6 +882,10 @@ fi
 
 
 %changelog
+* Fri Sep 14 2012 Simone Caronni <negativo17@gmail.com> - 5.2.11-4
+- Add a sleep timer for RHEL init scripts restart as Debian does.
+  Problems verified on the sd exiting too early on VMs and slow boxes.
+
 * Thu Sep 13 2012 Simone Caronni <negativo17@gmail.com> - 5.2.11-3
 - Introduce last minute critical patches.
 
