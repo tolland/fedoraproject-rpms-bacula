@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.12
-Release:                3%{?dist}
+Release:                4%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -903,6 +903,10 @@ fi
 
 
 %changelog
+* Wed Jan 09 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-4
+- Updated SysV init script according to Fedora template:
+  https://fedoraproject.org/wiki/Packaging:SysVInitScript
+
 * Wed Oct 17 2012 Simone Caronni <negativo17@gmail.com> - 5.2.12-3
 - Add sample-query.sql file to Director's docs.
 
