@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.12
-Release:                4%{?dist}
+Release:                5%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -733,13 +733,9 @@ fi
 %files libs
 %defattr(-,root,root,-)
 %{_libdir}/libbac-%{version}.so
-%{_libdir}/libbac.so
 %{_libdir}/libbaccfg-%{version}.so
-%{_libdir}/libbaccfg.so
 %{_libdir}/libbacfind-%{version}.so
-%{_libdir}/libbacfind.so
 %{_libdir}/libbacpy-%{version}.so
-%{_libdir}/libbacpy.so
 
 %files libs-sql
 %defattr(-,root,root,-)
@@ -749,7 +745,6 @@ fi
 %{_libdir}/libbaccats-postgresql.so
 %{_libdir}/libbaccats-sqlite3-%{version}.so
 %{_libdir}/libbaccats-sqlite3.so
-%{_libdir}/libbacsql.so
 %{_libdir}/libbacsql-%{version}.so
 
 %files common
@@ -888,14 +883,20 @@ fi
 %defattr(-,root,root,-)
 %{_includedir}/bacula
 %{_libdir}/libbac.la
+%{_libdir}/libbac.so
 %{_libdir}/libbaccats.la
 %{_libdir}/libbaccats-mysql.la
 %{_libdir}/libbaccats-postgresql.la
 %{_libdir}/libbaccats-sqlite3.la
-%{_libdir}/libbacsql.la
 %{_libdir}/libbaccfg.la
+%{_libdir}/libbaccfg.so
 %{_libdir}/libbacfind.la
+%{_libdir}/libbacfind.so
 %{_libdir}/libbacpy.la
+%{_libdir}/libbacpy.so
+%{_libdir}/libbacsql.la
+%{_libdir}/libbacsql.so
+
 
 %files -n nagios-plugins-bacula
 %defattr(-,root,root)
@@ -903,6 +904,9 @@ fi
 
 
 %changelog
+* Wed Jan 09 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-5
+- Move unversioned libraries into the devel package (#889244).
+
 * Wed Jan 09 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-4
 - Updated SysV init script according to Fedora template:
   https://fedoraproject.org/wiki/Packaging:SysVInitScript
