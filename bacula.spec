@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.12
-Release:                5%{?dist}
+Release:                6%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -904,6 +904,9 @@ fi
 
 
 %changelog
+* Thu Jan 10 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-6
+- Added missing line in bacula-sd SysV init script.
+
 * Wed Jan 09 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-5
 - Move unversioned libraries into the devel package (#889244).
 
