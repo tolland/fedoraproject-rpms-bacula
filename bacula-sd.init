@@ -28,6 +28,8 @@ OPTS="-c $CONFIG"
 
 [ -e /etc/sysconfig/$prog ] && . /etc/sysconfig/$prog
 
+lockfile=/var/lock/subsys/$prog
+
 if [ "$SD_USER" != '' ]; then
         OPTS="$OPTS -u $SD_USER"
 fi
