@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.12
-Release:                6%{?dist}
+Release:                7%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -32,6 +32,7 @@ Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.0.3-sqlite-priv.patch
 Patch4:                 bacula-5.2.11-bat-build.patch
+Patch5:                 bacula-5.2.12-seg-fault.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -315,6 +316,7 @@ Provides check_bacula support for Nagios.
 %patch2 -p1 -b .queryfile
 %patch3 -p0 -b .priv
 %patch4 -p1 -b .bat-build
+%patch5 -p1 -b .seg-fault
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -904,6 +906,9 @@ fi
 
 
 %changelog
+* Mon Feb 04 2013 Petr Hracek <phracek@redhat.com> - 5.2.12-7
+- Fix (#905309) e_msg: Process /usr/sbin/bat was killed by signal 11 (SIGSEGV)
+
 * Thu Jan 10 2013 Simone Caronni <negativo17@gmail.com> - 5.2.12-6
 - Added missing line in bacula-sd SysV init script.
 
