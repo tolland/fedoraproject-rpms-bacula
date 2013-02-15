@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.12
-Release:                7%{?dist}
+Release:                9%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -33,6 +33,7 @@ Patch2:                 bacula-5.2.2-queryfile.patch
 Patch3:                 bacula-5.0.3-sqlite-priv.patch
 Patch4:                 bacula-5.2.11-bat-build.patch
 Patch5:                 bacula-5.2.12-seg-fault.patch
+Patch6:                 bacula-5.2.12-update-postgresql-table.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -317,6 +318,7 @@ Provides check_bacula support for Nagios.
 %patch3 -p0 -b .priv
 %patch4 -p1 -b .bat-build
 %patch5 -p1 -b .seg-fault
+%patch6 -p1 -b .update-postgresql-table
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -405,13 +407,13 @@ mv %{buildroot}%{_libexecdir}/bacula/query.sql %{buildroot}%{_sysconfdir}/bacula
 %if 0%{?fedora} || 0%{?rhel} >= 6
 # Bat
 install -p -m 644 -D src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bat.png
-desktop-file-install --vendor="fedora" --dir=%{buildroot}%{_datadir}/applications %{SOURCE13}
+desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE13}
 
 # QT Tray monitor
 install -p -m 755 -D src/qt-console/tray-monitor/.libs/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
 install -p -m 644 -D src/qt-console/tray-monitor/tray-monitor.conf %{buildroot}%{_sysconfdir}/bacula/tray-monitor.conf
 install -p -m 644 -D src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
-desktop-file-install --vendor="fedora" --dir=%{buildroot}%{_datadir}/applications %{SOURCE14}
+desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE14}
 
 %else
 rm -f %{buildroot}%{_mandir}/man1/bat.1*
@@ -870,14 +872,14 @@ fi
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/bacula/bat.conf
 %{_sbindir}/bat
 %{_mandir}/man1/bat.1.*
-%{_datadir}/applications/fedora-bacula-bat.desktop
+%{_datadir}/applications/bacula-bat.desktop
 %{_datadir}/pixmaps/bat.png
 
 %files traymonitor
 %defattr(-,root,root,-)
 %{_sbindir}/bacula-tray-monitor
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/bacula/tray-monitor.conf
-%{_datadir}/applications/fedora-bacula-traymonitor.desktop
+%{_datadir}/applications/bacula-traymonitor.desktop
 %{_datadir}/pixmaps/bacula-tray-monitor.png
 %endif
 
@@ -906,6 +908,12 @@ fi
 
 
 %changelog
+* Sun Feb 10 2013 Rahul Sundaram <sundaram@fedoraproject.org> - 5.2.12-9
+- remove vendor tag from desktop file. https://fedorahosted.org/fpc/ticket/247
+
+* Fri Feb 08 2013 Petr Hracek <phracek@redhat.com> - 5.2.12-8
+- Fix: (#881146) syntax error in update_postgresql_tables_10_to_11.in
+
 * Mon Feb 04 2013 Petr Hracek <phracek@redhat.com> - 5.2.12-7
 - Fix (#905309) e_msg: Process /usr/sbin/bat was killed by signal 11 (SIGSEGV)
 
