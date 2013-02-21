@@ -40,7 +40,6 @@ start() {
     [ -x $exec ] || exit 5
     [ -f $config ] || exit 6
     echo -n $"Starting $prog: "
-    bacula-checkconf $CONFIG
     daemon $prog $OPTS
     retval=$?
     echo

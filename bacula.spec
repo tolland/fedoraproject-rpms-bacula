@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                1%{?dist}
+Release:                2%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -12,7 +12,11 @@ URL:                    http://www.bacula.org
 BuildRoot:              %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 
 Source0:                http://www.bacula.org/downloads/Bacula-%{version}/%{name}-%{version}.tar.gz
-Source5:                README.Fedora
+
+Source2:                quickstart_postgresql.txt
+Source3:                quickstart_mysql.txt
+Source4:                quickstart_sqlite3.txt
+Source5:                README
 Source6:                bacula.logrotate
 Source7:                bacula-fd.init
 Source8:                bacula-dir.init
@@ -26,7 +30,6 @@ Source15:               bacula-fd.sysconfig
 Source16:               bacula-dir.sysconfig
 Source17:               bacula-sd.sysconfig
 Source18:               bacula-sd.sysconfig.el5
-Source19:               bacula-checkconf
 
 Patch1:                 bacula-5.0.2-openssl.patch
 Patch2:                 bacula-5.2.2-queryfile.patch
@@ -317,6 +320,7 @@ Provides check_bacula support for Nagios.
 %patch3 -p0 -b .priv
 %patch4 -p1 -b .bat-build
 %patch5 -p1 -b .seg-fault
+cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
@@ -386,8 +390,6 @@ pushd src/qt-console/tray-monitor
 popd
 %endif
 
-cp %{SOURCE5} .
-
 %install
 rm -rf %{buildroot}
 make install DESTDIR=%{buildroot}
@@ -427,7 +429,6 @@ install -p -m 755 -D scripts/logwatch/applybaculadate %{buildroot}%{_sysconfdir}
 install -p -m 644 -D scripts/logwatch/logfile.bacula.conf %{buildroot}%{_sysconfdir}/logwatch/conf/logfiles/bacula.conf
 install -p -m 644 -D scripts/logwatch/services.bacula.conf %{buildroot}%{_sysconfdir}/logwatch/conf/services/bacula.conf
 
-install -p -m 755 -D %{SOURCE19}  %{buildroot}%{_sbindir}/bacula-checkconf
 %if 0%{?fedora} || 0%{?rhel} >= 7
 # Systemd unit files
 mkdir -p %{buildroot}%{_unitdir}
@@ -751,8 +752,8 @@ fi
 
 %files common
 %defattr(-,root,root,-)
-%doc AUTHORS ChangeLog LICENSE SUPPORT ReleaseNotes
-%doc README.Fedora
+%doc AUTHORS ChangeLog LICENSE SUPPORT
+%doc README quickstart_*
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
 %dir %{_sysconfdir}/%{name}
 %dir %{_libexecdir}/%{name}
@@ -764,7 +765,6 @@ fi
 %{_mandir}/man8/btraceback.8.*
 %dir %attr(750, bacula, bacula) %{_localstatedir}/log/bacula
 %dir %attr(750, bacula, bacula) %{_localstatedir}/spool/bacula
-%{_sbindir}/bacula-checkconf
 
 %files director
 %defattr(-,root,root,-)
@@ -906,6 +906,10 @@ fi
 
 
 %changelog
+* Thu Feb 21 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-2
+- Removed bacula-checkconf stuff.
+- Separated postgresql, sqlite3 and mysql how to from README.
+
 * Wed Feb 20 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-1
 - Update to 5.2.13, drop upstreamed patch.
 - Remove Fedora 16 (EOL) checks.
