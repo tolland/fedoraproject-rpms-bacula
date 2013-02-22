@@ -34,7 +34,9 @@ There are 3 programs which provide 'libbaccats.so'.
 
 Enter to keep the current selection[+], or type selection number: 1
 
-There is NO need to edit any part in the Bacula Director configuration.
+There is NO need to edit any part in the Bacula Director configuration; for the
+purposes of the database creation steps, the bacula-dir.conf configuration file
+can be left at their default values.
 
 Please look at the quickstart_<backend>.txt files for a quick start with the
 various backends.

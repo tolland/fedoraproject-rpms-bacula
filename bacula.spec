@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                2%{?dist}
+Release:                3%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -16,7 +16,7 @@ Source0:                http://www.bacula.org/downloads/Bacula-%{version}/%{name
 Source2:                quickstart_postgresql.txt
 Source3:                quickstart_mysql.txt
 Source4:                quickstart_sqlite3.txt
-Source5:                README
+Source5:                README.Redhat
 Source6:                bacula.logrotate
 Source7:                bacula-fd.init
 Source8:                bacula-dir.init
@@ -753,7 +753,7 @@ fi
 %files common
 %defattr(-,root,root,-)
 %doc AUTHORS ChangeLog LICENSE SUPPORT
-%doc README quickstart_*
+%doc README.Redhat quickstart_*
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
 %dir %{_sysconfdir}/%{name}
 %dir %{_libexecdir}/%{name}
@@ -906,6 +906,9 @@ fi
 
 
 %changelog
+* Fri Feb 22 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-3
+- Renamed README to README.Redhat.
+
 * Thu Feb 21 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-2
 - Removed bacula-checkconf stuff.
 - Separated postgresql, sqlite3 and mysql how to from README.
