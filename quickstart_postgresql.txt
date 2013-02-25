@@ -59,3 +59,8 @@ also install the magnetic tapes commands:
 
 # yum -y install mt-st mtx
 
+8) To grant console access to regular users add the read permission
+to the console configuration files. Remember that there is no authentication
+check; so a user that can launch the console can perform any command.
+
+# chmod +r /etc/bacula/bconsole.conf /etc/bacula/bat.conf
