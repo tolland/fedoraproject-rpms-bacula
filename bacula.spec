@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                4%{?dist}
+Release:                5%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -906,6 +906,9 @@ fi
 
 
 %changelog
+* Tue Feb 26 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-5
+- Improve documentation.
+
 * Mon Feb 25 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-4
 - Fix director reload command.
 - Adjust to 5.2.13 permission changes.

@@ -25,15 +25,15 @@ $ ./create_bacula_database
 $ ./make_bacula_tables
 $ ./grant_bacula_privileges
 
-4) Change passwords in /etc/bacula/*conf with something you like.
+4) Change passwords in /etc/bacula/*.conf with something you like.
 
-# sed -i -e 's/@@DIR_PASSWORD@@/dir-Fedora/g' \
-        -e 's/@@FD_PASSWORD@@/fd-Fedora/g' \
-        -e 's/@@SD_PASSWORD@@/sd-Fedora/g' \
-        -e 's/@@MON_DIR_PASSWORD@@/mon-dir-Fedora/g' \
-        -e 's/@@MON_FD_PASSWORD@@/mon-fd-Fedora/g' \
-        -e 's/@@MON_SD_PASSWORD@@/mon-sd-Fedora/g' \
-        /etc/bacula/*conf
+# sed -i -e 's/@@DIR_PASSWORD@@/dir-password/g' \
+        -e 's/@@FD_PASSWORD@@/fd-password/g' \
+        -e 's/@@SD_PASSWORD@@/sd-password/g' \
+        -e 's/@@MON_DIR_PASSWORD@@/mon-dir-password/g' \
+        -e 's/@@MON_FD_PASSWORD@@/mon-fd-password/g' \
+        -e 's/@@MON_SD_PASSWORD@@/mon-sd-password/g' \
+        /etc/bacula/*.conf
 
 5) Enable daemons and check they are working
 
@@ -50,17 +50,13 @@ $ ./grant_bacula_privileges
 # systemctl start bacula-fd.service
 # echo status bacula-fd | bconsole
 
-6) Install the docs and read them
-
-# yum -y install bacula-docs
-
-7) If you don't backup to disk and have a tape library or autochanger, please
+6) If you don't backup to disk and have a tape library or autochanger, please
 also install the magnetic tapes commands:
 
 # yum -y install mt-st mtx
 
-8) To grant console access to regular users add the read permission
-to the console configuration files. Remember that there is no authentication
-check; so a user that can launch the console can perform any command.
+7) To grant console access to regular users add the read permission to the
+console configuration files. Remember that there is no authentication check; so
+a user that can launch the console can perform any command.
 
 # chmod +r /etc/bacula/bconsole.conf /etc/bacula/bat.conf
