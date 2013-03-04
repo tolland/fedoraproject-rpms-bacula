@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                5%{?dist}
+Release:                6%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -176,6 +176,7 @@ This package contains the director files.
 Summary:                Bacula storage daemon files
 Group:                  System Environment/Daemons
 Requires:               bacula-common%{?_isa} = %{version}-%{release}
+Requires:               mt-st
 # Storage backends merged into core.
 Provides:               bacula-storage-common = %{version}-%{release}
 Obsoletes:              bacula-storage-common < 5.2.2-2
@@ -906,6 +907,9 @@ fi
 
 
 %changelog
+* Mon Mar 04 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-6
+- Add mt-st requirement to storage package; update quick start docs.
+
 * Tue Feb 26 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-5
 - Improve documentation.
 

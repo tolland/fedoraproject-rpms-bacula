@@ -45,12 +45,7 @@ and all daemons and consoles in one server.
 # systemctl start bacula-fd.service
 # echo status bacula-fd | bconsole
 
-6) If you don't backup to disk and have a tape library or autochanger, please
-also install the magnetic tapes commands:
-
-# yum -y install mt-st mtx
-
-7) To grant console access to regular users add the read permission to the
+6) To grant console access to regular users add the read permission to the
 console configuration files. Remember that there is no authentication check; so
 a user that can launch the console can perform any command.
 
