@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                7%{?dist}
+Release:                8%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -37,6 +37,7 @@ Patch3:                 bacula-5.0.3-sqlite-priv.patch
 Patch4:                 bacula-5.2.13-bat-build.patch
 Patch5:                 bacula-5.2.12-seg-fault.patch
 Patch6:                 bacula-5.2.13-logwatch.patch
+Patch7:                 bacula-help-update.patch
 
 BuildRequires:          desktop-file-utils
 BuildRequires:          perl
@@ -323,6 +324,7 @@ Provides check_bacula support for Nagios.
 %patch4 -p1 -b .bat-build
 %patch5 -p1 -b .seg-fault
 %patch6 -p1 -b .logwatch
+%patch7 -p1 -b .help-update
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -909,6 +911,9 @@ fi
 
 
 %changelog
+* Mon Apr 08 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-8
+- Correcting options and man pages (#948837)
+
 * Mon Apr 08 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-7
 - include /var/log/bacula/*.log in logwatch (#924797)
 
