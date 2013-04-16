@@ -3,7 +3,7 @@
 
 Name:                   bacula
 Version:                5.2.13
-Release:                8%{?dist}
+Release:                9%{?dist}
 Summary:                Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:                AGPLv3 with exceptions
@@ -911,6 +911,9 @@ fi
 
 
 %changelog
+* Tue Apr 16 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-9
+- Systemd service files cleanup, thanks Michal Schmidt (#952334)
+
 * Mon Apr 08 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-8
 - Correcting options and man pages (#948837)
 

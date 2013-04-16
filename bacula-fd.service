@@ -1,7 +1,6 @@
 [Unit]
 Description=Bacula-FileDaemon, a Backup-client
 Documentation=man:bacula-fd(8)
-Requires=syslog.target network.target nss-lookup.target
 After=network.target nss-lookup.target
 
 [Service]
@@ -9,8 +8,7 @@ Environment=CONFIG=/etc/bacula/bacula-fd.conf
 EnvironmentFile=-/etc/sysconfig/bacula-fd
 ExecStart=/usr/sbin/bacula-fd -f $OPTS -c $CONFIG -u $FD_USER -g $FD_GROUP
 IOSchedulingClass=idle
-StandardOutput=syslog
-Restart=always
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
