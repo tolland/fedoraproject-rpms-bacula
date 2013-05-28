@@ -987,7 +987,7 @@ fi
 * Mon Jul 02 2012 Simone Caronni <negativo17@gmail.com> - 5.2.10-1
 - Update to 5.2.10.
 
-* Fri Jun 19 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-2
+* Tue Jun 19 2012 Simone Caronni <negativo17@gmail.com> - 5.2.9-2
 - Remove _isa on BuildRequires.
 - Remove useless code in SysV init scripts.
 
@@ -1074,7 +1074,7 @@ fi
 - Update to 5.2.4, rework libbaccats installation as they have
   fixed the soname library problem.
 
-* Sun Jan 12 2012 Simone Caronni <negativo17@gmail.com> - 5.2.3-8
+* Thu Jan 12 2012 Simone Caronni <negativo17@gmail.com> - 5.2.3-8
 - Fix tray monitor desktop file.
 
 * Wed Jan 11 2012 Simone Caronni <negativo17@gmail.com> - 5.2.3-7
@@ -1147,7 +1147,7 @@ fi
 - Reduce patching for what can be passed through configure.
 - Remove dsolink patch, not needed anymore.
 
-* Thu Dec 02 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-4
+* Fri Dec 02 2011 Simone Caronni <negativo17@gmail.com> - 5.2.2-4
 - Rename storage-common to storage and make it provide storage-common.
 - Move bscan to director-common.
 - Move storage scripts to storage.
@@ -1199,7 +1199,7 @@ fi
 * Thu Nov 3 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-13
 - fixed creating of bacula MySQL tables and bump
 
-* Fri Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
+* Sun Oct  9 2011 Lukáš Nykrýn <lnykryn@redhat.com> - 5.0.3-12
 - fixed restart option in service files (#745529)
 - fixed creating of bacula MySQL tables (#724894)
 
