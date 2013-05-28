@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            5.2.13
-Release:            10%{?dist}
+Release:            11%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -39,6 +39,7 @@ Patch5:             %{name}-5.2.12-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-help-update.patch
 Patch8:             %{name}-aarch64.patch
+Patch9:             %{name}-non-free-code.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl
@@ -315,6 +316,7 @@ Provides check_bacula support for Nagios.
 %patch6 -p1 -b .logwatch
 %patch7 -p1 -b .help-update
 %patch8 -p1 -b .aarch64
+%patch9 -p1 -b .non-free-code
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -877,6 +879,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue May 28 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-11
+- Fix for nonfree code (#967417)
+
 * Thu May 16 2013 Simone Caronni <negativo17@gmail.com> - 5.2.13-10
 - Add aarch64 patch (#925072).
 - Add bpluginfo commmand.
