@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            5.2.13
-Release:            12%{?dist}
+Release:            13%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -119,6 +119,7 @@ Group:              System Environment/Daemons
 Obsoletes:          bacula-sysconfdir <= 2.4
 Provides:           group(%username) = %uid
 Provides:           user(%username) = %uid
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 Requires(pre):      shadow-utils
 Requires(postun):   shadow-utils
 
@@ -133,6 +134,7 @@ This package contains files common to all Bacula daemons.
 Summary:            Bacula Director files
 Group:              System Environment/Daemons
 Requires:           bacula-common%{?_isa} = %{version}-%{release}
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 Requires:           logwatch
 # Director backends merged into core.
 Provides:           bacula-director-common = %{version}-%{release}
@@ -175,6 +177,7 @@ This package contains the director files.
 Summary:            Bacula storage daemon files
 Group:              System Environment/Daemons
 Requires:           bacula-common%{?_isa} = %{version}-%{release}
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 Requires:           mt-st
 # Storage backends merged into core.
 Provides:           bacula-storage-common = %{version}-%{release}
@@ -219,6 +222,7 @@ devices.
 Summary:            Bacula backup client
 Group:              System Environment/Daemons
 Requires:           bacula-common%{?_isa} = %{version}-%{release}
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 
 %if 0%{?fedora} == 17
 Requires(post):     systemd-units
@@ -253,6 +257,7 @@ Summary:            Bacula management console
 Group:              System Environment/Daemons
 Obsoletes:          bacula-console-gnome <= 2.4
 Obsoletes:          bacula-console-wxwidgets <= 5.0.3
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 
 %description console
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -266,6 +271,7 @@ system.
 %package console-bat
 Summary:            Bacula bat console
 Group:              System Environment/Daemons
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 
 %description console-bat
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -277,6 +283,7 @@ This package contains the bat version of the bacula management console.
 %package traymonitor
 Summary:            Bacula system tray monitor
 Group:              System Environment/Daemons
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 
 %description traymonitor
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -302,6 +309,7 @@ This development package contains static libraries and header files.
 %package -n nagios-plugins-bacula
 Summary:            Nagios Plugin - check_bacula
 Group:              Applications/System
+Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 
 %description -n nagios-plugins-bacula
 Provides check_bacula support for Nagios.
@@ -879,6 +887,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jul 15 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-13
+- make dependency of bacula packages on bacula-libs RHEL-7 rpmdiff (#881146)
+
 * Thu Jun 27 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-12
 - Correct systemd unitfiles permissions
 
