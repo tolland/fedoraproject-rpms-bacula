@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            5.2.13
-Release:            13%{?dist}
+Release:            14%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -887,6 +887,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Jul 17 2013 Petr Pisar <ppisar@redhat.com> - 5.2.13-14
+- Perl 5.18 rebuild
+
 * Mon Jul 15 2013 Petr Hracek <phracek@redhat.com> - 5.2.13-13
 - make dependency of bacula packages on bacula-libs RHEL-7 rpmdiff (#881146)
 
