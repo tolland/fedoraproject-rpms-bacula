@@ -1,6 +1,6 @@
-diff -Naur bacula-5.2.2.old/src/dird/bacula-dir.conf.in bacula-5.2.2/src/dird/bacula-dir.conf.in
---- bacula-5.2.2.old/src/dird/bacula-dir.conf.in	2011-12-05 13:51:20.375282302 +0100
-+++ bacula-5.2.2/src/dird/bacula-dir.conf.in	2011-12-05 13:54:12.809538069 +0100
+diff -Naur bacula-7.0.0.old/src/dird/bacula-dir.conf.in bacula-7.0.0/src/dird/bacula-dir.conf.in
+--- bacula-7.0.0.old/src/dird/bacula-dir.conf.in	2014-03-29 10:00:03.000000000 +0100
++++ bacula-7.0.0/src/dird/bacula-dir.conf.in	2014-03-30 11:21:16.293167507 +0200
 @@ -15,7 +15,7 @@
  Director {                            # define myself
    Name = @basename@-dir
@@ -9,4 +9,4 @@ diff -Naur bacula-5.2.2.old/src/dird/bacula-dir.conf.in bacula-5.2.2/src/dird/ba
 +  QueryFile = "@sysconfdir@/query.sql"
    WorkingDirectory = "@working_dir@"
    PidDirectory = "@piddir@"
-   Maximum Concurrent Jobs = 1
+   Maximum Concurrent Jobs = 20
