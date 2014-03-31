@@ -42,13 +42,13 @@ $ ./grant_bacula_privileges
 # systemctl enable bacula-fd.service
 
 # systemctl start bacula-dir.service
-# echo status bacula-dir | bconsole
+# echo status dir=bacula-dir | bconsole
 
 # systemctl start bacula-sd.service
-# echo status bacula-sd | bconsole
+# echo status storage=bacula-sd | bconsole
 
 # systemctl start bacula-fd.service
-# echo status bacula-fd | bconsole
+# echo status client=bacula-fd | bconsole
 
 6) To grant console access to regular users add the read permission to the
 console configuration files. Remember that there is no authentication check; so
