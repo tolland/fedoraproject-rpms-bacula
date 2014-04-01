@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.1
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -39,6 +39,7 @@ Patch5:             %{name}-5.2.12-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-non-free-code.patch
 Patch8:             %{name}-7.0.0-configure.patch
+Patch9:             %{name}-7.0.1-fix-nagios.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl
@@ -287,6 +288,7 @@ This development package contains static libraries and header files.
 Summary:            Nagios Plugin - check_bacula
 Group:              Applications/System
 Requires:           bacula-libs%{?_isa} = %{version}-%{release}
+Requires:           nagios-common%{?_isa}
 
 %description -n nagios-plugins-bacula
 Provides check_bacula support for Nagios.
@@ -301,6 +303,7 @@ Provides check_bacula support for Nagios.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -359,10 +362,7 @@ sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
 make %{?_smp_mflags}
-
-pushd examples/nagios/check_bacula
-    CFLAGS="%{optflags}" make LIBS="-lpthread -ldl -lssl -lcrypto -lz"
-popd
+make -C examples/nagios/check_bacula
 
 %if 0%{?fedora} || 0%{?rhel} >= 6
 pushd src/qt-console/tray-monitor
@@ -737,6 +737,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Apr 01 2014 Simone Caronni <negativo17@gmail.com> - 7.0.1-2
+- Add patch for Nagios plugin.
+- Add missing requirement for Nagios plugin folder.
+
 * Tue Apr 01 2014 Simone Caronni <negativo17@gmail.com> - 7.0.1-1
 - Update to 7.0.1; remove Python.
 - Drop git patch.
