@@ -1,6 +1,7 @@
---- bacula-7.0.0.old/configure	2014-03-29 10:00:03.000000000 +0100
-+++ bacula-7.0.0/configure	2014-03-30 12:10:44.275522112 +0200
-@@ -30888,7 +30888,7 @@
+diff -Naur bacula-7.0.2.old/configure bacula-7.0.2/configure
+--- bacula-7.0.2.old/configure	2014-04-03 09:14:50.713286953 +0200
++++ bacula-7.0.2/configure	2014-04-03 09:14:59.093210079 +0200
+@@ -30680,7 +30680,7 @@
     exit 1
  fi
  
@@ -9,7 +10,7 @@
  
  ac_config_commands="$ac_config_commands default"
  
-@@ -32021,6 +32021,8 @@
+@@ -31813,6 +31813,8 @@
      "src/qt-console/bat.pro") CONFIG_FILES="$CONFIG_FILES src/qt-console/bat.pro" ;;
      "src/qt-console/bat.pro.mingw32") CONFIG_FILES="$CONFIG_FILES src/qt-console/bat.pro.mingw32" ;;
      "src/qt-console/install_conf_file") CONFIG_FILES="$CONFIG_FILES src/qt-console/install_conf_file" ;;
