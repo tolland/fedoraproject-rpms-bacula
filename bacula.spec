@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.0.2
-Release:            2%{?dist}
+Version:            7.0.3
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -31,15 +31,14 @@ Source16:           %{name}-dir.sysconfig
 Source17:           %{name}-sd.sysconfig
 Source18:           %{name}-sd.sysconfig.el5
 
-Patch1:             %{name}-5.0.2-openssl.patch
+Patch1:             %{name}-7.0.3-openssl.patch
 Patch2:             %{name}-7.0.0-queryfile.patch
-Patch3:             %{name}-5.0.3-sqlite-priv.patch
-Patch4:             %{name}-5.2.13-bat-build.patch
-Patch5:             %{name}-5.2.12-seg-fault.patch
+Patch3:             %{name}-7.0.3-sqlite-priv.patch
+Patch4:             %{name}-7.0.3-bat-build.patch
+Patch5:             %{name}-7.0.3-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-non-free-code.patch
-Patch8:             %{name}-7.0.2-configure.patch
-Patch9:             %{name}-7.0.2-git.patch
+Patch7:             %{name}-7.0.3-non-free-code.patch
+Patch8:             %{name}-7.0.3-tray-monitor-configure.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl
@@ -295,15 +294,14 @@ Provides check_bacula support for Nagios.
 
 %prep
 %setup -q
-%patch1 -p2
+%patch1 -p1
 %patch2 -p1
-%patch3 -p0
+%patch3 -p1
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
-%patch9 -p2
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -737,6 +735,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu May 15 2014 Simone Caronni <negativo17@gmail.com> - 7.0.3-1
+- Update to 7.0.3.
+
 * Thu Apr 24 2014 Simone Caronni <negativo17@gmail.com> - 7.0.2-2
 - Bug fixes from upstream.
 

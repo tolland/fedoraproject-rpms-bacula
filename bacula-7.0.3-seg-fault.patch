@@ -1,8 +1,7 @@
-diff --git a/src/lib/message.c b/src/lib/message.c
-index 24afdf1..5d2c2ef 100644
---- a/src/lib/message.c
-+++ b/src/lib/message.c
-@@ -37,6 +37,7 @@
+diff -Naur bacula-7.0.3.old/src/lib/message.c bacula-7.0.3/src/lib/message.c
+--- bacula-7.0.3.old/src/lib/message.c	2014-05-15 15:45:13.744148767 +0200
++++ bacula-7.0.3/src/lib/message.c	2014-05-15 15:51:08.911250228 +0200
+@@ -25,6 +25,7 @@
   *
   */
  
@@ -10,7 +9,7 @@ index 24afdf1..5d2c2ef 100644
  #include "bacula.h"
  #include "jcr.h"
  
-@@ -1230,7 +1231,8 @@ e_msg(const char *file, int line, int type, int level, const char *fmt,...)
+@@ -1322,7 +1323,8 @@
  
      if (type == M_ABORT) {
         char *p = 0;

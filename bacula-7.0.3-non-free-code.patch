@@ -1,8 +1,18 @@
-diff --git a/src/lib/Makefile.in b/src/lib/Makefile.in
-index 009f157..a813a7c 100644
---- a/src/lib/Makefile.in
-+++ b/src/lib/Makefile.in
-@@ -39,7 +39,7 @@ INCLUDE_FILES = ../baconfig.h ../bacula.h ../bc_types.h \
+diff -Naur bacula-7.0.3.old/src/lib/lib.h bacula-7.0.3/src/lib/lib.h
+--- bacula-7.0.3.old/src/lib/lib.h	2014-05-15 15:45:13.745148756 +0200
++++ bacula-7.0.3/src/lib/lib.h	2014-05-15 15:52:33.005327683 +0200
+@@ -47,7 +47,6 @@
+ #include "fnmatch.h"
+ #endif
+ #include "md5.h"
+-#include "sha1.h"
+ #include "tree.h"
+ #include "watchdog.h"
+ #include "btimers.h"
+diff -Naur bacula-7.0.3.old/src/lib/Makefile.in bacula-7.0.3/src/lib/Makefile.in
+--- bacula-7.0.3.old/src/lib/Makefile.in	2014-05-15 15:45:13.748148724 +0200
++++ bacula-7.0.3/src/lib/Makefile.in	2014-05-15 15:52:33.005327683 +0200
+@@ -37,7 +37,7 @@
  		fnmatch.h guid_to_name.h htable.h lex.h \
  		lib.h md5.h mem_pool.h message.h mntent_cache.h \
  		openssl.h plugins.h protos.h queue.h rblist.h \
@@ -11,7 +21,7 @@ index 009f157..a813a7c 100644
  		smartall.h status.h tls.h tree.h var.h \
  		waitq.h watchdog.h workq.h \
  		parse_conf.h ini.h \
-@@ -55,7 +55,7 @@ LIBBAC_SRCS = attr.c base64.c berrno.c bsys.c binflate.c bget_msg.c \
+@@ -53,7 +53,7 @@
  	      guid_to_name.c hmac.c jcr.c lex.c alist.c dlist.c \
  	      md5.c message.c mem_pool.c mntent_cache.c openssl.c \
  	      plugins.c priv.c queue.c bregex.c \
@@ -20,7 +30,7 @@ index 009f157..a813a7c 100644
  	      signal.c smartall.c rblist.c tls.c tree.c \
  	      util.c var.c watchdog.c workq.c btimers.c \
  	      address_conf.c breg.c htable.c lockmgr.c devlock.c
-@@ -193,13 +193,6 @@ md5sum: Makefile md5.o
+@@ -169,13 +169,6 @@
  	$(RMF) md5.o
  	$(CXX) $(DEFS) $(DEBUG) -c $(CPPFLAGS) -I$(srcdir) -I$(basedir) $(DINCLUDE) $(CFLAGS) md5.c
  
@@ -34,7 +44,7 @@ index 009f157..a813a7c 100644
  bsnprintf: Makefile bsnprintf.o
  	$(RMF) bsnprintf.o
  	$(CXX) -DTEST_PROGRAM $(DEFS) $(DEBUG) -c $(CPPFLAGS) -I$(srcdir) -I$(basedir) $(DINCLUDE)  $(CFLAGS) bsnprintf.c
-@@ -250,7 +243,7 @@ libtool-clean:
+@@ -225,7 +218,7 @@
  
  clean:	libtool-clean
  	@$(RMF) core a.out *.o *.bak *.tex *.pdf *~ *.intpro *.extpro 1 2 3
@@ -43,23 +53,9 @@ index 009f157..a813a7c 100644
  
  realclean: clean
  	@$(RMF) tags
-diff --git a/src/lib/lib.h b/src/lib/lib.h
-index b81f89f..c82dc29 100644
---- a/src/lib/lib.h
-+++ b/src/lib/lib.h
-@@ -59,7 +59,6 @@
- #include "fnmatch.h"
- #endif
- #include "md5.h"
--#include "sha1.h"
- #include "tree.h"
- #include "watchdog.h"
- #include "btimers.h"
-diff --git a/src/lib/sha1.c b/src/lib/sha1.c
-deleted file mode 100644
-index 7e58128..0000000
---- a/src/lib/sha1.c
-+++ /dev/null
+diff -Naur bacula-7.0.3.old/src/lib/sha1.c bacula-7.0.3/src/lib/sha1.c
+--- bacula-7.0.3.old/src/lib/sha1.c	2014-05-15 15:45:13.745148756 +0200
++++ bacula-7.0.3/src/lib/sha1.c	1970-01-01 01:00:00.000000000 +0100
 @@ -1,510 +0,0 @@
 -/*
 - *  sha1.c
@@ -571,11 +567,9 @@ index 7e58128..0000000
 -   fclose(fd);
 -}
 -#endif
-diff --git a/src/lib/sha1.h b/src/lib/sha1.h
-deleted file mode 100644
-index 437fe19..0000000
---- a/src/lib/sha1.h
-+++ /dev/null
+diff -Naur bacula-7.0.3.old/src/lib/sha1.h bacula-7.0.3/src/lib/sha1.h
+--- bacula-7.0.3.old/src/lib/sha1.h	2014-05-15 15:45:13.742148789 +0200
++++ bacula-7.0.3/src/lib/sha1.h	1970-01-01 01:00:00.000000000 +0100
 @@ -1,107 +0,0 @@
 -/*
 - *  sha1.h
