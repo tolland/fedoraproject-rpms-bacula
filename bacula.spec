@@ -18,8 +18,8 @@
 %endif
 
 Name:               bacula
-Version:            7.0.3
-Release:            3%{?dist}
+Version:            7.0.4
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -760,6 +760,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Jun 04 2014 Simone Caronni <negativo17@gmail.com> - 7.0.4-1
+- Update to 7.0.4.
+
 * Fri May 16 2014 Simone Caronni <negativo17@gmail.com> - 7.0.3-3
 - Add versioned library to alternatives system.
 
