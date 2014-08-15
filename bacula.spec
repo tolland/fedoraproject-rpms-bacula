@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.5
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -744,6 +744,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Fri Aug 15 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 7.0.5-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
 * Thu Jul 31 2014 Simone Caronni <negativo17@gmail.com> - 7.0.5-1
 - Update to 7.0.5.
 
