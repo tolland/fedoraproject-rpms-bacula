@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.5
-Release:            4%{?dist}
+Release:            5%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -747,6 +747,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat May 02 2015 Kalev Lember <kalevlember@gmail.com> - 7.0.5-5
+- Rebuilt for GCC 5 C++11 ABI change
+
 * Mon Mar 02 2015 Simone Caronni <negativo17@gmail.com> - 7.0.5-4
 - Fix tray-monitor packaging (again).
 
