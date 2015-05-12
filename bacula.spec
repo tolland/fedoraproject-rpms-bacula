@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.5
-Release:            5%{?dist}
+Release:            6%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -255,6 +255,7 @@ system.
 Summary:            Bacula bat console
 Group:              System Environment/Daemons
 Requires:           bacula-libs%{?_isa} = %{version}-%{release}
+Requires:           dejavu-lgc-sans-fonts
 
 %description console-bat
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -267,6 +268,7 @@ This package contains the bat version of the bacula management console.
 Summary:            Bacula system tray monitor
 Group:              System Environment/Daemons
 Requires:           bacula-libs%{?_isa} = %{version}-%{release}
+Requires:           dejavu-lgc-sans-fonts
 
 %description traymonitor
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -747,6 +749,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue May 12 2015 Simone Caronni <negativo17@gmail.com> - 7.0.5-6
+- Require dejavu-lgc-sans-fonts for graphical programs. Fixes startup of bat on
+  headless servers without a desktop installed.
+
 * Sat May 02 2015 Kalev Lember <kalevlember@gmail.com> - 7.0.5-5
 - Rebuilt for GCC 5 C++11 ABI change
 
