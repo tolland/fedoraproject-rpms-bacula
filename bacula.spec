@@ -172,7 +172,7 @@ This package contains the director files.
 Summary:            Bacula Director logwatch scripts
 Group:              System Environment/Daemons
 BuildArch:          noarch
-Requires:           bacula-director%{?_isa} = %{version}-%{release}
+Requires:           bacula-director = %{version}-%{release}
 Requires:           logwatch
 
 %description logwatch
