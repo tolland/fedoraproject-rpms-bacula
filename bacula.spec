@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.5
-Release:            7%{?dist}
+Release:            8%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -768,6 +768,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 7.0.5-8
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
+
 * Fri May 15 2015 Simone Caronni <negativo17@gmail.com> - 7.0.5-7
 - Split logwatch files in its own package. Logwatch should be installed
   explicitly by an administrator, and not by defaul. Also, the current logwatch
