@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            7.0.5
-Release:            8%{?dist}
+Release:            9%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
