@@ -1,10 +1,10 @@
-diff -Naur bacula-7.0.3.old/src/qt-console/bat.pro.in bacula-7.0.3/src/qt-console/bat.pro.in
---- bacula-7.0.3.old/src/qt-console/bat.pro.in	2014-05-15 15:45:13.750148702 +0200
-+++ bacula-7.0.3/src/qt-console/bat.pro.in	2014-05-15 15:49:57.592032881 +0200
+diff -Naur bacula-7.2.0.old/src/qt-console/bat.pro.in bacula-7.2.0/src/qt-console/bat.pro.in
+--- bacula-7.2.0.old/src/qt-console/bat.pro.in	2015-08-13 15:52:24.000000000 +0200
++++ bacula-7.2.0/src/qt-console/bat.pro.in	2015-09-29 10:31:49.354763250 +0200
 @@ -6,13 +6,13 @@
  #
  #   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
- #    
+ #
 -CONFIG += qt debug @QWT@
 +CONFIG += qt release @QWT@
  
@@ -17,10 +17,10 @@ diff -Naur bacula-7.0.3.old/src/qt-console/bat.pro.in bacula-7.0.3/src/qt-consol
  help.files = help/*.html images/status.png images/mail-message-new.png
  
  TEMPLATE     = app
-diff -Naur bacula-7.0.3.old/src/qt-console/main.cpp bacula-7.0.3/src/qt-console/main.cpp
---- bacula-7.0.3.old/src/qt-console/main.cpp	2014-05-15 15:45:13.749148713 +0200
-+++ bacula-7.0.3/src/qt-console/main.cpp	2014-05-15 15:49:57.593032870 +0200
-@@ -28,9 +28,9 @@
+diff -Naur bacula-7.2.0.old/src/qt-console/main.cpp bacula-7.2.0/src/qt-console/main.cpp
+--- bacula-7.2.0.old/src/qt-console/main.cpp	2015-08-13 15:52:24.000000000 +0200
++++ bacula-7.2.0/src/qt-console/main.cpp	2015-09-29 10:30:54.252674240 +0200
+@@ -32,9 +32,9 @@
  /*
   * We need Qt version 4.8.4 or later to be able to comple correctly
   */

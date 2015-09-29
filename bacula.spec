@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.0.5
-Release:            9%{?dist}
+Version:            7.2.0
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -34,20 +34,21 @@ Source18:           %{name}-sd.sysconfig.el5
 Source19:           generic.xpm
 
 Patch1:             %{name}-7.0.3-openssl.patch
-Patch2:             %{name}-7.0.0-queryfile.patch
+Patch2:             %{name}-7.2.0-queryfile.patch
 Patch3:             %{name}-7.0.3-sqlite-priv.patch
-Patch4:             %{name}-7.0.3-bat-build.patch
+Patch4:             %{name}-7.2.0-bat-build.patch
 Patch5:             %{name}-7.0.3-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-7.0.3-non-free-code.patch
-Patch8:             %{name}-7.0.3-tray-monitor-configure.patch
+Patch7:             %{name}-7.2.0-non-free-code.patch
+Patch8:             %{name}-7.2.0-tray-monitor-configure.patch
+Patch9:             %{name}-7.2.0-remove-bpluginfo-remnants.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
-Patch9:             %{name}-7.0.4-autoconf.patch
+Patch10:            %{name}-7.0.4-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl
@@ -333,6 +334,7 @@ Provides check_bacula support for Nagios.
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -471,7 +473,7 @@ rm -f %{buildroot}%{_sbindir}/bacula
 rm -f %{buildroot}%{_mandir}/man8/bacula.8.gz
 rm -f %{buildroot}%{_libdir}/*.la
 %if 0%{?fedora} || 0%{?rhel} >= 6
-rm -f %{buildroot}%{_datadir}/bacula/{ChangeLog,INSTALL,LICENSE,README,ReleaseNotes,VERIFYING,technotes}
+rm -f %{buildroot}%{_datadir}/bacula/{ChangeLog,INSTALL,LICENSE*,README,ReleaseNotes,VERIFYING,technotes}
 %else
 rm -rf %{buildroot}%{_datadir}/bacula
 %endif
@@ -608,7 +610,7 @@ fi
 %files libs
 %{!?_licensedir:%global license %%doc}
 %license LICENSE
-%doc AUTHORS ChangeLog SUPPORT ReleaseNotes
+%doc AUTHORS ChangeLog SUPPORT ReleaseNotes LICENSE-FAQ LICENSE-FOSS
 %defattr(-,root,root,-)
 %{_libdir}/libbac-%{version}.so
 %{_libdir}/libbaccfg-%{version}.so
@@ -637,9 +639,7 @@ fi
 %{_libexecdir}/%{name}/bacula_config
 %{_libexecdir}/%{name}/btraceback.mdb
 %{_mandir}/man8/btraceback.8*
-%{_mandir}/man8/bpluginfo.8*
 %{_sbindir}/btraceback
-%{_sbindir}/bpluginfo
 
 %files director
 %defattr(-,root,root,-)
@@ -775,6 +775,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Sep 29 2015 Simone Caronni <negativo17@gmail.com> - 7.2.0-1
+- Update to 7.2.0.
+- Remove bpluginfo(8).
+
 * Wed Jul 15 2015 Marcin Haba <marcin.haba@bacula.pl> - 7.0.5-9
 - Use an external icon for tray monitor.
 - Add gcc and gcc-c++ to build requires.
