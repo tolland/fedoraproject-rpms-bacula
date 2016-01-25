@@ -1,7 +1,7 @@
-diff -Naur bacula-7.2.0/src/dird/bacula-dir.conf.in bacula-7.2.0.new/src/dird/bacula-dir.conf.in
---- bacula-7.2.0/src/dird/bacula-dir.conf.in	2015-08-13 15:52:24.000000000 +0200
-+++ bacula-7.2.0.new/src/dird/bacula-dir.conf.in	2015-09-29 10:27:30.691039725 +0200
-@@ -15,7 +15,7 @@
+diff -Naur bacula-7.4.0.old/src/dird/bacula-dir.conf.in bacula-7.4.0/src/dird/bacula-dir.conf.in
+--- bacula-7.4.0.old/src/dird/bacula-dir.conf.in	2016-01-25 21:00:14.020670323 +0100
++++ bacula-7.4.0/src/dird/bacula-dir.conf.in	2016-01-25 21:01:40.449132870 +0100
+@@ -18,7 +18,7 @@
  Director {                            # define myself
    Name = @basename@-dir
    DIRport = @dir_port@                # where we listen for UA connections
@@ -10,9 +10,9 @@ diff -Naur bacula-7.2.0/src/dird/bacula-dir.conf.in bacula-7.2.0.new/src/dird/ba
    WorkingDirectory = "@working_dir@"
    PidDirectory = "@piddir@"
    Maximum Concurrent Jobs = 20
-diff -Naur bacula-7.2.0/src/dird/Makefile.in bacula-7.2.0.new/src/dird/Makefile.in
---- bacula-7.2.0/src/dird/Makefile.in	2015-08-13 15:52:24.000000000 +0200
-+++ bacula-7.2.0.new/src/dird/Makefile.in	2015-09-29 10:29:14.069330577 +0200
+diff -Naur bacula-7.4.0.old/src/dird/Makefile.in bacula-7.4.0/src/dird/Makefile.in
+--- bacula-7.4.0.old/src/dird/Makefile.in	2016-01-25 21:00:14.020670323 +0100
++++ bacula-7.4.0/src/dird/Makefile.in	2016-01-25 21:01:40.449132870 +0100
 @@ -113,11 +113,11 @@
  	   @if test "x${dir_group}" != "x"; then \
  	      chgrp -f ${dir_group} ${DESTDIR}${sysconfdir}/$$destconf ; \

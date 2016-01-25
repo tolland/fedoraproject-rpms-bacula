@@ -1,7 +1,7 @@
-diff -Naur bacula-7.0.3.old/src/lib/crypto.c bacula-7.0.3/src/lib/crypto.c
---- bacula-7.0.3.old/src/lib/crypto.c	2014-05-15 15:45:13.744148767 +0200
-+++ bacula-7.0.3/src/lib/crypto.c	2014-05-15 15:45:23.381043832 +0200
-@@ -39,7 +39,7 @@
+diff -Naur bacula-7.4.0.old/src/lib/crypto.c bacula-7.4.0/src/lib/crypto.c
+--- bacula-7.4.0.old/src/lib/crypto.c	2016-01-25 21:00:14.019670307 +0100
++++ bacula-7.4.0/src/lib/crypto.c	2016-01-25 21:00:22.216798164 +0100
+@@ -42,7 +42,7 @@
   * For OpenSSL version 1.x, EVP_PKEY_encrypt no longer
   *  exists.  It was not an official API.
   */
@@ -10,10 +10,10 @@ diff -Naur bacula-7.0.3.old/src/lib/crypto.c bacula-7.0.3/src/lib/crypto.c
  #define EVP_PKEY_encrypt EVP_PKEY_encrypt_old
  #define EVP_PKEY_decrypt EVP_PKEY_decrypt_old
  #endif
-diff -Naur bacula-7.0.3.old/src/lib/tls.c bacula-7.0.3/src/lib/tls.c
---- bacula-7.0.3.old/src/lib/tls.c	2014-05-15 15:45:13.742148789 +0200
-+++ bacula-7.0.3/src/lib/tls.c	2014-05-15 15:45:23.381043832 +0200
-@@ -304,7 +304,7 @@
+diff -Naur bacula-7.4.0.old/src/lib/tls.c bacula-7.4.0/src/lib/tls.c
+--- bacula-7.4.0.old/src/lib/tls.c	2016-01-25 21:00:14.019670307 +0100
++++ bacula-7.4.0/src/lib/tls.c	2016-01-25 21:00:22.218798196 +0100
+@@ -329,7 +329,7 @@
           extname = OBJ_nid2sn(OBJ_obj2nid(X509_EXTENSION_get_object(ext)));
  
           if (strcmp(extname, "subjectAltName") == 0) {

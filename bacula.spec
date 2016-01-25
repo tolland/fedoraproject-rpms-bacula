@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.2.0
-Release:            3%{?dist}
+Version:            7.4.0
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -33,14 +33,13 @@ Source18:           %{name}-sd.sysconfig.el5
 # Image taken from http://www.bacula.org/git/cgit.cgi/bacula/plain/bacula/src/tray-monitor/generic.xpm
 Source19:           generic.xpm
 
-Patch1:             %{name}-7.0.3-openssl.patch
-Patch2:             %{name}-7.2.0-queryfile.patch
-Patch3:             %{name}-7.0.3-sqlite-priv.patch
-Patch4:             %{name}-7.2.0-bat-build.patch
-Patch5:             %{name}-7.0.3-seg-fault.patch
+Patch1:             %{name}-7.4.0-openssl.patch
+Patch2:             %{name}-7.4.0-queryfile.patch
+Patch3:             %{name}-7.4.0-sqlite-priv.patch
+Patch4:             %{name}-7.4.0-bat-build.patch
+Patch5:             %{name}-7.4.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-7.2.0-non-free-code.patch
-Patch8:             %{name}-7.2.0-git.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -331,7 +330,6 @@ Provides check_bacula support for Nagios.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
-%patch8 -p2
 %patch10 -p1
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -773,6 +771,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jan 25 2016 Simone Caronni <negativo17@gmail.com> - 7.4.0-1
+- Update to 7.4.0.
+- Rebase patches, remove git patch.
+
 * Sun Dec 13 2015 Simone Caronni <negativo17@gmail.com> - 7.2.0-3
 - Re-add autoconf patch erraneously removed.
 
