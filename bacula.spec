@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.4.0
-Release:            4%{?dist}
+Version:            7.4.1
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -771,6 +771,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Jun 02 2016 Simone Caronni <negativo17@gmail.com> - 7.4.1-1
+- Update to 7.4.1.
+
 * Mon Feb 22 2016 Simone Caronni <negativo17@gmail.com> - 7.4.0-4
 - Fix FTBFS on rawhide (#1307338).
 
