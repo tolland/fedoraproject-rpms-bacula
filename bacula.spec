@@ -50,6 +50,7 @@ Patch10:            %{name}-7.0.4-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl
+BuildRequires:      perl-generators
 BuildRequires:      sed
 
 BuildRequires:      gcc
