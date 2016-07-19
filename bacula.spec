@@ -7,7 +7,7 @@
 %endif
 
 Name:               bacula
-Version:            7.4.2
+Version:            7.4.3
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -777,6 +777,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Jul 19 2016 Jon Ciesla <limburgher@gmail.com> - 7.4.3-1
+- Update to 7.4.3.
+
 * Thu Jul 07 2016 Jon Ciesla <limburgher@gmail.com> - 7.4.2-1
 - Update to 7.4.2.
 
