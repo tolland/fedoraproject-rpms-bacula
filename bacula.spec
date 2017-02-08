@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.4.4
-Release:            3%{?dist}
+Version:            7.4.5
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -774,6 +774,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Feb 08 2017 Simone Caronni <negativo17@gmail.com> - 7.4.5-1
+- Update to 7.4.5.
+
 * Fri Jan 13 2017 Jon Ciesla <limburgher@gmail.com> - 7.4.4-3
 - Move to compat-openssl10 to fix FTBFS, BZ 1412924.
 
