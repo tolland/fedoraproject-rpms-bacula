@@ -1,6 +1,6 @@
-diff -Naur bacula-7.4.0.old/src/dird/bacula-dir.conf.in bacula-7.4.0/src/dird/bacula-dir.conf.in
---- bacula-7.4.0.old/src/dird/bacula-dir.conf.in	2016-01-25 21:00:14.020670323 +0100
-+++ bacula-7.4.0/src/dird/bacula-dir.conf.in	2016-01-25 21:01:40.449132870 +0100
+diff -Naur bacula-7.4.5.old/src/dird/bacula-dir.conf.in bacula-7.4.5/src/dird/bacula-dir.conf.in
+--- bacula-7.4.5.old/src/dird/bacula-dir.conf.in	2017-02-07 15:07:45.000000000 +0100
++++ bacula-7.4.5/src/dird/bacula-dir.conf.in	2017-02-08 14:23:08.468849148 +0100
 @@ -18,7 +18,7 @@
  Director {                            # define myself
    Name = @basename@-dir
@@ -10,10 +10,10 @@ diff -Naur bacula-7.4.0.old/src/dird/bacula-dir.conf.in bacula-7.4.0/src/dird/ba
    WorkingDirectory = "@working_dir@"
    PidDirectory = "@piddir@"
    Maximum Concurrent Jobs = 20
-diff -Naur bacula-7.4.0.old/src/dird/Makefile.in bacula-7.4.0/src/dird/Makefile.in
---- bacula-7.4.0.old/src/dird/Makefile.in	2016-01-25 21:00:14.020670323 +0100
-+++ bacula-7.4.0/src/dird/Makefile.in	2016-01-25 21:01:40.449132870 +0100
-@@ -113,11 +113,11 @@
+diff -Naur bacula-7.4.5.old/src/dird/Makefile.in bacula-7.4.5/src/dird/Makefile.in
+--- bacula-7.4.5.old/src/dird/Makefile.in	2017-02-07 15:07:45.000000000 +0100
++++ bacula-7.4.5/src/dird/Makefile.in	2017-02-08 14:23:08.469849165 +0100
+@@ -114,11 +114,11 @@
  	   @if test "x${dir_group}" != "x"; then \
  	      chgrp -f ${dir_group} ${DESTDIR}${sysconfdir}/$$destconf ; \
  	   fi
@@ -28,7 +28,7 @@ diff -Naur bacula-7.4.0.old/src/dird/Makefile.in bacula-7.4.0/src/dird/Makefile.
  	@if test -f static-bacula-dir; then \
  	   $(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) static-bacula-dir $(DESTDIR)$(sbindir)/static-bacula-dir; \
  	fi
-@@ -125,7 +125,7 @@
+@@ -126,7 +126,7 @@
  
  uninstall:
  	(cd $(DESTDIR)$(sysconfdir); $(RMF) bacula-dir.conf bacula-dir.conf.new)

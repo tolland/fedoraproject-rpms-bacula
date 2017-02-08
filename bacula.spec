@@ -34,13 +34,12 @@ Source18:           %{name}-sd.sysconfig.el5
 Source19:           generic.xpm
 
 Patch1:             %{name}-7.4.0-openssl.patch
-Patch2:             %{name}-7.4.0-queryfile.patch
+Patch2:             %{name}-7.4.5-queryfile.patch
 Patch3:             %{name}-7.4.0-sqlite-priv.patch
 Patch4:             %{name}-7.4.0-bat-build.patch
 Patch5:             %{name}-7.4.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-7.2.0-non-free-code.patch
-#Patch8:             %{name}-7.4.3-fix-el5-build.patch
+Patch7:             %{name}-7.4.5-non-free-code.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -332,7 +331,6 @@ Provides check_bacula support for Nagios.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
-#%patch8 -p1
 %patch10 -p1
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -776,6 +774,7 @@ fi
 %changelog
 * Wed Feb 08 2017 Simone Caronni <negativo17@gmail.com> - 7.4.5-1
 - Update to 7.4.5.
+- Update patches.
 
 * Fri Jan 13 2017 Jon Ciesla <limburgher@gmail.com> - 7.4.4-3
 - Move to compat-openssl10 to fix FTBFS, BZ 1412924.
