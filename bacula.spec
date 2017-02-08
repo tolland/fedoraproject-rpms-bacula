@@ -63,11 +63,16 @@ BuildRequires:      libcap-devel
 BuildRequires:      lzo-devel
 BuildRequires:      mysql-devel
 BuildRequires:      ncurses-devel
-BuildRequires:      compat-openssl10-devel
 BuildRequires:      postgresql-devel
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      zlib-devel
+
+%if 0%{?fedora} >= 26 || 0%{?rhel} >= 8
+BuildRequires:      compat-openssl10-devel
+%else
+BuildRequires:      openssl-devel
+%endif
 
 %if 0%{?fedora} || 0%{?rhel} >= 6
 BuildRequires:      qt4-devel >= 4.6.2
