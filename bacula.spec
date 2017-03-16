@@ -2,7 +2,7 @@
 %global username bacula
 
 Name:               bacula
-Version:            7.4.6
+Version:            7.4.7
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -777,6 +777,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Mar 16 2017 Jon Ciesla <limburgher@gmail.com> - 7.4.7-1
+- Update to 7.4.7.
+
 * Sun Mar 12 2017 Simone Caronni <negativo17@gmail.com> - 7.4.6-1
 - Update to 7.4.6.
 
