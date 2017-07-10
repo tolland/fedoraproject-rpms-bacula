@@ -31,12 +31,12 @@ Source17:           %{name}-sd.sysconfig
 Source19:           generic.xpm
 
 Patch1:             %{name}-7.4.0-openssl.patch
-Patch2:             %{name}-7.4.5-queryfile.patch
-Patch3:             %{name}-7.4.0-sqlite-priv.patch
-Patch4:             %{name}-7.4.0-bat-build.patch
-Patch5:             %{name}-7.4.0-seg-fault.patch
+Patch2:             %{name}-9.0.0-queryfile.patch
+Patch3:             %{name}-9.0.0-sqlite-priv.patch
+Patch4:             %{name}-9.0.0-bat-build.patch
+Patch5:             %{name}-9.0.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-7.4.5-non-free-code.patch
+Patch7:             %{name}-9.0.0-non-free-code.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -62,7 +62,7 @@ BuildRequires:      lzo-devel
 BuildRequires:      mysql-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      postgresql-devel
-BuildRequires:      qt4-devel >= 4.6.2
+BuildRequires:      qt4-devel >= 4.8.4
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      tcp_wrappers-devel
@@ -711,7 +711,7 @@ fi
 
 %changelog
 * Mon Jul 10 2017 Simone Caronni <negativo17@gmail.com> - 9.0.0-1
-- Update to 9.0.0.
+- Update to 9.0.0, update all patches.
 
 * Wed Apr 05 2017 Simone Caronni <negativo17@gmail.com> - 7.4.7-2
 - Remove all RHEL/CentOS 5 compatibility.

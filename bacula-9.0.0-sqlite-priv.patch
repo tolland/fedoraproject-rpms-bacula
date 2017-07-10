@@ -1,0 +1,9 @@
+diff -Naur bacula-9.0.0.old/src/cats/make_sqlite3_tables.in bacula-9.0.0/src/cats/make_sqlite3_tables.in
+--- bacula-9.0.0.old/src/cats/make_sqlite3_tables.in	2017-07-10 08:52:38.923834376 +0200
++++ bacula-9.0.0/src/cats/make_sqlite3_tables.in	2017-07-10 08:57:57.447857952 +0200
+@@ -480,4 +480,5 @@
+ END-OF-DATA
+ 
+ chmod 640 ${db_name}.db
++chown bacula:bacula ${db_name}.db
+ exit 0
