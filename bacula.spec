@@ -50,7 +50,7 @@ Patch12:            0002-Fix-bug-2293-bad-big-endian-detection-in-lz4.c.patch
 Patch13:            0004-Remove-two-incorrect-trailing-commas-in-bsock.h.patch
 
 BuildRequires:      desktop-file-utils
-BuildRequires:      perl
+BuildRequires:      perl-interpreter
 BuildRequires:      perl-generators
 BuildRequires:      sed
 
