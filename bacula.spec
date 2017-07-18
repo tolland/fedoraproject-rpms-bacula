@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.0
-Release:            2%{?dist}
+Version:            9.0.1
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -43,11 +43,6 @@ Patch8:             %{name}-9.0.0-tray-monitor-desktop.patch
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
 Patch10:            %{name}-7.0.4-autoconf.patch
-
-# Temporary patches from upstream git
-Patch11:            0001-Add-new-tray-monitor-files-that-were-omitted-in-the-.patch
-Patch12:            0002-Fix-bug-2293-bad-big-endian-detection-in-lz4.c.patch
-Patch13:            0004-Remove-two-incorrect-trailing-commas-in-bsock.h.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-interpreter
@@ -320,9 +315,6 @@ Provides check_bacula support for Nagios.
 
 %patch10 -p1
 
-%patch11 -p2
-%patch12 -p2
-%patch13 -p2
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Remove execution permissions from files we're packaging as docs later on
@@ -735,6 +727,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Jul 18 2017 Simone Caronni <negativo17@gmail.com> - 9.0.1-1
+- Update to 9.0.1.
+
 * Tue Jul 11 2017 Simone Caronni <negativo17@gmail.com> - 9.0.0-2
 - Fix ppc64le build.
 - Fix tray-monitor build. Use source file for tray monitor desktop entry.
