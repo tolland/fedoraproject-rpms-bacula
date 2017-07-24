@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.1
-Release:            2%{?dist}
+Version:            9.0.2
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -35,8 +35,8 @@ Patch4:             %{name}-9.0.0-bat-build.patch
 Patch5:             %{name}-9.0.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-9.0.0-non-free-code.patch
-Patch8:             %{name}-9.0.0-tray-monitor-desktop.patch
-Patch9:             %{name}-9.0.1-mariadb-reconnect.patch
+# desktop-file-install not supported on RHEL 6
+Patch8:             %{name}-9.0.2-desktop.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -319,7 +319,6 @@ Provides check_bacula support for Nagios.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
-%patch9 -p1
 %patch10 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
@@ -395,23 +394,14 @@ rm -f %{buildroot}%{_libdir}/libbaccats-%{version}.so
 
 # Bat
 install -p -m 644 -D src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bat_icon.png
-desktop-file-install \
-    --dir=%{buildroot}%{_datadir}/applications \
-    --remove-key=Encoding \
-    --set-key=Categories --set-value="Utility;" \
-    scripts/bat.desktop
+install -p -m 644 -D scripts/bat.desktop %{buildroot}%{_datadir}/applications/bat.desktop
 
 # QT Tray monitor
 install -p -m 755 -D src/qt-console/tray-monitor/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
 install -p -m 644 -D src/qt-console/tray-monitor/tray-monitor.conf %{buildroot}%{_sysconfdir}/bacula/tray-monitor.conf
 install -p -m 644 -D manpages/bacula-tray-monitor.1 %{buildroot}%{_mandir}/man1/bacula-tray-monitor.1
 install -p -m 644 -D bacula-tray-monitor.png %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
-desktop-file-install \
-    --dir=%{buildroot}%{_datadir}/applications \
-    --remove-key=Encoding \
-    --set-key=Categories --set-value="Utility;" \
-    --set-key=Icon --set-value="/usr/share/pixmaps/bacula-tray-monitor.png" \
-    scripts/bacula-tray-monitor.desktop
+install -p -m 644 -D scripts/bacula-tray-monitor.desktop %{buildroot}%{_datadir}/applications/bacula-tray-monitor.desktop
 
 # Logrotate
 mkdir -p %{buildroot}%{_localstatedir}/log/bacula
@@ -734,6 +724,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jul 24 2017 Simone Caronni <negativo17@gmail.com> - 9.0.2-1
+- Update to 9.0.2.
+- Update patches.
+
 * Thu Jul 20 2017 Simone Caronni <negativo17@gmail.com> - 9.0.1-2
 - Add patch to allow compilation on MariaDB 10.2.
 - Make only Fedora 27 require perl-interpreter.
