@@ -2,7 +2,7 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.3
+Version:            9.0.4
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -30,7 +30,7 @@ Source19:           generic.xpm
 
 Patch1:             %{name}-9.0.0-openssl.patch
 Patch2:             %{name}-9.0.0-queryfile.patch
-Patch3:             %{name}-9.0.0-sqlite-priv.patch
+Patch3:             %{name}-9.0.4-sqlite-priv.patch
 Patch4:             %{name}-9.0.0-bat-build.patch
 Patch5:             %{name}-9.0.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
@@ -724,6 +724,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Fri Sep 15 2017 Simone Caronni <negativo17@gmail.com> - 9.0.4-1
+- Update to 9.0.4.
+
 * Thu Aug 10 2017 Josef Ridky <jridky@redhat.com> - 9.0.3-1
 - New upstream release 9.0.3 (#1480230)
 
