@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.0.6
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -64,7 +64,6 @@ BuildRequires:      postgresql-devel
 BuildRequires:      qt4-devel >= 4.6.2
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
-BuildRequires:      tcp_wrappers-devel
 BuildRequires:      zlib-devel
 
 # https://fedoraproject.org/wiki/Changes/perl_Package_to_Install_Core_Modules
@@ -83,6 +82,7 @@ BuildRequires:      systemd
 BuildRequires:      mariadb-connector-c-devel
 %else
 BuildRequires:      mysql-devel
+BuildRequires:      tcp_wrappers-devel
 %endif
 
 %description
@@ -725,6 +725,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Dec 07 2017 Simone Caronni <negativo17@gmail.com> - 9.0.6-2
+- Do not link to TCP wrappers for Fedora 28.
+
 * Thu Dec 07 2017 Simone Caronni <negativo17@gmail.com> - 9.0.6-1
 - Update to 9.0.6, supports OpenSSL 1.1.
 
