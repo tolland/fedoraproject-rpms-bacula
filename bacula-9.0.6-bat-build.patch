@@ -1,6 +1,6 @@
-diff -Naur bacula-9.0.0.old/src/qt-console/bat.pro.in bacula-9.0.0/src/qt-console/bat.pro.in
---- bacula-9.0.0.old/src/qt-console/bat.pro.in	2017-07-10 08:52:38.933834565 +0200
-+++ bacula-9.0.0/src/qt-console/bat.pro.in	2017-07-10 08:59:45.545902183 +0200
+diff -Naur bacula-9.0.6.old/src/qt-console/bat.pro.in bacula-9.0.6/src/qt-console/bat.pro.in
+--- bacula-9.0.6.old/src/qt-console/bat.pro.in	2017-12-07 15:44:44.737173178 +0100
++++ bacula-9.0.6/src/qt-console/bat.pro.in	2017-12-07 15:44:55.118366334 +0100
 @@ -6,7 +6,7 @@
  #
  #   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -8,9 +8,9 @@ diff -Naur bacula-9.0.0.old/src/qt-console/bat.pro.in bacula-9.0.0/src/qt-consol
 -CONFIG += qt debug @QWT@
 +CONFIG += qt release @QWT@
  
- datarootdir = @datarootdir@
  
-@@ -14,7 +14,7 @@
+ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+@@ -15,7 +15,7 @@
  bins.files = bat
  confs.path = /$(DESTDIR)@sysconfdir@
  confs.commands = ./install_conf_file
@@ -18,10 +18,10 @@ diff -Naur bacula-9.0.0.old/src/qt-console/bat.pro.in bacula-9.0.0/src/qt-consol
 +help.path = /$(DESTDIR)@htmldir@
  help.files = help/*.html images/status.png images/mail-message-new.png
  
- TEMPLATE     = app
-diff -Naur bacula-9.0.0.old/src/qt-console/main.cpp bacula-9.0.0/src/qt-console/main.cpp
---- bacula-9.0.0.old/src/qt-console/main.cpp	2017-07-10 08:52:38.933834565 +0200
-+++ bacula-9.0.0/src/qt-console/main.cpp	2017-07-10 09:48:57.479241154 +0200
+ datarootdir  = @datarootdir@
+diff -Naur bacula-9.0.6.old/src/qt-console/main.cpp bacula-9.0.6/src/qt-console/main.cpp
+--- bacula-9.0.6.old/src/qt-console/main.cpp	2017-12-07 15:44:44.742173271 +0100
++++ bacula-9.0.6/src/qt-console/main.cpp	2017-12-07 15:44:55.119366353 +0100
 @@ -29,11 +29,11 @@
  #include <QTranslator>
  

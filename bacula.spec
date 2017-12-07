@@ -2,7 +2,7 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.5
+Version:            9.0.6
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -28,10 +28,10 @@ Source17:           %{name}-sd.sysconfig
 # Image taken from http://www.bacula.org/git/cgit.cgi/bacula/plain/bacula/src/tray-monitor/generic.xpm
 Source19:           generic.xpm
 
-Patch1:             %{name}-9.0.0-openssl.patch
+Patch1:             %{name}-9.0.6-openssl.patch
 Patch2:             %{name}-9.0.0-queryfile.patch
 Patch3:             %{name}-9.0.4-sqlite-priv.patch
-Patch4:             %{name}-9.0.0-bat-build.patch
+Patch4:             %{name}-9.0.6-bat-build.patch
 Patch5:             %{name}-9.0.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-9.0.0-non-free-code.patch
@@ -59,6 +59,7 @@ BuildRequires:      libxml2-devel
 BuildRequires:      libcap-devel
 BuildRequires:      lzo-devel
 BuildRequires:      ncurses-devel
+BuildRequires:      openssl-devel
 BuildRequires:      postgresql-devel
 BuildRequires:      qt4-devel >= 4.6.2
 BuildRequires:      readline-devel
@@ -73,11 +74,6 @@ BuildRequires:      perl-interpreter
 BuildRequires:      perl
 %endif
 
-%if 0%{?fedora} >= 26 || 0%{?rhel} >= 8
-BuildRequires:      compat-openssl10-devel
-%else
-BuildRequires:      openssl-devel
-%endif
 
 %if 0%{?fedora} || 0%{?rhel} >= 7
 BuildRequires:      systemd
@@ -729,6 +725,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Dec 07 2017 Simone Caronni <negativo17@gmail.com> - 9.0.6-1
+- Update to 9.0.6, supports OpenSSL 1.1.
+
 * Mon Nov 06 2017 Simone Caronni <negativo17@gmail.com> - 9.0.5-1
 - Update to 9.0.5.
 
