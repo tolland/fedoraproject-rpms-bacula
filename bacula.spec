@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.0.6
-Release:            3%{?dist}
+Release:            4%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -727,6 +727,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat Jan 20 2018 Björn Esser <besser82@fedoraproject.org> - 9.0.6-4
+- Rebuilt for switch to libxcrypt
+
 * Wed Dec 20 2017 Simone Caronni <negativo17@gmail.com> - 9.0.6-3
 - Add missing condition for TCP wrappers build.
 
