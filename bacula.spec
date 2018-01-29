@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.0.6
-Release:            4%{?dist}
+Release:            5%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -37,6 +37,8 @@ Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-9.0.0-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-9.0.2-desktop.patch
+# http://bugs.bacula.org/view.php?id=2354
+Patch9:             %{name}-9.0.6-tray-monitor-task.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -320,6 +322,7 @@ Provides check_bacula support for Nagios.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 %patch10 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
@@ -727,6 +730,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jan 29 2018 Simone Caronni <negativo17@gmail.com> - 9.0.6-5
+- Fix tray monitor build on RHEL/CentOS 7.
+
 * Sat Jan 20 2018 Björn Esser <besser82@fedoraproject.org> - 9.0.6-4
 - Rebuilt for switch to libxcrypt
 
