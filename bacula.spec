@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.0.6
-Release:            5%{?dist}
+Release:            6%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -46,6 +46,7 @@ Patch9:             %{name}-9.0.6-tray-monitor-task.patch
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
 Patch10:            %{name}-7.0.4-autoconf.patch
+Patch11:            %{name}-9.0.6-qt5-support.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -63,13 +64,13 @@ BuildRequires:      lzo-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      openssl-devel
 BuildRequires:      postgresql-devel
-BuildRequires:      qt4-devel >= 4.6.2
+BuildRequires:      qt5-devel
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      zlib-devel
 
 # https://fedoraproject.org/wiki/Changes/perl_Package_to_Install_Core_Modules
-%if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+%if 0%{?fedora} >= 27 || 0%{?rhel} > 7
 BuildRequires:      perl-interpreter
 %else
 BuildRequires:      perl
@@ -80,7 +81,7 @@ BuildRequires:      perl
 BuildRequires:      systemd
 %endif
 
-%if 0%{?fedora} >= 28 || 0%{?rhel} >= 8
+%if 0%{?fedora} >= 28 || 0%{?rhel} > 7
 BuildRequires:      mariadb-connector-c-devel
 %else
 BuildRequires:      mysql-devel
@@ -324,6 +325,7 @@ Provides check_bacula support for Nagios.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -333,7 +335,7 @@ find updatedb -type f | xargs chmod -x
 %build
 export CFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
 export CPPFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
-export PATH="$PATH:%{_qt4_bindir}"
+export PATH="$PATH:%{_qt5_bindir}"
 %configure \
         --disable-conio \
         --disable-rpath \
@@ -366,7 +368,7 @@ export PATH="$PATH:%{_qt4_bindir}"
         --with-smtp-host=localhost \
         --with-sqlite3 \
         --with-subsys-dir=%{_localstatedir}/lock/subsys \
-%if 0%{!?fedora} >= 28 || 0%{!?rhel} >= 8
+%if 0%{!?fedora} >= 28 || 0%{!?rhel} > 7
         --with-tcp-wrappers \
 %endif
         --with-working-dir=%{_localstatedir}/spool/bacula \
@@ -380,7 +382,7 @@ make %{?_smp_mflags}
 make -C examples/nagios/check_bacula
 
 pushd src/qt-console/tray-monitor
-    %{?qmake_qt4}%{!?qmake_qt4:qmake-qt4} tray-monitor.pro
+    %{?qmake_qt5}%{!?qmake_qt5:qmake-qt5} tray-monitor.pro
     make %{?_smp_mflags}
     cp -f .libs/bacula-tray-monitor .
 popd
@@ -578,6 +580,7 @@ fi
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbacfind-%{version}.so
 %{_libdir}/libbacsd-%{version}.so
+%{_libdir}/libbaccats-%{version}.so
 
 %files libs-sql
 %{_libdir}/libbaccats-mysql-%{version}.so
@@ -730,6 +733,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Feb 06 2018 Josef Ridky <jridky@redhat.com> - 9.0.6-6
+- Build bacula against Qt5.
+
 * Mon Jan 29 2018 Simone Caronni <negativo17@gmail.com> - 9.0.6-5
 - Fix tray monitor build on RHEL/CentOS 7.
 
