@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.0.6
-Release:            6%{?dist}
+Release:            7%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -733,6 +733,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 9.0.6-7
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
+
 * Tue Feb 06 2018 Josef Ridky <jridky@redhat.com> - 9.0.6-6
 - Build bacula against Qt5.
 
