@@ -1,6 +1,9 @@
 %global uid 133
 %global username bacula
 
+# Disable annobin
+%undefine _annotated_build
+
 Name:               bacula
 Version:            9.0.7
 Release:            1%{?dist}
@@ -39,13 +42,6 @@ Patch7:             %{name}-9.0.0-non-free-code.patch
 Patch8:             %{name}-9.0.2-desktop.patch
 # http://bugs.bacula.org/view.php?id=2354
 Patch9:             %{name}-9.0.6-tray-monitor-task.patch
-
-# Original patch removed by mistake, upstream is not willing to add it again:
-# http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
-# Without this, there is no library providing the correct shared object name
-# required by the daemons.
-# http://bugs.bacula.org/view.php?id=2084
-Patch10:            %{name}-7.0.4-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -323,7 +319,6 @@ Provides check_bacula support for Nagios.
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
-%patch10 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -586,9 +581,6 @@ fi
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbacfind-%{version}.so
 %{_libdir}/libbacsd-%{version}.so
-%if 0%{?fedora} >= 28 || 0%{?rhel} > 7
-%{_libdir}/libbaccats-%{version}.so
-%endif
 
 %files libs-sql
 %{_libdir}/libbaccats-mysql-%{version}.so
@@ -743,6 +735,10 @@ fi
 %changelog
 * Mon May 14 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-1
 - Update to 9.0.7.
+- Do not override libbaccats soname anymore. As of Fedora 28, the RPM assembly
+  process re-adds the symlink for the missing soname at build time, even if it
+  is explicitly deleted in the install section.
+- Temporarily disable annotated build.
 
 * Wed Feb 07 2018 Josef Ridky <jridky@redhat.com> - 9.0.6-8
 - Return support of Qt4 for older releases
