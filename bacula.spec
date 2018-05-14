@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.6
-Release:            8%{?dist}
+Version:            9.0.7
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -46,7 +46,6 @@ Patch9:             %{name}-9.0.6-tray-monitor-task.patch
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
 Patch10:            %{name}-7.0.4-autoconf.patch
-Patch11:            %{name}-9.0.6-qt5-support.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -64,11 +63,6 @@ BuildRequires:      lzo-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      openssl-devel
 BuildRequires:      postgresql-devel
-%if 0%{?fedora} > 27 || 0%{?rhel} > 7
-BuildRequires:      qt5-devel
-%else
-BuildRequires:      qt4-devel >= 4.6.2
-%endif
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      zlib-devel
@@ -80,16 +74,17 @@ BuildRequires:      perl-interpreter
 BuildRequires:      perl
 %endif
 
-
 %if 0%{?fedora} || 0%{?rhel} >= 7
 BuildRequires:      systemd
 %endif
 
 %if 0%{?fedora} >= 28 || 0%{?rhel} > 7
 BuildRequires:      mariadb-connector-c-devel
+BuildRequires:      qt5-devel
 %else
 BuildRequires:      mysql-devel
 BuildRequires:      tcp_wrappers-devel
+BuildRequires:      qt4-devel >= 4.6.2
 %endif
 
 %description
@@ -329,7 +324,6 @@ Provides check_bacula support for Nagios.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
-%patch11 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -390,7 +384,7 @@ make %{?_smp_mflags}
 make -C examples/nagios/check_bacula
 
 pushd src/qt-console/tray-monitor
-%if 0%{?fedora} > 27 || 0%{?rhel} > 7
+%if 0%{?fedora} >= 28 || 0%{?rhel} > 7
     %{?qmake_qt5}%{!?qmake_qt5:qmake-qt5} tray-monitor.pro
 %else
     %{?qmake_qt4}%{!?qmake_qt4:qmake-qt4} tray-monitor.pro
@@ -592,7 +586,7 @@ fi
 %{_libdir}/libbaccfg-%{version}.so
 %{_libdir}/libbacfind-%{version}.so
 %{_libdir}/libbacsd-%{version}.so
-%if 0%{?fedora} > 27 || 0%{?rhel} > 7
+%if 0%{?fedora} >= 28 || 0%{?rhel} > 7
 %{_libdir}/libbaccats-%{version}.so
 %endif
 
@@ -747,6 +741,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon May 14 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-1
+- Update to 9.0.7.
+
 * Wed Feb 07 2018 Josef Ridky <jridky@redhat.com> - 9.0.6-8
 - Return support of Qt4 for older releases
 
