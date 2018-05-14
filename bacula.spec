@@ -1,12 +1,9 @@
 %global uid 133
 %global username bacula
 
-# Disable annobin
-%undefine _annotated_build
-
 Name:               bacula
 Version:            9.0.7
-Release:            2%{?dist}
+Release:            3%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -739,6 +736,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon May 14 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-3
+- Re-enable annotated build.
+
 * Mon May 14 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-2
 - Fix bat build on Fedora 28.
 - Remove hardcoded compiler settings (#1551679).
