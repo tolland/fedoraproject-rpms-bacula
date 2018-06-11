@@ -1,9 +1,12 @@
 %global uid 133
 %global username bacula
 
+%global __requires_exclude ^(libbaccats.*\\.so.*)$
+%global __provides_exclude ^(libbaccats.*\\.so.*)$
+
 Name:               bacula
 Version:            9.0.7
-Release:            3%{?dist}
+Release:            4%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -736,6 +739,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jun 11 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-4
+- Filter out libbaccats from requirements.
+
 * Mon May 14 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-3
 - Re-enable annotated build.
 
