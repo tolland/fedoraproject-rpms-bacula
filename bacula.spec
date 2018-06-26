@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.7
-Release:            7%{?dist}
+Version:            9.0.8
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -734,6 +734,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Jun 26 2018 Simone Caronni <negativo17@gmail.com> - 9.0.8-1
+- Update to 9.0.8.
+
 * Fri Jun 15 2018 Simone Caronni <negativo17@gmail.com> - 9.0.7-7
 - Fix build on RHEL/CentOS 6.
 
