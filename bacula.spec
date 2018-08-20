@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.0.8
-Release:            2%{?dist}
+Version:            9.2.1
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -32,14 +32,12 @@ Patch1:             %{name}-9.0.6-openssl.patch
 Patch2:             %{name}-9.0.0-queryfile.patch
 Patch3:             %{name}-9.0.4-sqlite-priv.patch
 Patch4:             %{name}-9.0.6-bat-build.patch
-Patch5:             %{name}-9.0.0-seg-fault.patch
+Patch5:             %{name}-9.2.1-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-9.0.0-non-free-code.patch
+Patch7:             %{name}-9.2.1-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-9.0.2-desktop.patch
-# http://bugs.bacula.org/view.php?id=2354
-Patch9:             %{name}-9.0.6-tray-monitor-task.patch
-Patch10:            %{name}-9.0.7-g++-options.patch
+Patch9:             %{name}-9.2.1-g++-options.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -734,6 +732,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Aug 20 2018 Simone Caronni <negativo17@gmail.com> - 9.2.1-1
+- Update to 9.2.1.
+
 * Thu Jul 12 2018 Fedora Release Engineering <releng@fedoraproject.org> - 9.0.8-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
 
