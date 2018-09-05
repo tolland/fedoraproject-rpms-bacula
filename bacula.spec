@@ -61,7 +61,7 @@ BuildRequires:      libcap-devel
 BuildRequires:      lzo-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      openssl-devel
-BuildRequires:      postgresql-devel
+BuildRequires:      libpq-devel
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      zlib-devel
