@@ -1,7 +1,7 @@
-diff -Naur bacula-9.2.1.old/autoconf/configure.in bacula-9.2.1/autoconf/configure.in
---- bacula-9.2.1.old/autoconf/configure.in	2018-08-20 16:48:59.390677113 +0200
-+++ bacula-9.2.1/autoconf/configure.in	2018-08-20 17:02:58.579289152 +0200
-@@ -2983,11 +2983,6 @@
+diff -Naur bacula-9.4.0.old/autoconf/configure.in bacula-9.4.0/autoconf/configure.in
+--- bacula-9.4.0.old/autoconf/configure.in	2018-12-16 11:30:25.000000000 +0100
++++ bacula-9.4.0/autoconf/configure.in	2019-01-12 15:31:43.259970610 +0100
+@@ -2985,11 +2985,6 @@
  AC_DEFINE(FDLIBS)
  
  CFLAGS=${CFLAGS--O}
@@ -13,10 +13,10 @@ diff -Naur bacula-9.2.1.old/autoconf/configure.in bacula-9.2.1/autoconf/configur
  LDFLAGS=${LDFLAGS--O}
  CPPFLAGS="$CPPFLAGS"
  CFLAGS="$CFLAGS"
-diff -Naur bacula-9.2.1.old/configure bacula-9.2.1/configure
---- bacula-9.2.1.old/configure	2018-08-20 16:48:59.380676927 +0200
-+++ bacula-9.2.1/configure	2018-08-20 17:02:58.582289208 +0200
-@@ -30881,11 +30881,6 @@
+diff -Naur bacula-9.4.0.old/configure bacula-9.4.0/configure
+--- bacula-9.4.0.old/configure	2018-12-16 11:30:25.000000000 +0100
++++ bacula-9.4.0/configure	2019-01-12 15:31:43.262970667 +0100
+@@ -30883,11 +30883,6 @@
  
  
  CFLAGS=${CFLAGS--O}

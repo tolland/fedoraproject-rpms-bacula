@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.2.1
-Release:            2%{?dist}
+Version:            9.4.0
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -28,16 +28,16 @@ Source17:           %{name}-sd.sysconfig
 # Image taken from http://www.bacula.org/git/cgit.cgi/bacula/plain/bacula/src/tray-monitor/generic.xpm
 Source19:           generic.xpm
 
-Patch1:             %{name}-9.0.6-openssl.patch
+Patch1:             %{name}-9.4.0-openssl.patch
 Patch2:             %{name}-9.0.0-queryfile.patch
 Patch3:             %{name}-9.0.4-sqlite-priv.patch
 Patch4:             %{name}-9.0.6-bat-build.patch
-Patch5:             %{name}-9.2.1-seg-fault.patch
+Patch5:             %{name}-9.4.0-seg-fault.patch
 Patch6:             %{name}-5.2.13-logwatch.patch
-Patch7:             %{name}-9.2.1-non-free-code.patch
+Patch7:             %{name}-9.4.0-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-9.0.2-desktop.patch
-Patch9:             %{name}-9.2.1-g++-options.patch
+Patch9:             %{name}-9.4.0-g++-options.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -58,6 +58,7 @@ BuildRequires:      libacl-devel
 BuildRequires:      libstdc++-devel
 BuildRequires:      libxml2-devel
 BuildRequires:      libcap-devel
+BuildRequires:      libs3-devel
 BuildRequires:      lzo-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      openssl-devel
@@ -668,6 +669,7 @@ fi
 %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-sd
 %{_libexecdir}/%{name}/disk-changer
+%{_libexecdir}/%{name}/isworm
 %{_libexecdir}/%{name}/mtx-changer
 %{_libexecdir}/%{name}/mtx-changer.conf
 %{_libexecdir}/%{name}/tapealert
@@ -737,6 +739,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat Jan 12 2019 Simone Caronni <negativo17@gmail.com> - 9.4.0-1
+- Update to 9.4.0.
+
 * Sat Jan 12 2019 Simone Caronni <negativo17@gmail.com> - 9.2.1-2
 - Make the build succeed also on supported RHEL and Fedora releases.
 - Remove Fedora 27 references.
