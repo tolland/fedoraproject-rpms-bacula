@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.4.1
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -37,19 +37,23 @@ Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-9.4.0-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-9.0.2-desktop.patch
-Patch9:             %{name}-9.4.0-g++-options.patch
+Patch9:             %{name}-9.4.1-g++-options.patch
+# https://sources.debian.org/patches/bacula/9.4.1-1/upstream/add-libs3-checks/
+Patch10:            %{name}-9.4.1-s3-configure.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
-Patch11:            %{name}-7.0.4-autoconf.patch
+Patch12:            %{name}-7.0.4-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
 BuildRequires:      sed
 
+BuildRequires:      autoconf
+BuildRequires:      automake
 BuildRequires:      gcc
 BuildRequires:      gcc-c++
 BuildRequires:      glibc-devel
@@ -322,6 +326,13 @@ Provides check_bacula support for Nagios.
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
+# Regenerate configure
+pushd autoconf
+sed -i -r 's/(hardcode_into_libs)=.*$/\1=no/' libtool/libtool.m4
+aclocal -I bacula-macros/ -I gettext-macros/ -I libtool/
+popd
+autoconf -I autoconf/ -o configure autoconf/configure.in
+
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
 
@@ -333,9 +344,11 @@ export PATH="$PATH:%{_qt5_bindir}"
 %else
 export PATH="$PATH:%{_qt4_bindir}"
 %endif
+
 %configure \
     --disable-conio \
     --disable-rpath \
+    --disable-s3 \
     --docdir=%{_datadir}/bacula \
     --enable-bat \
     --enable-batch-insert \
@@ -375,8 +388,8 @@ export PATH="$PATH:%{_qt4_bindir}"
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
-make %{?_smp_mflags}
-make -C examples/nagios/check_bacula
+%make_build
+%make_build -C examples/nagios/check_bacula
 
 pushd src/qt-console/tray-monitor
 %if 0%{?fedora} || 0%{?rhel} > 7
@@ -384,7 +397,7 @@ pushd src/qt-console/tray-monitor
 %else
     %{?qmake_qt4}%{!?qmake_qt4:qmake-qt4} tray-monitor.pro
 %endif
-    make %{?_smp_mflags}
+    %make_build
     cp -f .libs/bacula-tray-monitor .
 popd
 
@@ -739,6 +752,12 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sun Jan 13 2019 Simone Caronni <negativo17@gmail.com> - 9.4.1-2
+- Add Debian patch to enable/disable S3 support at configure time.
+- Disable S3 as it does not currently build:
+  http://bugs.bacula.org/view.php?id=2446
+- Update RPM macros.
+
 * Sat Jan 12 2019 Simone Caronni <negativo17@gmail.com> - 9.4.1-1
 - Update to 9.4.1.
 
