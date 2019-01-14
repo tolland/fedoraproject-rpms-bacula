@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.4.1
-Release:            3%{?dist}
+Release:            4%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -749,6 +749,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Jan 14 2019 Björn Esser <besser82@fedoraproject.org> - 9.4.1-4
+- Rebuilt for libcrypt.so.2 (#1666033)
+
 * Sun Jan 13 2019 Simone Caronni <negativo17@gmail.com> - 9.4.1-3
 - Build QT programs with QT 5 on RHEL/CentOS 7. Also, reduce the number of
   required QT packages for building.
