@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.4.1
-Release:            6%{?dist}
+Version:            9.4.2
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -37,7 +37,7 @@ Patch6:             %{name}-5.2.13-logwatch.patch
 Patch7:             %{name}-9.4.0-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-9.0.2-desktop.patch
-Patch9:             %{name}-9.4.1-g++-options.patch
+Patch9:             %{name}-9.4.2-g++-options.patch
 # https://sources.debian.org/patches/bacula/9.4.1-1/upstream/add-libs3-checks/
 Patch10:            %{name}-9.4.1-s3-configure.patch
 
@@ -334,8 +334,8 @@ autoconf -I autoconf/ -o configure autoconf/configure.in
 find updatedb -type f | xargs chmod -x
 
 %build
-export CFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
-export CPPFLAGS="$RPM_OPT_FLAGS -I%{_includedir}/ncurses"
+export CFLAGS="%{optflags} -I%{_includedir}/ncurses"
+export CPPFLAGS="%{optflags} -I%{_includedir}/ncurses"
 %if 0%{?fedora} || 0%{?rhel} >= 7
 export PATH="$PATH:%{_qt5_bindir}"
 %else
@@ -749,6 +749,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Apr 18 2019 Simone Caronni <negativo17@gmail.com> - 9.4.2-1
+- Update to 9.4.2.
+
 * Sun Feb 17 2019 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 9.4.1-6
 - Rebuild for readline 8.0
 

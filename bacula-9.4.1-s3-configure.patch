@@ -1,7 +1,7 @@
-diff -Naur bacula-9.4.1.old/autoconf/configure.in bacula-9.4.1/autoconf/configure.in
---- bacula-9.4.1.old/autoconf/configure.in	2019-01-13 11:45:34.176106888 +0100
-+++ bacula-9.4.1/autoconf/configure.in	2019-01-13 11:46:13.992832830 +0100
-@@ -1887,6 +1887,20 @@
+diff -Naur bacula-9.4.2.old/autoconf/configure.in bacula-9.4.2/autoconf/configure.in
+--- bacula-9.4.2.old/autoconf/configure.in	2019-04-18 11:50:32.221553081 +0200
++++ bacula-9.4.2/autoconf/configure.in	2019-04-18 11:51:49.346938638 +0200
+@@ -1894,6 +1894,20 @@
  
  AC_CHECK_FUNC(accept4, [AC_DEFINE(HAVE_ACCEPT4, 1, [Define to 1 if you have the 'accept4' function.])])
  
@@ -22,7 +22,7 @@ diff -Naur bacula-9.4.1.old/autoconf/configure.in bacula-9.4.1/autoconf/configur
  S3_INC=
  S3_LIBS=
  S3_LDFLAGS=
-@@ -3624,6 +3638,7 @@
+@@ -3631,6 +3645,7 @@
     Encryption support:	     ${support_crypto}
     ZLIB support:	     ${have_zlib}
     LZO support: 	     ${have_lzo}
