@@ -39,7 +39,7 @@ Patch7:             %{name}-9.4.0-non-free-code.patch
 Patch8:             %{name}-9.0.2-desktop.patch
 Patch9:             %{name}-9.4.2-g++-options.patch
 # https://sources.debian.org/patches/bacula/9.4.1-1/upstream/add-libs3-checks/
-Patch10:            %{name}-9.4.1-s3-configure.patch
+Patch10:            %{name}-9.4.2-s3-configure.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
