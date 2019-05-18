@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.4.3
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -748,6 +748,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat May 18 2019 Simone Caronni <negativo17@gmail.com> - 9.4.3-2
+- SPEC file cleanups.
+
 * Wed May 15 2019 Simone Caronni <negativo17@gmail.com> - 9.4.3-1
 - Update to 9.4.3.
 
