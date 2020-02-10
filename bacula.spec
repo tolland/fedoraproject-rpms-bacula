@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.4.4
-Release:            3%{?dist}
+Release:            4%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -40,6 +40,7 @@ Patch8:             %{name}-desktop.patch
 Patch9:             %{name}-g++-options.patch
 # https://sources.debian.org/patches/bacula/9.4.1-1/upstream/add-libs3-checks/
 Patch10:            %{name}-s3-configure.patch
+Patch11:            %{name}-ftbfs-f_type.patch
 
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
@@ -748,6 +749,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Mon Feb 10 2020 Václav Doležal <vdolezal@redhat.com> - 9.4.4-4
+- Fix FTBFS (#1799185)
+
 * Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 9.4.4-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
