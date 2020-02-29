@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.4.4
-Release:            4%{?dist}
+Version:            9.6.2
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -749,6 +749,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat Feb 29 2020 Simone Caronni <negativo17@gmail.com> - 9.6.2-1
+- Update to 9.6.2.
+
 * Mon Feb 10 2020 Václav Doležal <vdolezal@redhat.com> - 9.4.4-4
 - Fix FTBFS (#1799185)
 
