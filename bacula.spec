@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            9.6.2
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -409,9 +409,11 @@ rm -f %{buildroot}%{_libdir}/libbaccats.so
 # Bat
 install -p -m 644 -D src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bat_icon.png
 install -p -m 644 -D scripts/bat.desktop %{buildroot}%{_datadir}/applications/bat.desktop
-%if 0%{?fedora} || 0%{?rhel} >= 7
-# ?
 install -p -m 755 -D src/qt-console/.libs/bat %{buildroot}%{_sbindir}/bat
+
+%if 0%{?rhel} == 6
+install -p -m 755 -D src/qt-console/tray-monitor/.libs/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
+install -p -m 644 -D src/qt-console/tray-monitor/bacula-tray-monitor.conf %{buildroot}%{_sysconfdir}/%{name}/bacula-tray-monitor.conf
 %endif
 
 install -p -m 644 -D manpages/bacula-tray-monitor.1 %{buildroot}%{_mandir}/man1/bacula-tray-monitor.1
@@ -741,6 +743,9 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Mar 05 2020 Simone Caronni <negativo17@gmail.com> - 9.6.2-2
+- Fix RHEL/CentOS 6 builds.
+
 * Sat Feb 29 2020 Simone Caronni <negativo17@gmail.com> - 9.6.2-1
 - Update to 9.6.2.
 
