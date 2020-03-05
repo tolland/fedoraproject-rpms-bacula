@@ -25,8 +25,7 @@ Source12:           %{name}-sd.service
 Source15:           %{name}-fd.sysconfig
 Source16:           %{name}-dir.sysconfig
 Source17:           %{name}-sd.sysconfig
-# Image taken from http://www.bacula.org/git/cgit.cgi/bacula/plain/bacula/src/tray-monitor/generic.xpm
-Source19:           generic.xpm
+Source19:           https://salsa.debian.org/bacula-team/bacula/-/raw/master/debian/additions/bacula-tray-monitor.png#/bacula-tray-monitor.png
 
 Patch1:             %{name}-openssl.patch
 Patch2:             %{name}-queryfile.patch
@@ -38,16 +37,15 @@ Patch7:             %{name}-non-free-code.patch
 # desktop-file-install not supported on RHEL 6
 Patch8:             %{name}-desktop.patch
 Patch9:             %{name}-g++-options.patch
-# https://sources.debian.org/patches/bacula/9.4.1-1/upstream/add-libs3-checks/
 Patch10:            %{name}-s3-configure.patch
 Patch11:            %{name}-ftbfs-f_type.patch
-
+Patch12:            %{name}-install.patch
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
-Patch12:            %{name}-autoconf.patch
+Patch13:            %{name}-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -395,17 +393,14 @@ pushd src/qt-console/tray-monitor
     %{?qmake_qt4}%{!?qmake_qt4:qmake-qt4} tray-monitor.pro
 %endif
     %make_build
-    cp -f .libs/bacula-tray-monitor .
 popd
 
 # Convert image to png for tray monitor icon
-convert %{SOURCE19} bacula-tray-monitor.png
-
 %install
 %make_install
 
 # Nagios plugin
-install -p -m 755 -D examples/nagios/check_bacula/.libs/check_bacula %{buildroot}%{_libdir}/nagios/plugins/check_bacula
+install -p -m 755 -D examples/nagios/check_bacula/check_bacula %{buildroot}%{_libdir}/nagios/plugins/check_bacula
 
 # This will be managed through alternatives, as it requires the name to NOT
 # change between upgrades, so the versioned library name can not be used.
@@ -419,11 +414,8 @@ install -p -m 644 -D scripts/bat.desktop %{buildroot}%{_datadir}/applications/ba
 install -p -m 755 -D src/qt-console/.libs/bat %{buildroot}%{_sbindir}/bat
 %endif
 
-# QT Tray monitor
-install -p -m 755 -D src/qt-console/tray-monitor/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
-install -p -m 644 -D src/qt-console/tray-monitor/tray-monitor.conf %{buildroot}%{_sysconfdir}/bacula/tray-monitor.conf
 install -p -m 644 -D manpages/bacula-tray-monitor.1 %{buildroot}%{_mandir}/man1/bacula-tray-monitor.1
-install -p -m 644 -D bacula-tray-monitor.png %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
+install -p -m 644 -D %{SOURCE19} %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
 install -p -m 644 -D scripts/bacula-tray-monitor.desktop %{buildroot}%{_datadir}/applications/bacula-tray-monitor.desktop
 
 # Logrotate
@@ -731,7 +723,7 @@ fi
 %{_sbindir}/bat
 
 %files traymonitor
-%config(noreplace) %{_sysconfdir}/bacula/tray-monitor.conf %attr(640,root,root)
+%config(noreplace) %{_sysconfdir}/bacula/bacula-tray-monitor.conf %attr(640,root,root)
 %{_datadir}/applications/bacula-tray-monitor.desktop
 %{_datadir}/pixmaps/bacula-tray-monitor.png
 %{_mandir}/man1/bacula-tray-monitor.1*
