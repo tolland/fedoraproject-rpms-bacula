@@ -1,7 +1,7 @@
-diff -Naur bacula-9.6.2.old/autoconf/configure.in bacula-9.6.2/autoconf/configure.in
---- bacula-9.6.2.old/autoconf/configure.in	2020-03-03 16:21:10.910563621 +0100
-+++ bacula-9.6.2/autoconf/configure.in	2020-03-03 16:21:21.733789410 +0100
-@@ -3074,11 +3074,6 @@
+diff -Naur bacula-9.6.5.old/autoconf/configure.in bacula-9.6.5/autoconf/configure.in
+--- bacula-9.6.5.old/autoconf/configure.in	2020-07-24 09:11:40.890118308 +0200
++++ bacula-9.6.5/autoconf/configure.in	2020-07-24 09:18:37.263451673 +0200
+@@ -3088,11 +3088,6 @@
  AC_DEFINE(FDLIBS)
  
  CFLAGS=${CFLAGS--O}
