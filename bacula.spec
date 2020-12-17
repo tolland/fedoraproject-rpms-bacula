@@ -66,6 +66,7 @@ BuildRequires:      openssl-devel
 BuildRequires:      readline-devel
 BuildRequires:      sqlite-devel
 BuildRequires:      zlib-devel
+BuildRequires:      make
 
 %if 0%{?fedora} || 0%{?rhel} >= 7
 BuildRequires:      qt5-qtbase-devel
