@@ -2,7 +2,7 @@
 %global username bacula
 
 Name:               bacula
-Version:            9.6.7
+Version:            11.0.0
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -33,7 +33,8 @@ Patch6:             %{name}-logwatch.patch
 Patch7:             %{name}-non-free-code.patch
 Patch8:             %{name}-desktop.patch
 Patch9:             %{name}-g++-options.patch
-Patch12:            %{name}-install.patch
+Patch10:            %{name}-install.patch
+Patch11:            %{name}-docker-plugin.patch
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
@@ -322,7 +323,7 @@ export PATH="$PATH:%{_qt5_bindir}"
     --with-mysql \
     --with-openssl \
     --with-pid-dir=%{_localstatedir}/run \
-    --with-plugindir=%{_libdir}/bacula \
+    --with-plugindir=%{_libdir}/%{name} \
     --with-postgresql \
     --with-scriptdir=%{_libexecdir}/bacula \
     --with-sd-password=@@SD_PASSWORD@@ \
@@ -400,7 +401,7 @@ rm -f %{buildroot}%{_datadir}/bacula/{ChangeLog,INSTALL,LICENSE*,README,ReleaseN
 
 # Fix up some perms so rpmlint does not complain too much
 chmod 755 %{buildroot}%{_sbindir}/*
-chmod 755 %{buildroot}%{_libdir}/bacula/*
+chmod 755 %{buildroot}%{_libdir}/%{name}/*
 chmod 755 %{buildroot}%{_libexecdir}/bacula/*
 chmod 644 %{buildroot}%{_libexecdir}/bacula/btraceback.*
 
@@ -582,7 +583,8 @@ exit 0
 %config(noreplace) %{_sysconfdir}/bacula/bacula-fd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-fd
 %{_mandir}/man8/bacula-fd.8*
-%{_libdir}/bacula/bpipe-fd.so
+%{_libdir}/%{name}/bpipe-fd.so
+%{_libdir}/%{name}/docker-fd.so
 %{_sbindir}/bacula-fd
 %{_sbindir}/bfdjson
 %{_unitdir}/bacula-fd.service
@@ -621,6 +623,10 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Tue Jan 12 2021 Simone Caronni <negativo17@gmail.com> - 11.0.0-1
+- Update to 11.0.0.
+- Enable Docker plugin.
+
 * Tue Jan 12 2021 Simone Caronni <negativo17@gmail.com> - 9.6.7-1
 - Update to 9.6.7.
 - Drop support for building on CentOS/RHEL 6 and upgrades from version 2.4.

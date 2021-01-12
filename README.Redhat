@@ -1,19 +1,15 @@
 ======== Features
 
 - Standard components: director, storage, client, docs, bconsole.
-- Graphical components: bat, bacula-tray-monitor (where supported).
+- Graphical components: bat, bacula-tray-monitor.
 - Tab completion for bconsole.
 - Nagios plugin.
 - HTML/PDF docs.
 - Quick start guides.
 - File Daemon bpipe-fd plugin.
 - POSIX.1e capabilities for File Daemon.
-- Systemd for Fedora and RHEL 7+.
-- SysV init scripts for RHEL 5/6.
 - GZIP/LZO compression.
 - Static uid/gid of 133 (see "setup" package).
-- No usermode / fedora-usermgmt stuff in the console packages.
-- Docs no longer an arch specific subpackage.
 - SQL libraries needed only by Director and Storage daemons.
 - SQL backend management through the alternatives system.
 
