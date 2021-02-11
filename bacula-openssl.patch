@@ -1,6 +1,6 @@
-diff -Naur bacula-9.4.0.old/src/lib/crypto.c bacula-9.4.0/src/lib/crypto.c
---- bacula-9.4.0.old/src/lib/crypto.c	2018-12-16 11:30:25.000000000 +0100
-+++ bacula-9.4.0/src/lib/crypto.c	2019-01-12 15:18:04.623955646 +0100
+diff -Naur bacula-11.0.1.old/src/lib/crypto.c bacula-11.0.1/src/lib/crypto.c
+--- bacula-11.0.1.old/src/lib/crypto.c	2021-02-11 14:08:38.220885976 +0100
++++ bacula-11.0.1/src/lib/crypto.c	2021-02-11 14:08:42.518956898 +0100
 @@ -42,7 +42,7 @@
   * For OpenSSL version 1.x, EVP_PKEY_encrypt no longer
   *  exists.  It was not an official API.
@@ -10,9 +10,9 @@ diff -Naur bacula-9.4.0.old/src/lib/crypto.c bacula-9.4.0/src/lib/crypto.c
  #define EVP_PKEY_encrypt EVP_PKEY_encrypt_old
  #define EVP_PKEY_decrypt EVP_PKEY_decrypt_old
  #endif
-diff -Naur bacula-9.4.0.old/src/lib/tls.c bacula-9.4.0/src/lib/tls.c
---- bacula-9.4.0.old/src/lib/tls.c	2018-12-16 11:30:25.000000000 +0100
-+++ bacula-9.4.0/src/lib/tls.c	2019-01-12 15:18:04.646956092 +0100
+diff -Naur bacula-11.0.1.old/src/lib/tls.c bacula-11.0.1/src/lib/tls.c
+--- bacula-11.0.1.old/src/lib/tls.c	2021-02-11 14:08:38.218885943 +0100
++++ bacula-11.0.1/src/lib/tls.c	2021-02-11 14:08:42.565957674 +0100
 @@ -47,9 +47,6 @@
  
  #include "openssl-compat.h"
@@ -23,7 +23,7 @@ diff -Naur bacula-9.4.0.old/src/lib/tls.c bacula-9.4.0/src/lib/tls.c
  /* TLS Context Structure */
  struct TLS_Context {
     SSL_CTX *openssl;
-@@ -215,7 +212,7 @@
+@@ -350,7 +347,7 @@
        SSL_CTX_set_options(ctx->openssl, SSL_OP_SINGLE_DH_USE);
     }
  
@@ -32,7 +32,7 @@ diff -Naur bacula-9.4.0.old/src/lib/tls.c bacula-9.4.0/src/lib/tls.c
        Jmsg0(NULL, M_ERROR, 0,
               _("Error setting cipher list, no valid ciphers available\n"));
        goto err;
-@@ -336,7 +333,7 @@
+@@ -551,7 +548,7 @@
           extname = OBJ_nid2sn(OBJ_obj2nid(X509_EXTENSION_get_object(ext)));
  
           if (strcmp(extname, "subjectAltName") == 0) {

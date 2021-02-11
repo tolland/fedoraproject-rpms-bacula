@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            11.0.0
-Release:            5%{?dist}
+Version:            11.0.1
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -626,6 +626,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Feb 11 2021 Simone Caronni <negativo17@gmail.com> - 11.0.1-1
+- Update to 11.0.1.
+
 * Mon Feb 08 2021 Pavel Raiskup <praiskup@redhat.com> - 11.0.0-5
 - rebuild for libpq ABI fix rhbz#1908268
 
