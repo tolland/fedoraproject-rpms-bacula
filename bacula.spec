@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            11.0.1
-Release:            2%{?dist}
+Version:            11.0.2
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -43,6 +43,8 @@ Patch11:            %{name}-docker-plugin.patch
 Patch12:            %{name}-autoconf.patch
 Patch13:            %{name}-build-cdp-plugin.patch
 Patch14:            %{name}-nagios.patch
+# Included in 11.0.3 - https://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-11.0&id=ef3a7fe40a2aee5e7acb3bf3144bba713c9cf982:
+Patch15:            %{name}-nagios-check-fix.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -626,6 +628,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Fri Apr 16 2021 Simone Caronni <negativo17@gmail.com> - 11.0.2-1
+- Update to 11.0.2.
+
 * Tue Mar 02 2021 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 11.0.1-2
 - Rebuilt for updated systemd-rpm-macros
   See https://pagure.io/fesco/issue/2583.
