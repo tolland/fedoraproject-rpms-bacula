@@ -2,7 +2,7 @@
 %global username bacula
 
 Name:               bacula
-Version:            11.0.3
+Version:            11.0.5
 Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
@@ -630,6 +630,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Thu Jun 03 2021 Simone Caronni <negativo17@gmail.com> - 11.0.5-1
+- Update to 11.0.5.
+
 * Mon May 31 2021 Simone Caronni <negativo17@gmail.com> - 11.0.3-1
 - Update to 11.0.3.
 
