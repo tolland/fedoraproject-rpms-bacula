@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            11.0.5
-Release:            4%{?dist}
+Version:            11.0.6
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -630,6 +630,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Fri Mar 25 2022 Simone Caronni <negativo17@gmail.com> - 11.0.6-1
+- Update to 11.0.6.
+
 * Wed Jan 19 2022 Fedora Release Engineering <releng@fedoraproject.org> - 11.0.5-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
