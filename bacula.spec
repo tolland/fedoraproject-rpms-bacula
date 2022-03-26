@@ -3,7 +3,7 @@
 
 Name:               bacula
 Version:            11.0.6
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -25,24 +25,22 @@ Source17:           %{name}-sd.sysconfig
 Source19:           https://salsa.debian.org/bacula-team/bacula/-/raw/master/debian/additions/bacula-tray-monitor.png#/bacula-tray-monitor.png
 
 Patch1:             %{name}-openssl.patch
-Patch2:             %{name}-queryfile.patch
-Patch3:             %{name}-sqlite-priv.patch
-Patch4:             %{name}-bat-build.patch
-Patch5:             %{name}-seg-fault.patch
-Patch6:             %{name}-logwatch.patch
-Patch7:             %{name}-non-free-code.patch
-Patch8:             %{name}-desktop.patch
-Patch9:             %{name}-g++-options.patch
-Patch10:            %{name}-install.patch
-Patch11:            %{name}-docker-plugin.patch
+Patch2:             %{name}-bat-build.patch
+Patch3:             %{name}-seg-fault.patch
+Patch4:             %{name}-logwatch.patch
+Patch5:             %{name}-non-free-code.patch
+Patch6:             %{name}-desktop.patch
+Patch7:             %{name}-compile-options.patch
+Patch8:             %{name}-install.patch
+Patch9:             %{name}-docker-plugin.patch
+Patch10:            %{name}-build-cdp-plugin.patch
+Patch11:            %{name}-traceback-man.patch
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
 Patch12:            %{name}-autoconf.patch
-Patch13:            %{name}-build-cdp-plugin.patch
-Patch14:            %{name}-nagios.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -630,6 +628,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sat Mar 26 2022 Simone Caronni <negativo17@gmail.com> - 11.0.6-2
+- Update/reorganize patches.
+
 * Fri Mar 25 2022 Simone Caronni <negativo17@gmail.com> - 11.0.6-1
 - Update to 11.0.6.
 
