@@ -1,15 +1,15 @@
-diff -Naur bacula-11.0.6.old/autoconf/configure.in bacula-11.0.6/autoconf/configure.in
---- bacula-11.0.6.old/autoconf/configure.in	2022-03-26 15:51:18.976491851 +0100
-+++ bacula-11.0.6/autoconf/configure.in	2022-03-26 15:53:22.522655847 +0100
-@@ -3301,20 +3301,11 @@
+diff -Naur bacula-13.0.0.old/autoconf/configure.in bacula-13.0.0/autoconf/configure.in
+--- bacula-13.0.0.old/autoconf/configure.in	2022-07-08 14:53:19.765602625 +0200
++++ bacula-13.0.0/autoconf/configure.in	2022-07-08 14:54:32.972908546 +0200
+@@ -3404,20 +3404,9 @@
     ]
  )
  if test x$support_docker = xyes -o x$support_docker = xauto; then
 -   AC_CHECK_PROG(docker_bin, docker, yes, no, "/usr/bin/")
 -   if test x$docker_bin = xyes; then
 -      support_docker=yes
--      FD_PLUGIN_DIR="$FD_PLUGIN_DIR src/plugins/fd/docker"
--      PLUGCONFILES="${PLUGCONFILES} src/plugins/fd/docker/Makefile"
+-      FD_PLUGIN_DIR="${FD_PLUGIN_DIR} src/plugins/fd/docker"
+-      FD_PLUGIN_INSTALL="${FD_PLUGIN_INSTALL} install-docker"
 -   else
 -      if test x$support_docker = xyes; then
 -         echo " "
@@ -20,10 +20,8 @@ diff -Naur bacula-11.0.6.old/autoconf/configure.in bacula-11.0.6/autoconf/config
 -      support_docker=no
 -   fi
 +   support_docker=yes
-+   FD_PLUGIN_DIR="$FD_PLUGIN_DIR src/plugins/fd/docker"
-+   PLUGCONFILES="${PLUGCONFILES} src/plugins/fd/docker/Makefile"
-+else
-+   support_docker=no
++   FD_PLUGIN_DIR="${FD_PLUGIN_DIR} src/plugins/fd/docker"
++   FD_PLUGIN_INSTALL="${FD_PLUGIN_INSTALL} install-docker"
  fi
  
- AC_SUBST(FD_PLUGIN_DIR)
+ dnl kubernetes Plugin

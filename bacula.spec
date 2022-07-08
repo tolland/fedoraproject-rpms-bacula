@@ -2,8 +2,8 @@
 %global username bacula
 
 Name:               bacula
-Version:            11.0.6
-Release:            2%{?dist}
+Version:            13.0.0
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -33,14 +33,13 @@ Patch6:             %{name}-desktop.patch
 Patch7:             %{name}-compile-options.patch
 Patch8:             %{name}-install.patch
 Patch9:             %{name}-docker-plugin.patch
-Patch10:            %{name}-build-cdp-plugin.patch
-Patch11:            %{name}-traceback-man.patch
+Patch10:            %{name}-traceback-man.patch
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
-Patch12:            %{name}-autoconf.patch
+Patch11:            %{name}-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -58,6 +57,7 @@ BuildRequires:      libcap-devel
 BuildRequires:      lzo-devel
 BuildRequires:      make
 BuildRequires:      ncurses-devel
+BuildRequires:      openldap-devel
 BuildRequires:      openssl-devel
 BuildRequires:      qt5-qtbase-devel
 BuildRequires:      readline-devel
@@ -309,8 +309,11 @@ export PATH="$PATH:%{_qt5_bindir}"
     --enable-batch-insert \
     --enable-build-dird \
     --enable-build-stored \
+    --enable-cdp-plugin \
+    --enable-docker-plugin \
     --enable-includes \
     --enable-largefile \
+    --enable-ldap-bpam \
     --enable-readline \
     --enable-smartalloc \
     --sysconfdir=%{_sysconfdir}/bacula \
@@ -319,6 +322,7 @@ export PATH="$PATH:%{_qt5_bindir}"
     --with-dir-password=@@DIR_PASSWORD@@ \
     --with-fd-password=@@FD_PASSWORD@@ \
     --with-hostname=localhost \
+    --with-ldap \
     --with-logdir=%{_localstatedir}/log/bacula \
     --with-mon-dir-password=@@MON_DIR_PASSWORD@@ \
     --with-mon-fd-password=@@MON_FD_PASSWORD@@ \
@@ -352,7 +356,6 @@ pushd src/qt-console/tray-monitor
     %make_build
 popd
 
-# Convert image to png for tray monitor icon
 %install
 %make_install
 %make_install -C src/tools/cdp-client
@@ -497,6 +500,7 @@ exit 0
 %files common
 %doc README.Redhat quickstart_*
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
+%dir %{_libdir}/%{name}
 %dir %{_localstatedir}/log/bacula %attr(750, bacula, bacula)
 %dir %{_localstatedir}/spool/bacula %attr(750, bacula, bacula)
 %dir %{_libexecdir}/%{name}
@@ -513,6 +517,7 @@ exit 0
 %config(noreplace) %{_sysconfdir}/bacula/bacula-dir.conf %attr(640,root,bacula)
 %config(noreplace) %{_sysconfdir}/bacula/query.sql %attr(640,root,bacula)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-dir
+%{_libdir}/%{name}/ldap-dir.so
 %{_libexecdir}/%{name}/baculabackupreport
 %{_libexecdir}/%{name}/create_bacula_database
 %{_libexecdir}/%{name}/delete_catalog_backup
@@ -551,6 +556,7 @@ exit 0
 %{_sbindir}/bsmtp
 %{_sbindir}/bwild
 %{_sbindir}/dbcheck
+%{_sbindir}/ldaptest
 %{_unitdir}/bacula-dir.service
 
 %files logwatch
@@ -628,6 +634,10 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Fri Jul 08 2022 Simone Caronni <negativo17@gmail.com> - 13.0.0-1
+- Update to version 13.0.0.
+- Enable LDAP integration.
+
 * Sat Mar 26 2022 Simone Caronni <negativo17@gmail.com> - 11.0.6-2
 - Update/reorganize patches.
 

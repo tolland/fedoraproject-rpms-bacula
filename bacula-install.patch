@@ -1,7 +1,7 @@
-diff -Naur bacula-11.0.6.old/autoconf/configure.in bacula-11.0.6/autoconf/configure.in
---- bacula-11.0.6.old/autoconf/configure.in	2022-03-26 15:50:09.232270232 +0100
-+++ bacula-11.0.6/autoconf/configure.in	2022-03-26 15:50:24.774542471 +0100
-@@ -3859,7 +3859,7 @@
+diff -Naur bacula-13.0.0.old/autoconf/configure.in bacula-13.0.0/autoconf/configure.in
+--- bacula-13.0.0.old/autoconf/configure.in	2022-07-08 14:52:53.890141040 +0200
++++ bacula-13.0.0/autoconf/configure.in	2022-07-08 14:53:05.527348638 +0200
+@@ -4040,7 +4040,7 @@
  cd src/qt-console
  chmod 755 install_conf_file build-depkgs-qt-console
  cd tray-monitor
@@ -10,9 +10,9 @@ diff -Naur bacula-11.0.6.old/autoconf/configure.in bacula-11.0.6/autoconf/config
  cd ${BUILD_DIR}
  
  cd scripts
-diff -Naur bacula-11.0.6.old/examples/nagios/check_bacula/Makefile.in bacula-11.0.6/examples/nagios/check_bacula/Makefile.in
---- bacula-11.0.6.old/examples/nagios/check_bacula/Makefile.in	2022-03-26 15:44:08.615953788 +0100
-+++ bacula-11.0.6/examples/nagios/check_bacula/Makefile.in	2022-03-26 15:50:24.775542488 +0100
+diff -Naur bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in bacula-13.0.0/examples/nagios/check_bacula/Makefile.in
+--- bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in	2022-07-08 14:50:02.318058909 +0200
++++ bacula-13.0.0/examples/nagios/check_bacula/Makefile.in	2022-07-08 14:53:05.527348638 +0200
 @@ -72,7 +72,8 @@
  	(cd $(srcdir); $(RMF) Makefile)
  
@@ -23,18 +23,18 @@ diff -Naur bacula-11.0.6.old/examples/nagios/check_bacula/Makefile.in bacula-11.
  
  uninstall:
  	(cd $(DESTDIR)$(sbindir); $(RMF) check_bacula)
-diff -Naur bacula-11.0.6.old/src/cats/make_sqlite3_tables.in bacula-11.0.6/src/cats/make_sqlite3_tables.in
---- bacula-11.0.6.old/src/cats/make_sqlite3_tables.in	2022-03-26 15:44:08.497951721 +0100
-+++ bacula-11.0.6/src/cats/make_sqlite3_tables.in	2022-03-26 15:50:30.181637182 +0100
-@@ -555,4 +555,5 @@
+diff -Naur bacula-13.0.0.old/src/cats/make_sqlite3_tables.in bacula-13.0.0/src/cats/make_sqlite3_tables.in
+--- bacula-13.0.0.old/src/cats/make_sqlite3_tables.in	2022-07-08 14:50:02.173056303 +0200
++++ bacula-13.0.0/src/cats/make_sqlite3_tables.in	2022-07-08 14:53:05.562349262 +0200
+@@ -560,4 +560,5 @@
  echo ""
  
  chmod 640 ${db_name}.db
 +chown bacula:bacula ${db_name}.db
  exit 0
-diff -Naur bacula-11.0.6.old/src/dird/bacula-dir.conf.in bacula-11.0.6/src/dird/bacula-dir.conf.in
---- bacula-11.0.6.old/src/dird/bacula-dir.conf.in	2022-03-26 15:44:08.560952825 +0100
-+++ bacula-11.0.6/src/dird/bacula-dir.conf.in	2022-03-26 15:50:27.421588838 +0100
+diff -Naur bacula-13.0.0.old/src/dird/bacula-dir.conf.in bacula-13.0.0/src/dird/bacula-dir.conf.in
+--- bacula-13.0.0.old/src/dird/bacula-dir.conf.in	2022-07-08 14:50:02.205056878 +0200
++++ bacula-13.0.0/src/dird/bacula-dir.conf.in	2022-07-08 14:53:05.563349280 +0200
 @@ -18,7 +18,7 @@
  Director {                            # define myself
    Name = @basename@-dir
@@ -44,10 +44,10 @@ diff -Naur bacula-11.0.6.old/src/dird/bacula-dir.conf.in bacula-11.0.6/src/dird/
    WorkingDirectory = "@working_dir@"
    PidDirectory = "@piddir@"
    Maximum Concurrent Jobs = 20
-diff -Naur bacula-11.0.6.old/src/dird/Makefile.in bacula-11.0.6/src/dird/Makefile.in
---- bacula-11.0.6.old/src/dird/Makefile.in	2022-03-26 15:44:08.560952825 +0100
-+++ bacula-11.0.6/src/dird/Makefile.in	2022-03-26 15:50:27.452589381 +0100
-@@ -125,11 +125,11 @@
+diff -Naur bacula-13.0.0.old/src/dird/Makefile.in bacula-13.0.0/src/dird/Makefile.in
+--- bacula-13.0.0.old/src/dird/Makefile.in	2022-07-08 14:50:02.205056878 +0200
++++ bacula-13.0.0/src/dird/Makefile.in	2022-07-08 14:53:05.564349298 +0200
+@@ -126,11 +126,11 @@
  	   @if test "x${dir_group}" != "x"; then \
  	      chgrp -f ${dir_group} ${DESTDIR}${sysconfdir}/$$destconf ; \
  	   fi
@@ -62,7 +62,7 @@ diff -Naur bacula-11.0.6.old/src/dird/Makefile.in bacula-11.0.6/src/dird/Makefil
  	@if test -f static-bacula-dir; then \
  	   $(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) static-bacula-dir $(DESTDIR)$(sbindir)/static-bacula-dir; \
  	fi
-@@ -138,7 +138,7 @@
+@@ -139,7 +139,7 @@
  uninstall:
  	(cd $(DESTDIR)$(sbindir); $(RMF) bacula-dir bdirjson)
  	(cd $(DESTDIR)$(sysconfdir); $(RMF) bacula-dir.conf bacula-dir.conf.new)
@@ -71,9 +71,9 @@ diff -Naur bacula-11.0.6.old/src/dird/Makefile.in bacula-11.0.6/src/dird/Makefil
  
  
  
-diff -Naur bacula-11.0.6.old/src/qt-console/bat.pro.in bacula-11.0.6/src/qt-console/bat.pro.in
---- bacula-11.0.6.old/src/qt-console/bat.pro.in	2022-03-26 15:50:09.233270249 +0100
-+++ bacula-11.0.6/src/qt-console/bat.pro.in	2022-03-26 15:50:24.807543049 +0100
+diff -Naur bacula-13.0.0.old/src/qt-console/bat.pro.in bacula-13.0.0/src/qt-console/bat.pro.in
+--- bacula-13.0.0.old/src/qt-console/bat.pro.in	2022-07-08 14:52:53.891141058 +0200
++++ bacula-13.0.0/src/qt-console/bat.pro.in	2022-07-08 14:53:05.564349298 +0200
 @@ -12,7 +12,7 @@
  
  datarootdir = @datarootdir@
@@ -83,9 +83,9 @@ diff -Naur bacula-11.0.6.old/src/qt-console/bat.pro.in bacula-11.0.6/src/qt-cons
  confs.path = /$(DESTDIR)@sysconfdir@
  confs.commands = ./install_conf_file
  help.path = /$(DESTDIR)@htmldir@
-diff -Naur bacula-11.0.6.old/src/qt-console/tray-monitor/tray-monitor.pro.in bacula-11.0.6/src/qt-console/tray-monitor/tray-monitor.pro.in
---- bacula-11.0.6.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-03-26 15:50:09.234270267 +0100
-+++ bacula-11.0.6/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-03-26 15:50:24.807543049 +0100
+diff -Naur bacula-13.0.0.old/src/qt-console/tray-monitor/tray-monitor.pro.in bacula-13.0.0/src/qt-console/tray-monitor/tray-monitor.pro.in
+--- bacula-13.0.0.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-08 14:52:53.892141076 +0200
++++ bacula-13.0.0/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-08 14:53:05.565349316 +0200
 @@ -26,7 +26,7 @@
  
  

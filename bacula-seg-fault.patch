@@ -1,6 +1,6 @@
-diff -Naur bacula-11.0.0.old/src/lib/message.c bacula-11.0.0/src/lib/message.c
---- bacula-11.0.0.old/src/lib/message.c	2021-01-12 12:36:32.630470094 +0100
-+++ bacula-11.0.0/src/lib/message.c	2021-01-12 12:39:42.477945569 +0100
+diff -Naur bacula-13.0.0.old/src/lib/message.c bacula-13.0.0/src/lib/message.c
+--- bacula-13.0.0.old/src/lib/message.c	2022-07-08 14:50:02.247057633 +0200
++++ bacula-13.0.0/src/lib/message.c	2022-07-08 14:51:05.527195040 +0200
 @@ -28,6 +28,7 @@
   *
   */
@@ -9,7 +9,7 @@ diff -Naur bacula-11.0.0.old/src/lib/message.c bacula-11.0.0/src/lib/message.c
  #include "bacula.h"
  #include "jcr.h"
  
-@@ -1476,7 +1477,8 @@
+@@ -1480,7 +1481,8 @@
  
      if (type == M_ABORT) {
         char *p = 0;
