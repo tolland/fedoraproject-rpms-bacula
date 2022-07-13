@@ -25,21 +25,19 @@ Source17:           %{name}-sd.sysconfig
 Source19:           https://salsa.debian.org/bacula-team/bacula/-/raw/master/debian/additions/bacula-tray-monitor.png#/bacula-tray-monitor.png
 
 Patch1:             %{name}-openssl.patch
-Patch2:             %{name}-bat-build.patch
-Patch3:             %{name}-seg-fault.patch
-Patch4:             %{name}-logwatch.patch
-Patch5:             %{name}-non-free-code.patch
-Patch6:             %{name}-desktop.patch
-Patch7:             %{name}-compile-options.patch
-Patch8:             %{name}-install.patch
-Patch9:             %{name}-docker-plugin.patch
-Patch10:            %{name}-traceback-man.patch
+Patch2:             %{name}-seg-fault.patch
+Patch3:             %{name}-non-free-code.patch
+Patch4:             %{name}-traceback-man.patch
+Patch5:             %{name}-compile-options.patch
+Patch6:             %{name}-install.patch
+Patch7:             %{name}-desktop.patch
+Patch8:             %{name}-docker-plugin.patch
 # Original patch removed by mistake, upstream is not willing to add it again:
 # http://www.bacula.org/git/cgit.cgi/bacula/commit/?h=Branch-7.0&id=51b3b98fb77ab3c0decee455cc6c4d2eb3c5303a
 # Without this, there is no library providing the correct shared object name
 # required by the daemons.
 # http://bugs.bacula.org/view.php?id=2084
-Patch11:            %{name}-autoconf.patch
+Patch9:             %{name}-autoconf.patch
 
 BuildRequires:      desktop-file-utils
 BuildRequires:      perl-generators
@@ -284,7 +282,6 @@ cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
 # Regenerate configure
 pushd autoconf
-sed -i -r 's/(hardcode_into_libs)=.*$/\1=no/' libtool/libtool.m4
 aclocal -I bacula-macros/ -I gettext-macros/ -I libtool/
 popd
 autoconf -I autoconf/ -o configure autoconf/configure.in
@@ -350,11 +347,6 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %make_build
 %make_build -C examples/nagios/check_bacula
 
-pushd src/qt-console/tray-monitor
-    %{?qmake_qt5}%{!?qmake_qt5:qmake-qt5} tray-monitor.pro
-    %make_build
-popd
-
 %install
 %make_install
 %make_install -C examples/nagios/check_bacula
@@ -371,6 +363,7 @@ install -p -m 755 -D src/qt-console/.libs/bat %{buildroot}%{_sbindir}/bat
 install -p -m 644 -D manpages/bacula-tray-monitor.1 %{buildroot}%{_mandir}/man1/bacula-tray-monitor.1
 install -p -m 644 -D %{SOURCE19} %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
 install -p -m 644 -D scripts/bacula-tray-monitor.desktop %{buildroot}%{_datadir}/applications/bacula-tray-monitor.desktop
+install -p -m 755 -D src/qt-console/tray-monitor/.libs/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
 
 # Logrotate
 mkdir -p %{buildroot}%{_localstatedir}/log/bacula

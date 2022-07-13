@@ -1,18 +1,18 @@
-diff -Naur bacula-13.0.0.old/autoconf/configure.in bacula-13.0.0/autoconf/configure.in
---- bacula-13.0.0.old/autoconf/configure.in	2022-07-08 14:52:53.890141040 +0200
-+++ bacula-13.0.0/autoconf/configure.in	2022-07-08 14:53:05.527348638 +0200
-@@ -4040,7 +4040,7 @@
- cd src/qt-console
- chmod 755 install_conf_file build-depkgs-qt-console
- cd tray-monitor
--chmod 755 install_conf_file
-+chmod 755 install_conf_file build-depkgs-qt-console
- cd ${BUILD_DIR}
+diff -Naur bacula-13.0.0.old/autoconf/config.rpath bacula-13.0.0/autoconf/config.rpath
+--- bacula-13.0.0.old/autoconf/config.rpath	2022-07-13 15:03:38.204154192 +0200
++++ bacula-13.0.0/autoconf/config.rpath	2022-07-13 15:43:05.223631146 +0200
+@@ -555,7 +555,7 @@
  
- cd scripts
+ # Flag to hardcode \$libdir into a binary during linking.
+ # This must work even if \$libdir does not exist.
+-hardcode_libdir_flag_spec="$escaped_hardcode_libdir_flag_spec"
++hardcode_libdir_flag_spec=""
+ 
+ # Whether we need a single -rpath flag with a separated argument.
+ hardcode_libdir_separator="$hardcode_libdir_separator"
 diff -Naur bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in bacula-13.0.0/examples/nagios/check_bacula/Makefile.in
---- bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in	2022-07-08 14:50:02.318058909 +0200
-+++ bacula-13.0.0/examples/nagios/check_bacula/Makefile.in	2022-07-08 14:53:05.527348638 +0200
+--- bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in	2022-07-13 15:03:38.216154467 +0200
++++ bacula-13.0.0/examples/nagios/check_bacula/Makefile.in	2022-07-20 12:39:13.750123318 +0200
 @@ -72,7 +72,8 @@
  	(cd $(srcdir); $(RMF) Makefile)
  
@@ -23,9 +23,28 @@ diff -Naur bacula-13.0.0.old/examples/nagios/check_bacula/Makefile.in bacula-13.
  
  uninstall:
  	(cd $(DESTDIR)$(sbindir); $(RMF) check_bacula)
+diff -Naur bacula-13.0.0.old/scripts/logwatch/logfile.bacula.conf.in bacula-13.0.0/scripts/logwatch/logfile.bacula.conf.in
+--- bacula-13.0.0.old/scripts/logwatch/logfile.bacula.conf.in	2022-07-13 15:03:38.130152495 +0200
++++ bacula-13.0.0/scripts/logwatch/logfile.bacula.conf.in	2022-07-20 12:39:13.751123337 +0200
+@@ -1,3 +1,3 @@
+ # What actual file?  Defaults to LogPath if not absolute path....
+-LogFile = @logdir@/bacula.log
++LogFile = @logdir@/*.log
+ 
+diff -Naur bacula-13.0.0.old/scripts/Makefile.in bacula-13.0.0/scripts/Makefile.in
+--- bacula-13.0.0.old/scripts/Makefile.in	2022-07-13 15:03:38.127152426 +0200
++++ bacula-13.0.0/scripts/Makefile.in	2022-07-20 12:39:13.752123356 +0200
+@@ -67,7 +67,6 @@
+ 	   $(MV) -f ${DESTDIR}${scriptdir}/baculabackupreport ${DESTDIR}${scriptdir}/baculabackupreport.old; \
+ 	fi
+ 	$(INSTALL_SCRIPT) baculabackupreport $(DESTDIR)$(scriptdir)/baculabackupreport
+-	$(INSTALL_SCRIPT) bacula-tray-monitor.desktop $(DESTDIR)$(scriptdir)/bacula-tray-monitor.desktop
+ 	chmod 0644 $(DESTDIR)$(scriptdir)/btraceback.gdb \
+ 		   $(DESTDIR)$(scriptdir)/btraceback.dbx \
+ 		   $(DESTDIR)$(scriptdir)/btraceback.mdb
 diff -Naur bacula-13.0.0.old/src/cats/make_sqlite3_tables.in bacula-13.0.0/src/cats/make_sqlite3_tables.in
---- bacula-13.0.0.old/src/cats/make_sqlite3_tables.in	2022-07-08 14:50:02.173056303 +0200
-+++ bacula-13.0.0/src/cats/make_sqlite3_tables.in	2022-07-08 14:53:05.562349262 +0200
+--- bacula-13.0.0.old/src/cats/make_sqlite3_tables.in	2022-07-13 15:03:38.137152655 +0200
++++ bacula-13.0.0/src/cats/make_sqlite3_tables.in	2022-07-20 12:39:13.753123374 +0200
 @@ -560,4 +560,5 @@
  echo ""
  
@@ -33,8 +52,8 @@ diff -Naur bacula-13.0.0.old/src/cats/make_sqlite3_tables.in bacula-13.0.0/src/c
 +chown bacula:bacula ${db_name}.db
  exit 0
 diff -Naur bacula-13.0.0.old/src/dird/bacula-dir.conf.in bacula-13.0.0/src/dird/bacula-dir.conf.in
---- bacula-13.0.0.old/src/dird/bacula-dir.conf.in	2022-07-08 14:50:02.205056878 +0200
-+++ bacula-13.0.0/src/dird/bacula-dir.conf.in	2022-07-08 14:53:05.563349280 +0200
+--- bacula-13.0.0.old/src/dird/bacula-dir.conf.in	2022-07-13 15:03:38.185153756 +0200
++++ bacula-13.0.0/src/dird/bacula-dir.conf.in	2022-07-20 12:39:13.753123374 +0200
 @@ -18,7 +18,7 @@
  Director {                            # define myself
    Name = @basename@-dir
@@ -45,8 +64,8 @@ diff -Naur bacula-13.0.0.old/src/dird/bacula-dir.conf.in bacula-13.0.0/src/dird/
    PidDirectory = "@piddir@"
    Maximum Concurrent Jobs = 20
 diff -Naur bacula-13.0.0.old/src/dird/Makefile.in bacula-13.0.0/src/dird/Makefile.in
---- bacula-13.0.0.old/src/dird/Makefile.in	2022-07-08 14:50:02.205056878 +0200
-+++ bacula-13.0.0/src/dird/Makefile.in	2022-07-08 14:53:05.564349298 +0200
+--- bacula-13.0.0.old/src/dird/Makefile.in	2022-07-13 15:03:38.185153756 +0200
++++ bacula-13.0.0/src/dird/Makefile.in	2022-07-20 12:39:13.754123393 +0200
 @@ -126,11 +126,11 @@
  	   @if test "x${dir_group}" != "x"; then \
  	      chgrp -f ${dir_group} ${DESTDIR}${sysconfdir}/$$destconf ; \
@@ -71,10 +90,27 @@ diff -Naur bacula-13.0.0.old/src/dird/Makefile.in bacula-13.0.0/src/dird/Makefil
  
  
  
+diff -Naur bacula-13.0.0.old/src/plugins/fd/docker/Makefile bacula-13.0.0/src/plugins/fd/docker/Makefile
+--- bacula-13.0.0.old/src/plugins/fd/docker/Makefile	2022-07-13 15:03:38.182153687 +0200
++++ bacula-13.0.0/src/plugins/fd/docker/Makefile	2022-07-20 12:39:36.651554865 +0200
+@@ -25,11 +25,11 @@
+ 
+ .c.lo:
+ 	@echo "Compiling $< ..."
+-	$(NO_ECHO)$(LIBTOOL_COMPILE) $(CXX) $(DEFS) $(DEBUG) $(CPPFLAGS) $(CFLAGS) -I${SRCDIR} -I${FDDIR} -I${FDPLUGDIR} -I${LIBDIR} -DWORKDIR=\"$(DESTDIR)$(working_dir)\" -c $<
++	$(NO_ECHO)$(LIBTOOL_COMPILE) $(CXX) $(DEFS) $(DEBUG) $(CPPFLAGS) $(CFLAGS) -I${SRCDIR} -I${FDDIR} -I${FDPLUGDIR} -I${LIBDIR} -DWORKDIR=\"$(working_dir)\" -c $<
+ 
+ %.lo: %.c %.h
+ 	@echo "Pattern compiling $< ..."
+-	$(NO_ECHO)$(LIBTOOL_COMPILE) $(CXX) $(DEFS) $(DEBUG) $(CPPFLAGS) $(CFLAGS) -I${SRCDIR} -I${FDDIR} -I${FDPLUGDIR} -I${LIBDIR} -DWORKDIR=\"$(DESTDIR)$(working_dir)\" -c $(@:.lo=.c)
++	$(NO_ECHO)$(LIBTOOL_COMPILE) $(CXX) $(DEFS) $(DEBUG) $(CPPFLAGS) $(CFLAGS) -I${SRCDIR} -I${FDDIR} -I${FDPLUGDIR} -I${LIBDIR} -DWORKDIR=\"$(working_dir)\" -c $(@:.lo=.c)
+ 
+ docker-fd.la: Makefile $(DOCKEROBJ) $(PLUGINLIBDIR)/pluginlib.lo $(DOCKERSRCH)
+ 	@echo "Linking $(@:.la=.so) ..."
 diff -Naur bacula-13.0.0.old/src/qt-console/bat.pro.in bacula-13.0.0/src/qt-console/bat.pro.in
---- bacula-13.0.0.old/src/qt-console/bat.pro.in	2022-07-08 14:52:53.891141058 +0200
-+++ bacula-13.0.0/src/qt-console/bat.pro.in	2022-07-08 14:53:05.564349298 +0200
-@@ -12,7 +12,7 @@
+--- bacula-13.0.0.old/src/qt-console/bat.pro.in	2022-07-20 12:39:07.881012727 +0200
++++ bacula-13.0.0/src/qt-console/bat.pro.in	2022-07-20 12:39:13.755123412 +0200
+@@ -12,10 +12,10 @@
  
  datarootdir = @datarootdir@
  bins.path = /$(DESTDIR)@sbindir@
@@ -82,10 +118,14 @@ diff -Naur bacula-13.0.0.old/src/qt-console/bat.pro.in bacula-13.0.0/src/qt-cons
 +bins.files = .libs/bat
  confs.path = /$(DESTDIR)@sysconfdir@
  confs.commands = ./install_conf_file
- help.path = /$(DESTDIR)@htmldir@
+-help.path = /$(DESTDIR)@docdir@
++help.path = /$(DESTDIR)@htmldir@
+ help.files = help/*.html images/status.png images/mail-message-new.png
+ 
+ TEMPLATE     = app
 diff -Naur bacula-13.0.0.old/src/qt-console/tray-monitor/tray-monitor.pro.in bacula-13.0.0/src/qt-console/tray-monitor/tray-monitor.pro.in
---- bacula-13.0.0.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-08 14:52:53.892141076 +0200
-+++ bacula-13.0.0/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-08 14:53:05.565349316 +0200
+--- bacula-13.0.0.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-20 12:39:08.041015742 +0200
++++ bacula-13.0.0/src/qt-console/tray-monitor/tray-monitor.pro.in	2022-07-20 12:39:13.756123431 +0200
 @@ -26,7 +26,7 @@
  
  
