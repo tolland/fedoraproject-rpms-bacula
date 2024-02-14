@@ -1,4 +1,4 @@
-%global uid 133
+ %global uid 133
 %global username bacula
 
 %bcond qt %[%{undefined rhel} || 0%{?rhel} < 10]
@@ -16,7 +16,7 @@ Source0:            http://downloads.sourceforge.net/%{name}/%{name}-%{version}.
 Source2:            quickstart_postgresql.txt
 Source3:            quickstart_mysql.txt
 Source4:            quickstart_sqlite3.txt
-Source5:            README.Redhat
+Source5:            README.md
 Source6:            %{name}.logrotate
 # Firewalld cumulative (bacula.xml) and fd (bacula-client.xml) services are in firewalld:
 Source7:            %{name}-storage.xml
@@ -518,7 +518,7 @@ exit 0
 %{_libdir}/libbacsql-%{version}.so
 
 %files common
-%doc README.Redhat quickstart_*
+%doc README.md quickstart_*
 %config(noreplace) %{_sysconfdir}/logrotate.d/bacula
 %dir %{_libdir}/%{name}
 %dir %{_localstatedir}/log/bacula %attr(750, bacula, bacula)
