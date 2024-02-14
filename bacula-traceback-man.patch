@@ -1,9 +1,6 @@
-Description: Fix libexec path in man-pages
-Author: Sven Hartge <sven@svenhartge.de>
-Forwarded: not-needed
-
---- a/manpages/btraceback.8
-+++ b/manpages/btraceback.8
+diff -Naur bacula-13.0.4.old/manpages/btraceback.8 bacula-13.0.4/manpages/btraceback.8
+--- bacula-13.0.4.old/manpages/btraceback.8	2024-02-14 09:44:45.050000274 +0100
++++ bacula-13.0.4/manpages/btraceback.8	2024-02-14 09:44:45.434006799 +0100
 @@ -45,14 +45,14 @@
  
  .SH FILES

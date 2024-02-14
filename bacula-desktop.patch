@@ -1,6 +1,6 @@
-diff -Naur bacula-9.6.5.old/scripts/bacula-tray-monitor.desktop.in bacula-9.6.5/scripts/bacula-tray-monitor.desktop.in
---- bacula-9.6.5.old/scripts/bacula-tray-monitor.desktop.in	2020-07-24 09:11:40.976119619 +0200
-+++ bacula-9.6.5/scripts/bacula-tray-monitor.desktop.in	2020-07-24 09:16:52.055851377 +0200
+diff -Naur bacula-13.0.4.old/scripts/bacula-tray-monitor.desktop.in bacula-13.0.4/scripts/bacula-tray-monitor.desktop.in
+--- bacula-13.0.4.old/scripts/bacula-tray-monitor.desktop.in	2024-02-14 09:44:45.048000240 +0100
++++ bacula-13.0.4/scripts/bacula-tray-monitor.desktop.in	2024-02-14 09:44:45.711011505 +0100
 @@ -5,6 +5,5 @@
  Exec=@sbindir@/bacula-tray-monitor -c @sysconfdir@/bacula-tray-monitor.conf
  Terminal=false
@@ -9,9 +9,9 @@ diff -Naur bacula-9.6.5.old/scripts/bacula-tray-monitor.desktop.in bacula-9.6.5/
  X-Desktop-File-Install-Version=0.3
 -Categories=System;Application;Utility;X-Red-Hat-Base;
 +Categories=System;Utility;
-diff -Naur bacula-9.6.5.old/scripts/bat.desktop.in bacula-9.6.5/scripts/bat.desktop.in
---- bacula-9.6.5.old/scripts/bat.desktop.in	2020-07-24 09:11:40.976119619 +0200
-+++ bacula-9.6.5/scripts/bat.desktop.in	2020-07-24 09:17:21.178294361 +0200
+diff -Naur bacula-13.0.4.old/scripts/bat.desktop.in bacula-13.0.4/scripts/bat.desktop.in
+--- bacula-13.0.4.old/scripts/bat.desktop.in	2024-02-14 09:44:45.049000257 +0100
++++ bacula-13.0.4/scripts/bat.desktop.in	2024-02-14 09:44:45.712011522 +0100
 @@ -5,7 +5,6 @@
  Exec=@sbindir@/bat -c @sysconfdir@/bat.conf
  Terminal=false

@@ -1,6 +1,6 @@
-diff -Naur bacula-7.0.4.old/autoconf/ltmain.sh bacula-7.0.4/autoconf/ltmain.sh
---- bacula-7.0.4.old/autoconf/ltmain.sh	2014-07-24 17:43:23.085243360 +0200
-+++ bacula-7.0.4/autoconf/ltmain.sh	2014-07-24 17:45:12.505330842 +0200
+diff -Naur bacula-13.0.4.old/autoconf/ltmain.sh bacula-13.0.4/autoconf/ltmain.sh
+--- bacula-13.0.4.old/autoconf/ltmain.sh	2024-02-14 09:44:45.114001362 +0100
++++ bacula-13.0.4/autoconf/ltmain.sh	2024-02-14 09:44:45.891014563 +0100
 @@ -2429,6 +2429,7 @@
    -R[ ]LIBDIR       add LIBDIR to the runtime path of programs and libraries
    -shared           only do dynamic linking of libtool libraries

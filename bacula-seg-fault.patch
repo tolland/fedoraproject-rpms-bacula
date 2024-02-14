@@ -1,6 +1,6 @@
-diff -Naur bacula-13.0.0.old/src/lib/message.c bacula-13.0.0/src/lib/message.c
---- bacula-13.0.0.old/src/lib/message.c	2022-07-08 14:50:02.247057633 +0200
-+++ bacula-13.0.0/src/lib/message.c	2022-07-08 14:51:05.527195040 +0200
+diff -Naur bacula-13.0.4.old/src/lib/message.c bacula-13.0.4/src/lib/message.c
+--- bacula-13.0.4.old/src/lib/message.c	2024-02-14 09:44:45.108001260 +0100
++++ bacula-13.0.4/src/lib/message.c	2024-02-14 09:44:45.253003723 +0100
 @@ -28,6 +28,7 @@
   *
   */

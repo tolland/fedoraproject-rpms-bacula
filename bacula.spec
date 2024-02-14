@@ -4,8 +4,8 @@
 %bcond qt %[%{undefined rhel} || 0%{?rhel} < 10]
 
 Name:               bacula
-Version:            13.0.3
-Release:            5%{?dist}
+Version:            13.0.4
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPLv3 with exceptions
@@ -303,9 +303,6 @@ autoconf -I autoconf/ -o configure autoconf/configure.in
 # Remove execution permissions from files we're packaging as docs later on
 find updatedb -type f | xargs chmod -x
 
-# Remove dash requirement:
-sed -i -e 's|/bin/dash|/bin/sh|g' scripts/baculabackupreport.in
-
 %build
 export CFLAGS="%{optflags} -I%{_includedir}/ncurses"
 export CPPFLAGS="%{optflags} -I%{_includedir}/ncurses"
@@ -372,6 +369,9 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 # This will be managed through alternatives, as it requires the name to NOT
 # change between upgrades, so the versioned library name can not be used.
 rm -f %{buildroot}%{_libdir}/libbaccats.so
+
+# Remove placeholder
+rm -f %{buildroot}%{_libexecdir}/%{name}/baculabackupreport
 
 %if %{with qt}
 # Bat
@@ -540,7 +540,6 @@ exit 0
 %config(noreplace) %{_sysconfdir}/bacula/query.sql %attr(640,root,bacula)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-dir
 %{_libdir}/%{name}/ldap-dir.so
-%{_libexecdir}/%{name}/baculabackupreport
 %{_libexecdir}/%{name}/create_bacula_database
 %{_libexecdir}/%{name}/delete_catalog_backup
 %{_libexecdir}/%{name}/drop_bacula_database
@@ -658,6 +657,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Feb 14 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-1
+- Update to 13.0.4.
+
 * Tue Jan 23 2024 Fedora Release Engineering <releng@fedoraproject.org> - 13.0.3-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
 

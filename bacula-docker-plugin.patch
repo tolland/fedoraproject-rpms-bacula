@@ -1,7 +1,7 @@
-diff -Naur bacula-13.0.0.old/autoconf/configure.in bacula-13.0.0/autoconf/configure.in
---- bacula-13.0.0.old/autoconf/configure.in	2022-07-08 14:53:19.765602625 +0200
-+++ bacula-13.0.0/autoconf/configure.in	2022-07-08 14:54:32.972908546 +0200
-@@ -3404,20 +3404,9 @@
+diff -Naur bacula-13.0.4.old/autoconf/configure.in bacula-13.0.4/autoconf/configure.in
+--- bacula-13.0.4.old/autoconf/configure.in	2024-02-14 09:44:45.616009891 +0100
++++ bacula-13.0.4/autoconf/configure.in	2024-02-14 09:44:45.801013034 +0100
+@@ -3408,20 +3408,9 @@
     ]
  )
  if test x$support_docker = xyes -o x$support_docker = xauto; then
