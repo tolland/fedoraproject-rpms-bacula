@@ -11,7 +11,7 @@
 
 Name:               bacula
 Version:            13.0.4
-Release:            2%{?dist}
+Release:            3%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPL-3.0-only with exceptions
@@ -685,6 +685,10 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Feb 14 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-3
+- Adjust build requirements and conditions to build on all supported EL/Fedora
+  releases.
+
 * Wed Feb 14 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-2
 - Enable S3 support.
 
