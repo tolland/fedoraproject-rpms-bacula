@@ -85,19 +85,15 @@ BuildRequires:      systemd
 BuildRequires:      zlib-devel
 
 %if 0%{?fedora} || 0%{?rhel} > 7
+BuildRequires:      libpq-devel
 BuildRequires:      mariadb-connector-c-devel
 # https://fedoraproject.org/wiki/Changes/perl_Package_to_Install_Core_Modules
 BuildRequires:      perl-interpreter
 %else
 BuildRequires:      mysql-devel
 BuildRequires:      perl
-BuildRequires:      tcp_wrappers-devel
-%endif
-
-%if 0%{?fedora}
-BuildRequires:      libpq-devel
-%else
 BuildRequires:      postgresql-devel
+BuildRequires:      tcp_wrappers-devel
 %endif
 
 Requires(post):     firewalld-filesystem
