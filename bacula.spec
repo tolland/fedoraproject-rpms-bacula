@@ -5,8 +5,10 @@
 %global uid 133
 %global username bacula
 
-%if 0%{?rhel} && 0%{?rhel} <= 10
-%bcond_with qt
+# RHEL 10 has only Qt 6.  EPEL 10 will have Qt 5 to start, but not
+# necessarily for its entire lifetime.
+%if !(0%{?rhel} >= 10 || 0%{?epel} >= 11)
+%bcond_without qt
 %endif
 
 Name:               bacula
