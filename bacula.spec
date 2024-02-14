@@ -1,16 +1,21 @@
- %global uid 133
+# libs3
+%global commit 66885387c9f761253988321de9c4bbfc1660717d
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+
+%global uid 133
 %global username bacula
 
 %bcond qt %[%{undefined rhel} || 0%{?rhel} < 10]
 
 Name:               bacula
 Version:            13.0.4
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
-License:            AGPLv3 with exceptions
+License:            AGPL-3.0-only with exceptions
 URL:                http://www.bacula.org
 
+# AGPL-3.0-only with exceptions
 Source0:            http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 
 Source2:            quickstart_postgresql.txt
@@ -28,6 +33,11 @@ Source15:           %{name}-fd.sysconfig
 Source16:           %{name}-dir.sysconfig
 Source17:           %{name}-sd.sysconfig
 Source19:           https://salsa.debian.org/bacula-team/bacula/-/raw/master/debian/additions/bacula-tray-monitor.png#/bacula-tray-monitor.png
+
+# LGPL-3.0-only - S3 libs with AWS glacier support
+# https://gitlab.bacula.org/bacula-community-edition/libs3/-/commits/master?ref_type=heads
+Source20:            https://gitlab.bacula.org/bacula-community-edition/libs3/-/archive/%{commit}/libs3-%{shortcommit}.tar.bz2
+Source21:            libs3-openssl.patch
 
 Patch1:             %{name}-openssl.patch
 Patch2:             %{name}-seg-fault.patch
@@ -56,6 +66,7 @@ BuildRequires:      gcc
 BuildRequires:      gcc-c++
 BuildRequires:      glibc-devel
 BuildRequires:      libacl-devel
+BuildRequires:      libcurl-devel
 BuildRequires:      libstdc++-devel
 BuildRequires:      libxml2-devel
 BuildRequires:      libcap-devel
@@ -189,6 +200,7 @@ Requires:           bacula-libs-sql%{?_isa} = %{version}-%{release}
 Requires:           mt-st
 Requires:           mtx
 Requires:           sdparm
+Provides:           bundled(libs3) = 4.1.bac
 # Storage backends merged into core.
 Provides:           bacula-storage-common = %{version}-%{release}
 Obsoletes:          bacula-storage-common < 5.2.2-2
@@ -290,7 +302,7 @@ Requires:           nagios-common%{?_isa}
 Provides check_bacula support for Nagios.
 
 %prep
-%autosetup -p1
+%autosetup -a20 -p1
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} .
 
@@ -304,6 +316,13 @@ autoconf -I autoconf/ -o configure autoconf/configure.in
 find updatedb -type f | xargs chmod -x
 
 %build
+pushd libs3-%{commit}
+
+patch -p1 -i %{SOURCE21}
+%make_build exported
+
+popd
+
 export CFLAGS="%{optflags} -I%{_includedir}/ncurses"
 export CPPFLAGS="%{optflags} -I%{_includedir}/ncurses"
 %if %{with qt}
@@ -313,7 +332,6 @@ export PATH="$PATH:%{_qt5_bindir}"
 %configure \
     --disable-conio \
     --disable-rpath \
-    --disable-s3 \
     --docdir=%{_datadir}/bacula \
 %if %{with qt}
     --enable-bat \
@@ -347,6 +365,7 @@ export PATH="$PATH:%{_qt5_bindir}"
     --with-scriptdir=%{_libexecdir}/bacula \
     --with-sd-password=@@SD_PASSWORD@@ \
     --with-smtp-host=localhost \
+    --with-s3=`pwd`/libs3-%{commit}/build \
     --with-sqlite3 \
     --with-subsys-dir=%{_localstatedir}/lock/subsys \
 %if 0%{!?fedora} || 0%{!?rhel} > 7
@@ -589,6 +608,10 @@ exit 0
 %files storage
 %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-sd
+%{_libdir}/%{name}/bacula-sd-cloud-driver-%{version}.so
+%{_libdir}/%{name}/bacula-sd-cloud-driver.so
+%{_libdir}/%{name}/bacula-sd-cloud-s3-driver-%{version}.so
+%{_libdir}/%{name}/bacula-sd-cloud-s3-driver.so
 %{_libexecdir}/%{name}/disk-changer
 %{_libexecdir}/%{name}/isworm
 %{_libexecdir}/%{name}/mtx-changer
@@ -657,6 +680,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Feb 14 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-2
+- Enable S3 support.
+
 * Wed Feb 14 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-1
 - Update to 13.0.4.
 
