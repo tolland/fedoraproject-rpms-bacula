@@ -5,7 +5,7 @@
 %global uid 133
 %global username bacula
 
-%if 0%{?rhel} <= 10
+%if 0%{?rhel} && 0%{?rhel} <= 10
 %bcond_with qt
 %endif
 
