@@ -1,17 +1,23 @@
 # Features
 
-- Standard components: `director`, `storage`, `client`, `docs`, `bconsole`.
-- Graphical components: `bat`, `bacula-tray-monitor`.
+- Standard components: `director`, `storage`, `client`, `bconsole`.
+- Graphical components: `bat`, `tray-monitor`.
 - Tab completion for bconsole.
 - Nagios plugin.
 - HTML/PDF docs.
 - Quick start guides.
-- File Daemon bpipe-fd plugin.
+- File Daemon `bpipe-fd`, `docker-fd` and `cdp-fd` plugin.
+- Director `ldap-dir` plugin.
+- Storage Daemon `s3` cloud driver.
 - POSIX.1e capabilities for File Daemon.
 - GZIP/LZO compression.
-- Static uid/gid of 133 (see `setup` package).
+- Static `uid/gid` of 133 (see `setup` package).
 - SQL libraries needed only by Director and Storage daemons.
 - SQL backend management through the alternatives system.
+- Always use system QT libraries.
+- Removal of SHA1 non-free code (uses OpenSSL).
+- Optional LogWatch scripts.
+- Separate `firewalld` services (cumulative and File Daemon as part of the base `firewalld` package, Storage and Director included here).
 
 # Quick start
 
