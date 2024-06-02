@@ -1,6 +1,6 @@
-diff -Naur bacula-13.0.4.old/autoconf/bacula-macros/db.m4 bacula-13.0.4/autoconf/bacula-macros/db.m4
---- bacula-13.0.4.old/autoconf/bacula-macros/db.m4	2024-02-14 09:44:45.114001362 +0100
-+++ bacula-13.0.4/autoconf/bacula-macros/db.m4	2024-02-14 09:44:45.522008294 +0100
+diff -Naur bacula-15.0.2.old/autoconf/bacula-macros/db.m4 bacula-15.0.2/autoconf/bacula-macros/db.m4
+--- bacula-15.0.2.old/autoconf/bacula-macros/db.m4	2024-06-02 10:15:17.084968302 +0200
++++ bacula-15.0.2/autoconf/bacula-macros/db.m4	2024-06-02 10:15:17.418968518 +0200
 @@ -102,7 +102,7 @@
       fi
       DBI_INCLUDE=-I$DBI_INCDIR
@@ -55,9 +55,9 @@ diff -Naur bacula-13.0.4.old/autoconf/bacula-macros/db.m4 bacula-13.0.4/autoconf
       else
          POSTGRESQL_LIBS="-L$POSTGRESQL_LIBDIR -lpq"
       fi
-diff -Naur bacula-13.0.4.old/autoconf/configure.in bacula-13.0.4/autoconf/configure.in
---- bacula-13.0.4.old/autoconf/configure.in	2024-02-14 09:44:45.114001362 +0100
-+++ bacula-13.0.4/autoconf/configure.in	2024-02-14 09:44:45.523008311 +0100
+diff -Naur bacula-15.0.2.old/autoconf/configure.in bacula-15.0.2/autoconf/configure.in
+--- bacula-15.0.2.old/autoconf/configure.in	2024-06-02 10:15:17.086968303 +0200
++++ bacula-15.0.2/autoconf/configure.in	2024-06-02 10:15:17.418968518 +0200
 @@ -16,7 +16,7 @@
  cd ${BUILD_DIR}
  AC_SUBST(BUILD_DIR)
@@ -67,7 +67,7 @@ diff -Naur bacula-13.0.4.old/autoconf/configure.in bacula-13.0.4/autoconf/config
  AC_CONFIG_HEADERS(src/config.h:autoconf/config.h.in)
  
  dnl minimal Win32 stuff for "make clean"
-@@ -217,7 +217,6 @@
+@@ -238,7 +238,6 @@
     QMAKE_LIBTOOL="${BUILD_DIR}/libtool"
     FD_PLUGIN_DIR="src/plugins/fd"
     DIR_PLUGIN_DIR="src/plugins/dir"
@@ -75,7 +75,7 @@ diff -Naur bacula-13.0.4.old/autoconf/configure.in bacula-13.0.4/autoconf/config
     have_plugins=yes
  else
     DEFAULT_OBJECT_TYPE=".o"
-@@ -3513,11 +3512,6 @@
+@@ -3748,11 +3747,6 @@
  AC_DEFINE(FDLIBS)
  
  CFLAGS=${CFLAGS--O}
@@ -87,9 +87,9 @@ diff -Naur bacula-13.0.4.old/autoconf/configure.in bacula-13.0.4/autoconf/config
  LDFLAGS=${LDFLAGS--O}
  CPPFLAGS="$CPPFLAGS"
  CFLAGS="$CFLAGS"
-diff -Naur bacula-13.0.4.old/autoconf/Make.common.in bacula-13.0.4/autoconf/Make.common.in
---- bacula-13.0.4.old/autoconf/Make.common.in	2024-02-14 09:44:45.114001362 +0100
-+++ bacula-13.0.4/autoconf/Make.common.in	2024-02-14 09:44:45.523008311 +0100
+diff -Naur bacula-15.0.2.old/autoconf/Make.common.in bacula-15.0.2/autoconf/Make.common.in
+--- bacula-15.0.2.old/autoconf/Make.common.in	2024-06-02 10:15:17.084968302 +0200
++++ bacula-15.0.2/autoconf/Make.common.in	2024-06-02 10:15:17.419968519 +0200
 @@ -39,7 +39,7 @@
  mandir = @mandir@
  manext = 8
@@ -99,7 +99,7 @@ diff -Naur bacula-13.0.4.old/autoconf/Make.common.in bacula-13.0.4/autoconf/Make
  
  # Tools & program stuff
  CC = @CC@
-@@ -75,12 +75,12 @@
+@@ -77,12 +77,12 @@
  DEFAULT_ARCHIVE_TYPE = @DEFAULT_ARCHIVE_TYPE@
  DEFAULT_SHARED_OBJECT_TYPE = @DEFAULT_SHARED_OBJECT_TYPE@
  LIBTOOL = @BUILD_DIR@/libtool
@@ -118,9 +118,9 @@ diff -Naur bacula-13.0.4.old/autoconf/Make.common.in bacula-13.0.4/autoconf/Make
  
  # Flags & libs
  CFLAGS = @CFLAGS@ @OPENSSL_INC@
-diff -Naur bacula-13.0.4.old/src/qt-console/bat.pro.in bacula-13.0.4/src/qt-console/bat.pro.in
---- bacula-13.0.4.old/src/qt-console/bat.pro.in	2024-02-14 09:44:45.066000546 +0100
-+++ bacula-13.0.4/src/qt-console/bat.pro.in	2024-02-14 09:44:45.523008311 +0100
+diff -Naur bacula-15.0.2.old/src/qt-console/bat.pro.in bacula-15.0.2/src/qt-console/bat.pro.in
+--- bacula-15.0.2.old/src/qt-console/bat.pro.in	2024-06-02 10:15:16.980968234 +0200
++++ bacula-15.0.2/src/qt-console/bat.pro.in	2024-06-02 10:15:17.419968519 +0200
 @@ -23,8 +23,8 @@
  DEPENDPATH  += .
  INCLUDEPATH += .. . ./console ./restore ./select
@@ -141,9 +141,9 @@ diff -Naur bacula-13.0.4.old/src/qt-console/bat.pro.in bacula-13.0.4/src/qt-cons
 +QMAKE_CFLAGS += @CFLAGS@
 +QMAKE_CXXFLAGS += @CXXFLAGS@
 +QMAKE_LFLAGS += @LDFLAGS@
-diff -Naur bacula-13.0.4.old/src/qt-console/tray-monitor/tray-monitor.pro.in bacula-13.0.4/src/qt-console/tray-monitor/tray-monitor.pro.in
---- bacula-13.0.4.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2024-02-14 09:44:45.068000580 +0100
-+++ bacula-13.0.4/src/qt-console/tray-monitor/tray-monitor.pro.in	2024-02-14 09:44:45.524008328 +0100
+diff -Naur bacula-15.0.2.old/src/qt-console/tray-monitor/tray-monitor.pro.in bacula-15.0.2/src/qt-console/tray-monitor/tray-monitor.pro.in
+--- bacula-15.0.2.old/src/qt-console/tray-monitor/tray-monitor.pro.in	2024-06-02 10:15:16.983968236 +0200
++++ bacula-15.0.2/src/qt-console/tray-monitor/tray-monitor.pro.in	2024-06-02 10:15:17.419968519 +0200
 @@ -36,8 +36,8 @@
  DEPENDPATH  += .
  INCLUDEPATH += ../.. .

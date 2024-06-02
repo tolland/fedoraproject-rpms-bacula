@@ -1,7 +1,7 @@
-diff -Naur bacula-13.0.4.old/src/lib/crypto.c bacula-13.0.4/src/lib/crypto.c
---- bacula-13.0.4.old/src/lib/crypto.c	2024-02-14 09:44:45.112001328 +0100
-+++ bacula-13.0.4/src/lib/crypto.c	2024-02-14 09:44:45.131001650 +0100
-@@ -42,7 +42,7 @@
+diff -Naur bacula-15.0.2.old/src/lib/crypto.c bacula-15.0.2/src/lib/crypto.c
+--- bacula-15.0.2.old/src/lib/crypto.c	2024-06-02 10:15:17.080968299 +0200
++++ bacula-15.0.2/src/lib/crypto.c	2024-06-02 10:15:17.120968325 +0200
+@@ -43,7 +43,7 @@
   * For OpenSSL version 1.x, EVP_PKEY_encrypt no longer
   *  exists.  It was not an official API.
   */
@@ -10,9 +10,9 @@ diff -Naur bacula-13.0.4.old/src/lib/crypto.c bacula-13.0.4/src/lib/crypto.c
  #define EVP_PKEY_encrypt EVP_PKEY_encrypt_old
  #define EVP_PKEY_decrypt EVP_PKEY_decrypt_old
  #endif
-diff -Naur bacula-13.0.4.old/src/lib/tls.c bacula-13.0.4/src/lib/tls.c
---- bacula-13.0.4.old/src/lib/tls.c	2024-02-14 09:44:45.112001328 +0100
-+++ bacula-13.0.4/src/lib/tls.c	2024-02-14 09:44:45.161002160 +0100
+diff -Naur bacula-15.0.2.old/src/lib/tls.c bacula-15.0.2/src/lib/tls.c
+--- bacula-15.0.2.old/src/lib/tls.c	2024-06-02 10:15:17.079968298 +0200
++++ bacula-15.0.2/src/lib/tls.c	2024-06-02 10:15:17.120968325 +0200
 @@ -47,9 +47,6 @@
  
  #include "openssl-compat.h"

@@ -1,6 +1,6 @@
-diff -Naur bacula-13.0.4.old/scripts/isworm bacula-13.0.4/scripts/isworm
---- bacula-13.0.4.old/scripts/isworm	2024-02-14 09:44:45.048000240 +0100
-+++ bacula-13.0.4/scripts/isworm	2024-02-14 09:44:45.983016126 +0100
+diff -Naur bacula-15.0.2.old/scripts/isworm bacula-15.0.2/scripts/isworm
+--- bacula-15.0.2.old/scripts/isworm	2024-06-02 10:15:16.943968210 +0200
++++ bacula-15.0.2/scripts/isworm	2024-06-02 10:15:17.672968683 +0200
 @@ -46,7 +46,7 @@
  #   but it does not work for mhvtl.  Comment out the next 5 lines
  #   and the code that follows will detect correctly on mhtvl.

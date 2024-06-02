@@ -12,8 +12,8 @@
 %endif
 
 Name:               bacula
-Version:            13.0.4
-Release:            4%{?dist}
+Version:            15.0.2
+Release:            1%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPL-3.0-only with exceptions
@@ -71,12 +71,15 @@ BuildRequires:      libcurl-devel
 BuildRequires:      libstdc++-devel
 BuildRequires:      libxml2-devel
 BuildRequires:      libcap-devel
+BuildRequires:      libpq-devel
 BuildRequires:      lzo-devel
 BuildRequires:      make
+BuildRequires:      mariadb-connector-c-devel
 BuildRequires:      ncurses-devel
 BuildRequires:      openldap-devel
 BuildRequires:      openssl-devel
 BuildRequires:      perl-generators
+BuildRequires:      perl-interpreter
 %if %{with qt}
 BuildRequires:      qt5-qtbase-devel
 %endif
@@ -85,18 +88,6 @@ BuildRequires:      sed
 BuildRequires:      sqlite-devel
 BuildRequires:      systemd
 BuildRequires:      zlib-devel
-
-%if 0%{?fedora} || 0%{?rhel} > 7
-BuildRequires:      libpq-devel
-BuildRequires:      mariadb-connector-c-devel
-# https://fedoraproject.org/wiki/Changes/perl_Package_to_Install_Core_Modules
-BuildRequires:      perl-interpreter
-%else
-BuildRequires:      mysql-devel
-BuildRequires:      perl
-BuildRequires:      postgresql-devel
-BuildRequires:      tcp_wrappers-devel
-%endif
 
 Requires(post):     firewalld-filesystem
 
@@ -156,19 +147,13 @@ Summary:            Bacula Director files
 Requires:           bacula-common%{?_isa} = %{version}-%{release}
 Requires:           bacula-libs%{?_isa} = %{version}-%{release}
 Requires:           bacula-libs-sql%{?_isa} = %{version}-%{release}
-# Director backends merged into core.
-Provides:           bacula-director-common = %{version}-%{release}
-Obsoletes:          bacula-director-common < 5.2.3-5
-Provides:           bacula-director-mysql = %{version}-%{release}
-Obsoletes:          bacula-director-mysql < 5.2.3-5
-Provides:           bacula-director-sqlite = %{version}-%{release}
-Obsoletes:          bacula-director-sqlite < 5.2.3-5
-Provides:           bacula-director-postgresql = %{version}-%{release}
-Obsoletes:          bacula-director-postgresql < 5.2.3-5
 
 Requires(post):     systemd
 Requires(preun):    systemd
 Requires(postun):   systemd
+
+# For generating the QR code for TOTP authentication on console and director:
+Recommends:         qrencode
 
 %description director
 Bacula is a set of programs that allow you to manage the backup, recovery, and
@@ -199,15 +184,6 @@ Requires:           mt-st
 Requires:           mtx
 Requires:           sdparm
 Provides:           bundled(libs3) = 4.1.bac
-# Storage backends merged into core.
-Provides:           bacula-storage-common = %{version}-%{release}
-Obsoletes:          bacula-storage-common < 5.2.2-2
-Provides:           bacula-storage-mysql = %{version}-%{release}
-Obsoletes:          bacula-storage-mysql < 5.2.0
-Provides:           bacula-storage-sqlite = %{version}-%{release}
-Obsoletes:          bacula-storage-sqlite < 5.2.0
-Provides:           bacula-storage-postgresql = %{version}-%{release}
-Obsoletes:          bacula-storage-postgresql < 5.2.0
 
 Requires(post):     systemd
 Requires(preun):    systemd
@@ -338,9 +314,11 @@ export PATH="$PATH:%{_qt5_bindir}"
     --disable-conio \
     --disable-rpath \
     --docdir=%{_datadir}/bacula \
+    --enable-antivirus-plugin \
 %if %{with qt}
     --enable-bat \
 %endif
+    --enable-antivirus-plugin \
     --enable-batch-insert \
     --enable-build-dird \
     --enable-build-stored \
@@ -349,9 +327,13 @@ export PATH="$PATH:%{_qt5_bindir}"
     --enable-includes \
     --enable-largefile \
     --enable-ldap-bpam \
+    --enable-lzo \
     --enable-readline \
     --enable-smartalloc \
+    --enable-totp-bpam \
+    --enable-ldap-bpam \
     --sysconfdir=%{_sysconfdir}/bacula \
+    --with-aws \
     --with-basename=bacula \
     --with-bsrdir=%{_localstatedir}/spool/bacula \
     --with-dir-password=@@DIR_PASSWORD@@ \
@@ -373,9 +355,6 @@ export PATH="$PATH:%{_qt5_bindir}"
     --with-s3=`pwd`/libs3-%{commit}/build \
     --with-sqlite3 \
     --with-subsys-dir=%{_localstatedir}/lock/subsys \
-%if 0%{!?fedora} || 0%{!?rhel} > 7
-    --with-tcp-wrappers \
-%endif
     --with-working-dir=%{_localstatedir}/spool/bacula \
     --with-x
 
@@ -452,8 +431,6 @@ chmod 755 %{buildroot}%{_libdir}/%{name}/*
 chmod 755 %{buildroot}%{_libexecdir}/bacula/*
 chmod 644 %{buildroot}%{_libexecdir}/bacula/btraceback.*
 
-%ldconfig_scriptlets libs
-
 %post libs-sql
 /usr/sbin/alternatives --install %{_libdir}/libbaccats.so libbaccats.so %{_libdir}/libbaccats-mysql.so 50
 /usr/sbin/alternatives --install %{_libdir}/libbaccats.so libbaccats.so %{_libdir}/libbaccats-sqlite3.so 40
@@ -471,7 +448,6 @@ elif readlink /etc/alternatives/libbaccats.so | grep --silent sqlite || \
 else
     /usr/sbin/alternatives --set libbaccats.so %{_libdir}/libbaccats-postgresql.so
 fi
-%{?ldconfig}
 
 %preun libs-sql
 if [ "$1" = 0 ]; then
@@ -479,8 +455,6 @@ if [ "$1" = 0 ]; then
     /usr/sbin/alternatives --remove libbaccats.so %{_libdir}/libbaccats-sqlite3.so
     /usr/sbin/alternatives --remove libbaccats.so %{_libdir}/libbaccats-postgresql.so
 fi
-
-%ldconfig_postun libs-sql
 
 %pre common
 getent group %username >/dev/null || groupadd -g %uid -r %username &>/dev/null || :
@@ -527,11 +501,9 @@ exit 0
 %{_libdir}/libbacsd-%{version}.so
 
 %files libs-sql
-# On Fedora 28 this gets recreated automatically even if the library is
-# deleted in the install section.
-# On EPEL 6 this is required until RPM assembly time or an error is given due
-# to the missing library.
-# So: leave the library in place until the very end and just exclude it.
+# This gets recreated automatically even if the library is deleted in the
+# install section. So leave the library in place until the very end and just
+# exclude it:
 %exclude %{_libdir}/libbaccats-%{version}.so
 %{_libdir}/libbaccats-mysql-%{version}.so
 %{_libdir}/libbaccats-mysql.so
@@ -569,21 +541,26 @@ exit 0
 %{_libexecdir}/%{name}/drop_bacula_database
 %{_libexecdir}/%{name}/drop_bacula_tables
 %{_libexecdir}/%{name}/grant_bacula_privileges
+%{_libexecdir}/%{name}/install-key-manager.sh
+%{_libexecdir}/%{name}/key-manager.py
 %{_libexecdir}/%{name}/make_bacula_tables
 %{_libexecdir}/%{name}/make_catalog_backup.pl
 %{_libexecdir}/%{name}/update_bacula_tables
+# MySQL scripts
 %{_libexecdir}/%{name}/create_mysql_database
 %{_libexecdir}/%{name}/drop_mysql_database
 %{_libexecdir}/%{name}/drop_mysql_tables
 %{_libexecdir}/%{name}/grant_mysql_privileges
 %{_libexecdir}/%{name}/make_mysql_tables
 %{_libexecdir}/%{name}/update_mysql_tables
+# SQLite scripts
 %{_libexecdir}/%{name}/create_sqlite3_database
 %{_libexecdir}/%{name}/drop_sqlite3_database
 %{_libexecdir}/%{name}/drop_sqlite3_tables
 %{_libexecdir}/%{name}/grant_sqlite3_privileges
 %{_libexecdir}/%{name}/make_sqlite3_tables
 %{_libexecdir}/%{name}/update_sqlite3_tables
+# PosgreSQL scripts
 %{_libexecdir}/%{name}/create_postgresql_database
 %{_libexecdir}/%{name}/drop_postgresql_database
 %{_libexecdir}/%{name}/drop_postgresql_tables
@@ -592,6 +569,7 @@ exit 0
 %{_libexecdir}/%{name}/update_postgresql_tables
 %{_mandir}/man1/bsmtp.1*
 %{_mandir}/man8/bacula-dir.8*
+%{_mandir}/man8/bdirjson.8*
 %{_mandir}/man8/bregex.8*
 %{_mandir}/man8/bwild.8*
 %{_mandir}/man8/dbcheck.8*
@@ -599,9 +577,12 @@ exit 0
 %{_sbindir}/bdirjson
 %{_sbindir}/bregex
 %{_sbindir}/bsmtp
+%{_sbindir}/btotp
 %{_sbindir}/bwild
 %{_sbindir}/dbcheck
+%{_sbindir}/get_malware_abuse.ch
 %{_sbindir}/ldaptest
+%{_sbindir}/md5tobase64.py
 %{_unitdir}/bacula-dir.service
 
 %files logwatch
@@ -613,10 +594,13 @@ exit 0
 %files storage
 %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-sd
+%{_libdir}/%{name}/bacula-sd-cloud-aws-driver-%{version}.so
+%{_libdir}/%{name}/bacula-sd-cloud-aws-driver.so
 %{_libdir}/%{name}/bacula-sd-cloud-driver-%{version}.so
 %{_libdir}/%{name}/bacula-sd-cloud-driver.so
 %{_libdir}/%{name}/bacula-sd-cloud-s3-driver-%{version}.so
 %{_libdir}/%{name}/bacula-sd-cloud-s3-driver.so
+%{_libdir}/%{name}/totp-dir.so
 %{_libexecdir}/%{name}/disk-changer
 %{_libexecdir}/%{name}/isworm
 %{_libexecdir}/%{name}/mtx-changer
@@ -627,6 +611,7 @@ exit 0
 %{_mandir}/man8/bextract.8*
 %{_mandir}/man8/bls.8*
 %{_mandir}/man8/bscan.8*
+%{_mandir}/man8/bsdjson.8*
 %{_mandir}/man8/btape.8*
 %{_sbindir}/bacula-sd
 %{_sbindir}/bcopy
@@ -641,6 +626,8 @@ exit 0
 %config(noreplace) %{_sysconfdir}/bacula/bacula-fd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-fd
 %{_mandir}/man8/bacula-fd.8*
+%{_mandir}/man8/bfdjson.8*
+%{_libdir}/%{name}/antivirus-fd.so
 %{_libdir}/%{name}/bpipe-fd.so
 %{_libdir}/%{name}/cdp-fd.so
 %{_libdir}/%{name}/docker-fd.so
@@ -652,6 +639,7 @@ exit 0
 %files console
 %config(noreplace) %{_sysconfdir}/bacula/bconsole.conf %attr(640,root,root)
 %{_mandir}/man8/bconsole.8*
+%{_mandir}/man8/bbconsjson.8*
 %{_sbindir}/bconsole
 %{_sbindir}/bbconsjson
 
@@ -685,6 +673,13 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Sun Jun 02 2024 Simone Caronni <negativo17@gmail.com> - 15.0.2-1
+- Update to 15.0.2.
+- Drop EL7 support.
+- Enable antivirus plugin for File Daemon.
+- Enable AWS plugin for Storage Daemon
+- Enable TOTP support for Director.
+
 * Thu Feb 15 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-4
 - Adjust QT conditional.
 
