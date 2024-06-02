@@ -6,11 +6,11 @@
 - Nagios plugin.
 - HTML/PDF docs.
 - Quick start guides.
-- File Daemon `bpipe-fd`, `docker-fd` and `cdp-fd` plugin.
+- File Daemon `antivirus`, `bpipe`, `docker` and `cdp` plugin.
 - Director `ldap-dir` plugin.
-- Storage Daemon `s3` cloud driver.
+- Storage Daemon `s3`, `aws` and `aligned` drivers.
 - POSIX.1e capabilities for File Daemon.
-- GZIP/LZO compression.
+- GZIP/LZO/ZSTD compression.
 - Static `uid/gid` of 133 (see `setup` package).
 - SQL libraries needed only by Director and Storage daemons.
 - SQL backend management through the alternatives system.
