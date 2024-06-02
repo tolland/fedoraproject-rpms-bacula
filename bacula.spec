@@ -72,6 +72,7 @@ BuildRequires:      libstdc++-devel
 BuildRequires:      libxml2-devel
 BuildRequires:      libcap-devel
 BuildRequires:      libpq-devel
+BuildRequires:      libzstd-devel
 BuildRequires:      lzo-devel
 BuildRequires:      make
 BuildRequires:      mariadb-connector-c-devel
@@ -369,6 +370,9 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %make_install
 %make_install -C examples/nagios/check_bacula
 
+# Remove unused unversioned Storage Daemon plugins
+rm -f %{buildroot}%{_libdir}/%{name}/%{name}-sd-*-driver.so
+
 # This will be managed through alternatives, as it requires the name to NOT
 # change between upgrades, so the versioned library name can not be used.
 rm -f %{buildroot}%{_libdir}/libbaccats.so
@@ -594,12 +598,10 @@ exit 0
 %files storage
 %config(noreplace) %{_sysconfdir}/bacula/bacula-sd.conf %attr(640,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/bacula-sd
+%{_libdir}/%{name}/bacula-sd-aligned-driver-%{version}.so
 %{_libdir}/%{name}/bacula-sd-cloud-aws-driver-%{version}.so
-%{_libdir}/%{name}/bacula-sd-cloud-aws-driver.so
 %{_libdir}/%{name}/bacula-sd-cloud-driver-%{version}.so
-%{_libdir}/%{name}/bacula-sd-cloud-driver.so
 %{_libdir}/%{name}/bacula-sd-cloud-s3-driver-%{version}.so
-%{_libdir}/%{name}/bacula-sd-cloud-s3-driver.so
 %{_libdir}/%{name}/totp-dir.so
 %{_libexecdir}/%{name}/disk-changer
 %{_libexecdir}/%{name}/isworm
@@ -677,8 +679,9 @@ exit 0
 - Update to 15.0.2.
 - Drop EL7 support.
 - Enable antivirus plugin for File Daemon.
-- Enable AWS plugin for Storage Daemon
+- Enable AWS and aligned driver for Storage Daemon
 - Enable TOTP support for Director.
+- Add ZSTD support.
 
 * Thu Feb 15 2024 Simone Caronni <negativo17@gmail.com> - 13.0.4-4
 - Adjust QT conditional.

@@ -135,3 +135,15 @@ diff -Naur bacula-15.0.2.old/src/qt-console/tray-monitor/tray-monitor.pro.in bac
  confs.path = /$(DESTDIR)@sysconfdir@
  confs.commands = ./install_conf_file
  
+diff -Naur bacula-15.0.2.old/src/stored/Makefile.in bacula-15.0.2/src/stored/Makefile.in
+--- bacula-15.0.2.old/src/stored/Makefile.in	2024-06-02 12:42:09.932685743 +0200
++++ bacula-15.0.2/src/stored/Makefile.in	2024-06-02 15:15:18.389591566 +0200
+@@ -380,7 +380,7 @@
+ install-tune-dde: tune-dde
+ 	$(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) tune-dde $(DESTDIR)$(sbindir)/tune-dde
+ 
+-install: all @LIBTOOL_INSTALL_TARGET@ $(CLOUD_INSTALL_TARGETS)
++install: all @LIBTOOL_INSTALL_TARGET@ $(CLOUD_INSTALL_TARGETS) install-aligned
+ 	$(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) bacula-sd $(DESTDIR)$(sbindir)/bacula-sd
+ 	$(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) bsdjson $(DESTDIR)$(sbindir)/bsdjson
+ 	$(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) bls $(DESTDIR)$(sbindir)/bls
