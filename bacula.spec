@@ -13,7 +13,7 @@
 
 Name:               bacula
 Version:            15.0.2
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 License:            AGPL-3.0-only with exceptions
@@ -675,6 +675,9 @@ exit 0
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Jul 17 2024 Fedora Release Engineering <releng@fedoraproject.org> - 15.0.2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
+
 * Sun Jun 02 2024 Simone Caronni <negativo17@gmail.com> - 15.0.2-1
 - Update to 15.0.2.
 - Drop EL7 support.
