@@ -5,15 +5,9 @@
 %global uid 133
 %global username bacula
 
-# RHEL 10 has only Qt 6.  EPEL 10 will have Qt 5 to start, but not
-# necessarily for its entire lifetime.
-%if !(0%{?rhel} >= 10 || 0%{?epel} >= 11)
-%bcond_without qt
-%endif
-
 Name:               bacula
 Version:            15.0.2
-Release:            5%{?dist}
+Release:            6%{?dist}
 Summary:            Cross platform network backup for Linux, Unix, Mac and Windows
 # See LICENSE for details
 # See https://gitlab.com/fedora/legal/fedora-license-data/-/issues/277
@@ -83,9 +77,7 @@ BuildRequires:      openldap-devel
 BuildRequires:      openssl-devel
 BuildRequires:      perl-generators
 BuildRequires:      perl-interpreter
-%if %{with qt}
 BuildRequires:      qt5-qtbase-devel
-%endif
 BuildRequires:      readline-devel
 BuildRequires:      sed
 BuildRequires:      sqlite-devel
@@ -230,7 +222,6 @@ based on a client/server architecture.
 This package contains the command-line management console for the bacula backup
 system.
 
-%if %{with qt}
 %package console-bat
 Summary:            Bacula bat console
 Requires:           bacula-libs%{?_isa} = %{version}-%{release}
@@ -255,7 +246,6 @@ based on a client/server architecture.
 
 This package contains the Gnome and KDE compatible tray monitor to monitor your
 bacula server.
-%endif
 
 %package devel
 Summary:            Bacula development files
@@ -313,18 +303,14 @@ popd
 
 export CFLAGS="%{optflags} -I%{_includedir}/ncurses"
 export CXXFLAGS="%{optflags} -I%{_includedir}/ncurses"
-%if %{with qt}
 export PATH="$PATH:%{_qt5_bindir}"
-%endif
 
 %configure \
     --disable-conio \
     --disable-rpath \
     --docdir=%{_datadir}/bacula \
     --enable-antivirus-plugin \
-%if %{with qt}
     --enable-bat \
-%endif
     --enable-antivirus-plugin \
     --enable-batch-insert \
     --enable-build-dird \
@@ -386,7 +372,6 @@ rm -f %{buildroot}%{_libdir}/libbaccats.so
 # Remove placeholder
 rm -f %{buildroot}%{_libexecdir}/%{name}/baculabackupreport
 
-%if %{with qt}
 # Bat
 install -p -m 644 -D src/qt-console/images/bat_icon.png %{buildroot}%{_datadir}/pixmaps/bat_icon.png
 install -p -m 644 -D scripts/bat.desktop %{buildroot}%{_datadir}/applications/bat.desktop
@@ -396,9 +381,6 @@ install -p -m 644 -D manpages/bacula-tray-monitor.1 %{buildroot}%{_mandir}/man1/
 install -p -m 644 -D %{SOURCE19} %{buildroot}%{_datadir}/pixmaps/bacula-tray-monitor.png
 install -p -m 644 -D scripts/bacula-tray-monitor.desktop %{buildroot}%{_datadir}/applications/bacula-tray-monitor.desktop
 install -p -m 755 -D src/qt-console/tray-monitor/.libs/bacula-tray-monitor %{buildroot}%{_sbindir}/bacula-tray-monitor
-%else
-rm -f %{buildroot}%{_mandir}/man1/bat.1*
-%endif
 
 # Logrotate
 mkdir -p %{buildroot}%{_localstatedir}/log/bacula
@@ -649,7 +631,6 @@ fi
 %{_sbindir}/bconsole
 %{_sbindir}/bbconsjson
 
-%if %{with qt}
 %files console-bat
 %config(noreplace) %{_sysconfdir}/bacula/bat.conf %attr(640,root,root)
 %{_datadir}/applications/bat.desktop
@@ -665,7 +646,6 @@ fi
 %{_datadir}/pixmaps/bacula-tray-monitor.png
 %{_mandir}/man1/bacula-tray-monitor.1*
 %{_sbindir}/bacula-tray-monitor
-%endif
 
 %files devel
 %{_includedir}/bacula
@@ -679,6 +659,10 @@ fi
 %{_libdir}/nagios/plugins/check_bacula
 
 %changelog
+* Wed Jun 25 2025 Simone Caronni <negativo17@gmail.com> - 15.0.2-6
+- Bacula is no longer in EL and no longer has an ELN branch, re-enable QT
+  support unconditionally.
+
 * Tue Feb 11 2025 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 15.0.2-5
 - Add sysusers.d config file to allow rpm to create users/groups automatically
 
