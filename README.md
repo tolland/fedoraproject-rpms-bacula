@@ -83,8 +83,8 @@ of course have the same permissions as the main configuration file.
 
 # Documentation
 
-To see all the available documentation in both HTML and PDF formats, please
-install the `bacula-docs` package.
+To see all the available documentation in both HTML and PDF formats. see here:
+https://www.bacula.org/documentation/documentation/.
 
 # Granting user access to the console
 
