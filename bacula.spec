@@ -106,12 +106,6 @@ Bacula programs.
 
 %package libs-sql
 Summary:            Bacula SQL libraries
-Obsoletes:          bacula-libs-mysql <= 5.0.3
-Obsoletes:          bacula-libs-sqlite <= 5.0.3
-Obsoletes:          bacula-libs-postgresql <= 5.0.3
-Provides:           bacula-libs-mysql = %{version}-%{release}
-Provides:           bacula-libs-sqlite = %{version}-%{release}
-Provides:           bacula-libs-postgresql = %{version}-%{release}
 
 %description libs-sql
 Bacula is a set of programs that allow you to manage the backup, recovery, and
