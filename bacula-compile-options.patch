@@ -164,3 +164,27 @@ diff -Naur bacula-15.0.2.old/src/qt-console/tray-monitor/tray-monitor.pro.in bac
 +QMAKE_CFLAGS += @CFLAGS@
 +QMAKE_CXXFLAGS += @CXXFLAGS@
 +QMAKE_LFLAGS += @LDFLAGS@
+diff -Naur bacula-15.0.3.old/src/stored/Makefile.in bacula-15.0.3/src/stored/Makefile.in
+--- bacula-15.0.3.old/src/stored/Makefile.in        2025-11-08 05:32:35.020892357 +0000
++++ bacula-15.0.3/src/stored/Makefile.in        2025-11-08 05:33:52.975761629 +0000
+@@ -26,6 +26,8 @@
+
+ S3_LIBS=@S3_LIBS@
+ S3_INC=@S3_INC@
++CURL_LIBS=@CURL_LIBS@
++XML_LIBS=-lxml2
+
+ DB_LIBS=@DB_LIBS@
+ ACSLS_LIBDIR=@ACSLS_LIBDIR@
+diff -Naur bacula-15.0.3.old/src/stored/Makefile.in bacula-15.0.3/src/stored/Makefile.in
+--- bacula-15.0.3.old/src/stored/Makefile.in        2025-11-08 05:32:35.020892357 +0000
++++ bacula-15.0.3/src/stored/Makefile.in        2025-11-08 05:33:52.975761629 +0000
+@@ -229,7 +229,7 @@
+	 $(LIBTOOL_LINK) $(CXX) $(LDFLAGS) -shared $(CLOUD_GENERIC_LOBJS) -o $@ -R $(libdir) -rpath $(libdir) -module -export-dynamic -release $(LIBBACSD_LT_RELEASE)
+
+ bacula-sd-cloud-s3-driver.la: Makefile $(CLOUD_S3_LOBJS)
+-	 $(LIBTOOL_LINK) $(CXX) $(LDFLAGS) -shared $(CLOUD_S3_LOBJS) -o $@ $(S3_LIBS) -R $(libdir) -rpath $(libdir) -module -export-dynamic -release $(LIBBACSD_LT_RELEASE)
++	 $(LIBTOOL_LINK) $(CXX) $(LDFLAGS) -shared $(CLOUD_S3_LOBJS) -o $@ $(S3_LIBS) $(XML_LIBS) $(CURL_LIBS) -R $(libdir) -rpath $(libdir) -module -export-dynamic -release $(LIBBACSD_LT_RELEASE)
+
+ bacula-sd-cloud-glacier-s3-driver.la: Makefile $(CLOUD_S3_GLACIER_LOBJS)
+ 	 $(LIBTOOL_LINK) $(CXX) $(LDFLAGS) -shared $(CLOUD_S3_GLACIER_LOBJS) -o $@ $(S3_LIBS) -R $(libdir) -rpath $(libdir) -module -export-dynamic -release $(LIBBACSD_LT_RELEASE)
